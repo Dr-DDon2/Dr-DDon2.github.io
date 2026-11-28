@@ -183,8 +183,9 @@
     if (maxDropPct >= 10) {
       notes.push('A 10 percent drop takes a 12 V battery to 10.8 V at the load, which is a flat battery. Keep lighting and electronics under 3 percent and run motors on their own circuit.');
     }
-    if (amps > voltage * 0.5 && voltage <= 12) {
-      notes.push('Above about ' + round(voltage * 0.5, 0) + ' A on a 12 V system, cable and fuse sizes grow fast. That is the argument for a 24 V or 48 V pack once loads pass a kilowatt or two.');
+    if (amps >= voltage * 5) {
+      notes.push('Above about ' + round(voltage * 5, 0) + ' A, cable and fuse sizes on a ' + voltage +
+        ' V system grow fast. That is the argument for moving up to 24 V or 48 V once the loads pass a kilowatt or two.');
     }
     notes.push('Fuse at the battery end of the positive cable, sized at 125 percent of the load and never above the cable ampacity. Ampacity here is NEC 310.16 at 75 °C with up to three conductors; an engine bay, a bundle of cables or a hot roof runs hotter, so derate.');
 
