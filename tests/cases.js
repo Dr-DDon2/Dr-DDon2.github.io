@@ -3,7 +3,8 @@
 'use strict';
 
 function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan,
-                Generator, Towing, Aquarium, Pool, DcWire, Epoxy, Tile, Sprayer) {
+                Generator, Towing, Aquarium, Pool, DcWire, Epoxy, Tile, Sprayer,
+                Chord, Seating, Grid, Signal) {
   var pass = 0;
   var fails = [];
 
@@ -1247,6 +1248,350 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   ok('S7 rejects a zero tank', !!Sprayer.compute({ tankSize: 0, mode: 'perAcre', rate: 32, gpa: 20 }).error);
   ok('S8 rejects a zero GPA', !!Sprayer.compute({ tankSize: 4, mode: 'perAcre', rate: 32, gpa: 0 }).error);
   ok('S9 rejects a mix that is mostly product', !!Sprayer.compute({ tankSize: 4, mode: 'perGallon', rate: 300 }).error);
+
+
+  /* ---------------- 21. Guitar chord diagrams ---------------- */
+  var g0 = Chord.normalize({});
+  eq('G0 six strings', g0.frets.length, 6);
+  eq('G0 default fret window', g0.fretCount, 5);
+  eq('G0 default start fret', g0.startFret, 1);
+  eq('G0 default tuning', g0.tuning, 'standard');
+  eq('G0 missing frets are muted', g0.frets[0], -1);
+  eq('G0 fret count clamped up', Chord.normalize({ fretCount: 2 }).fretCount, 4);
+  eq('G0 fret count clamped down', Chord.normalize({ fretCount: 9 }).fretCount, 6);
+  eq('G0 start fret clamped up', Chord.normalize({ startFret: 0 }).startFret, 1);
+  eq('G0 start fret clamped down', Chord.normalize({ startFret: 20 }).startFret, 12);
+  eq('G0 finger clamped', Chord.normalize({ fingers: [9, -2, 0, 0, 0, 0] }).fingers[0], 4);
+  eq('G0 finger floor', Chord.normalize({ fingers: [9, -2, 0, 0, 0, 0] }).fingers[1], 0);
+  eq('G0 unknown tuning falls back', Chord.normalize({ tuning: 'banjo' }).tuning, 'standard');
+  eq('G0 window slides up to the highest dot', Chord.normalize({ frets: [-1, -1, -1, -1, -1, 9] }).startFret, 5);
+  eq('G0 window slides down to a low dot', Chord.normalize({ frets: [2, -1, -1, -1, -1, -1], startFret: 7 }).startFret, 2);
+
+  var cPreset = Chord.fromPreset('C');
+  eq('G1 C preset first string muted', cPreset.frets[0], -1);
+  eq('G1 C preset finger on the fifth string', cPreset.fingers[4], 1);
+  eq('G1 missing preset returns null', Chord.fromPreset('H13'), null);
+  eq('G1 preset name kept', Chord.fromPreset('Am').name, 'Am');
+
+  near('G2 low E third fret is G', Chord.noteAtFret('standard', 0, 3).midi, 43, 0);
+  eq('G2 high E open is E', Chord.noteAtFret('standard', 5, 0).name, 'E');
+  eq('G2 drop D first string is D', Chord.noteAtFret('dropd', 0, 0).name, 'D');
+  eq('G2 DADGAD fifth string is A', Chord.noteAtFret('dadgad', 4, 0).name, 'A');
+  eq('G2 note octave', Chord.noteAtFret('standard', 0, 0).octave, 2);
+
+  var cL = Chord.layout(cPreset);
+  eq('G3 C has three dots', cL.dots.length, 3);
+  eq('G3 C has two open strings', cL.markers.filter(function (m) { return m.type === 'open'; }).length, 2);
+  eq('G3 C has one muted string', cL.markers.filter(function (m) { return m.type === 'mute'; }).length, 1);
+  eq('G3 six string positions', cL.stringX.length, 6);
+  eq('G3 first string at the left pad', cL.stringX[0], cL.padX);
+  ok('G3 strings are evenly spaced', Math.abs((cL.stringX[1] - cL.stringX[0]) - (cL.stringX[5] - cL.stringX[4])) < 1e-9);
+  eq('G3 fret lines one more than frets', cL.fretY.length, cPreset.fretCount + 1);
+  eq('G3 dot on the second string at fret 3', cL.dots.filter(function (d) { return d.string === 1; })[0].fret, 3);
+  near('G3 dot sits between fret lines', cL.dots.filter(function (d) { return d.string === 1; })[0].y,
+    cL.board.y + cL.fretGap * 2.5, 1e-9);
+  eq('G3 dot names its note', cL.dots.filter(function (d) { return d.string === 1; })[0].note, 'C');
+  eq('G3 click zones cover every fret cell', cL.cells.length, 6 * (cPreset.fretCount + 1));
+  eq('G3 open zone marks the string', cL.cells[0].kind, 'open');
+
+  var fL = Chord.layout(Chord.fromPreset('F'));
+  eq('G4 F has six dots', fL.dots.length, 6);
+  eq('G4 F draws one barre', fL.bars.length, 1);
+  eq('G4 barre covers three strings', fL.bars[0].strings, 3);
+  ok('G4 barre spans the outer strings', fL.bars[0].x2 > fL.bars[0].x1);
+
+  var svgC = Chord.buildSvg(cPreset, {});
+  ok('G5 svg root', svgC.indexOf('<svg') === 0);
+  ok('G5 svg closes', svgC.indexOf('</svg>') > 0);
+  ok('G5 svg aria label names the chord', svgC.indexOf('aria-label="C guitar chord diagram"') > 0);
+  ok('G5 svg draws finger numbers', svgC.indexOf('>1<') > 0);
+  eq('G5 svg circles match dots plus open strings', (svgC.match(/<circle/g) || []).length, 3 + 2);
+  var svgNoTuning = Chord.buildSvg(cPreset, { showTuning: false });
+  ok('G5 tuning can be hidden', svgNoTuning.length < svgC.length);
+  var svgWell = Chord.buildSvg(cPreset, { width: 400, fretGap: 60 });
+  ok('G5 width option honoured', svgWell.indexOf('viewBox="0 0 400') === 0 || svgWell.indexOf('viewBox="0 0 400') > 0);
+  ok('G5 toText lists the frets', Chord.toText(cPreset).indexOf('[x 3 2 0 1 0]') > 0);
+  eq('G5 export palette is dark ink', Chord.PALETTE_EXPORT.ink, '#101828');
+
+  var g6 = Chord.normalize({ frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], name: '  Cmaj  ', fretCount: 4 });
+  eq('G6 name trimmed length kept', g6.name, '  Cmaj  ');
+  eq('G6 four-fret window keeps low dots', g6.startFret, 1);
+
+  /* ---------------- 22. Seating chart ---------------- */
+  var roster = Seating.parseRoster('Alice, Family, Chicken\nBob, Family, Beef\n\n# a comment\nCara, Work');
+  eq('S0 roster lines', roster.guests.length, 3);
+  eq('S0 group parsed', roster.guests[0].group, 'Family');
+  eq('S0 meal parsed', roster.guests[1].meal, 'Beef');
+  eq('S0 missing meal is empty', roster.guests[2].meal, '');
+  eq('S0 comment ignored', roster.warnings.length, 0);
+  var quoted = Seating.parseRoster('"Smith, Jr., Robert", Family, Fish');
+  eq('S0 quoted comma survives', quoted.guests[0].name, 'Smith, Jr., Robert');
+  eq('S0 quoted group still read', quoted.guests[0].group, 'Family');
+  var tabbed = Seating.parseRoster('Dana\tWork\tVegetarian');
+  eq('S0 tab separated', tabbed.guests[0].group, 'Work');
+  var dupe = Seating.parseRoster('Eve\nEve');
+  eq('S0 duplicate kept', dupe.guests.length, 2);
+  ok('S0 duplicate warned', dupe.warnings.length === 1);
+  eq('S0 blank name skipped', Seating.parseRoster(', Group').guests.length, 0);
+  ok('S0 blank name warned', Seating.parseRoster(', Group').warnings.length === 1);
+
+  var t0 = Seating.makeTable('Table 1', 8, 'round', 500, 310);
+  eq('S1 default seats', t0.seats, 8);
+  eq('S1 seats floored at two', Seating.makeTable('x', 1).seats, 2);
+  eq('S1 seats capped at sixteen', Seating.makeTable('x', 40).seats, 16);
+  eq('S1 unknown shape becomes round', Seating.makeTable('x', 6, 'oval').shape, 'round');
+  var roundPos = Seating.seatPositions(t0);
+  eq('S1 one position per seat', roundPos.length, 8);
+  ok('S1 seat one is above the table', roundPos[0].y < t0.y);
+  near('S1 seat one is centred horizontally', roundPos[0].x, t0.x, 1e-9);
+  var rectPos = Seating.seatPositions(Seating.makeTable('R', 6, 'rect', 300, 200));
+  eq('S1 rectangular seats', rectPos.length, 6);
+  ok('S1 rectangular seat stays near the table', Math.abs(rectPos[0].x - 300) < 120);
+
+  var plan = Seating.samplePlan();
+  eq('S2 sample guests', plan.guests.length, 20);
+  eq('S2 sample tables', plan.tables.length, 6);
+  var arranged = Seating.autoArrange(plan.guests, plan.tables, {});
+  eq('S2 everyone seated', Object.keys(arranged.placed).length, 20);
+  eq('S2 nobody left over', arranged.unseated.length, 0);
+  eq('S2 no warnings', arranged.warnings.length, 0);
+  var groupTables = {};
+  plan.guests.forEach(function (g) {
+    var p = arranged.placed[g.id];
+    (groupTables[g.group] = groupTables[g.group] || {})[p.tableId] = true;
+  });
+  ok('S2 each group sits at one table', Object.keys(groupTables).every(function (k) { return Object.keys(groupTables[k]).length === 1; }));
+  ok('S2 no seat is used twice', (function () {
+    var seen = {};
+    return Object.keys(arranged.placed).every(function (id) {
+      var p = arranged.placed[id], key = p.tableId + ':' + p.seat;
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
+  })());
+
+  var togetherPlan = Seating.samplePlan();
+  var together = Seating.autoArrange(togetherPlan.guests, togetherPlan.tables, {
+    keepTogether: [['Alice Nguyen', 'Ben Nguyen']], keepApart: [['Alice Nguyen', 'Frank Park']]
+  });
+  var byNameS = {};
+  togetherPlan.guests.forEach(function (g) { byNameS[g.name] = g; });
+  eq('S3 sit-together pair shares a table',
+    together.placed[byNameS['Alice Nguyen'].id].tableId, together.placed[byNameS['Ben Nguyen'].id].tableId);
+  ok('S3 keep-apart pair is separated',
+    together.placed[byNameS['Alice Nguyen'].id].tableId !== together.placed[byNameS['Frank Park'].id].tableId);
+
+  var small = Seating.samplePlan();
+  small.tables = [Seating.makeTable('Only', 4, 'round', 500, 300)];
+  var overflow = Seating.autoArrange(small.guests, small.tables, {});
+  eq('S4 four seats hold four guests', Object.keys(overflow.placed).length, 4);
+  eq('S4 the rest are unseated', overflow.unseated.length, 16);
+  ok('S4 capacity warning raised', overflow.warnings.length > 0);
+
+  var locked = Seating.samplePlan();
+  var firstGuest = locked.guests[0];
+  Seating.placeGuest(locked.guests, locked.tables, firstGuest.id, locked.tables[3].id, 2);
+  var lockedResult = Seating.autoArrange(locked.guests, locked.tables, {});
+  eq('S5 hand-placed guest stays put', lockedResult.placed[firstGuest.id].tableId, locked.tables[3].id);
+  eq('S5 hand-placed seat stays put', lockedResult.placed[firstGuest.id].seat, 2);
+
+  var swap = Seating.samplePlan();
+  var a1 = swap.guests[0], b1 = swap.guests[1];
+  Seating.placeGuest(swap.guests, swap.tables, a1.id, swap.tables[0].id, 0);
+  Seating.placeGuest(swap.guests, swap.tables, b1.id, swap.tables[0].id, 0);
+  eq('S6 one guest per seat: newcomer wins', a1.tableId, '');
+  eq('S6 newcomer seated', b1.seat, 0);
+  eq('S6 out-of-range seat rejected', Seating.placeGuest(swap.guests, swap.tables, a1.id, swap.tables[0].id, 99), false);
+  Seating.unassign(swap.guests, b1.id);
+  eq('S6 unassign clears the table', b1.tableId, '');
+
+  var csv = Seating.toCsv(Seating.samplePlan().guests, Seating.samplePlan().tables);
+  ok('S7 csv header', csv.indexOf('Table,Seat,Name,Group,Meal') === 0);
+  eq('S7 csv row per guest plus header and empty tables', csv.trim().split('\n').length, 1 + 20 + 6);
+  var csvQuote = Seating.toCsv([Seating.makeGuest('Smith, Jr.', 'Family', 'Fish')], [Seating.makeTable('T', 4)]);
+  ok('S7 csv quotes a comma', csvQuote.indexOf('"Smith, Jr."') > 0);
+
+  var printed = Seating.printModel(Seating.samplePlan().guests, Seating.samplePlan().tables);
+  eq('S8 print has every table', printed.tables.length, 6);
+  eq('S8 print lists every seat of a table', printed.tables[0].rows.length, 8);
+  eq('S8 empty seats are flagged', printed.tables[0].rows.filter(function (r) { return r.empty; }).length, 8);
+  eq('S8 alphabetical index counts seated guests', printed.alphabetical.length, 0);
+  eq('S8 unseated list counts the rest', printed.unseated.length, 20);
+
+  var statsPlan = Seating.samplePlan();
+  var st = Seating.stats(statsPlan.guests, statsPlan.tables);
+  eq('S9 guest count', st.guests, 20);
+  eq('S9 seat count', st.seats, 48);
+  eq('S9 free seats', st.free, 48);
+
+  var roundTrip = Seating.deserialize(Seating.serialize(plan.guests, plan.tables, { keepTogether: [['Alice Nguyen', 'Ben Nguyen']] }));
+  eq('S10 round trip guests', roundTrip.guests.length, 20);
+  eq('S10 round trip tables', roundTrip.tables.length, 6);
+  eq('S10 round trip rules', roundTrip.rules.keepTogether.length, 1);
+  eq('S10 round trip table geometry', roundTrip.tables[0].seats, 8);
+
+  var conflictPlan = Seating.samplePlan();
+  var cn = {};
+  conflictPlan.guests.forEach(function (g) { cn[g.name] = g; });
+  Seating.placeGuest(conflictPlan.guests, conflictPlan.tables, cn['Alice Nguyen'].id, conflictPlan.tables[0].id, 0);
+  Seating.placeGuest(conflictPlan.guests, conflictPlan.tables, cn['Frank Park'].id, conflictPlan.tables[0].id, 1);
+  Seating.placeGuest(conflictPlan.guests, conflictPlan.tables, cn['Ben Nguyen'].id, conflictPlan.tables[1].id, 0);
+  var conflicts = Seating.checkRules(conflictPlan.guests, conflictPlan.tables, {
+    keepTogether: [['Alice Nguyen', 'Ben Nguyen']], keepApart: [['Alice Nguyen', 'Frank Park']]
+  });
+  eq('S11 both rule conflicts found', conflicts.length, 2);
+  ok('S11 conflict names the pair', conflicts[0].message.indexOf('Alice') >= 0 || conflicts[1].message.indexOf('Alice') >= 0);
+
+  /* ---------------- 23. Printable grid ---------------- */
+  var a4 = Grid.compute({ paper: 'a4', cell: 'mm5', margin: 5, guideEvery: 5 });
+  eq('P0 A4 five-mm columns', a4.cols, 40);
+  eq('P0 A4 five-mm rows', a4.rows, 57);
+  eq('P0 total cells', a4.totalCells, 2280);
+  near('P0 content width', a4.contentW, 200, 0.01);
+  near('P0 content height', a4.contentH, 285, 0.01);
+  near('P0 horizontal slack is zero', a4.slackX, 0, 0.01);
+  near('P0 vertical slack is shared', a4.slackY, 2, 0.01);
+  near('P0 left offset is the margin', a4.offsetX, 5, 0.01);
+  near('P0 top offset is margin plus half the slack', a4.offsetY, 6, 0.01);
+  eq('P0 guide count across', a4.guidesX.length, 7);
+  eq('P0 guide count down', a4.guidesY.length, 11);
+  near('P0 centre x', a4.centerX, 105, 0.01);
+
+  var a4m10 = Grid.compute({ paper: 'a4', cell: 'mm5', margin: 10 });
+  eq('P1 bigger margin fewer columns', a4m10.cols, 38);
+  eq('P1 bigger margin fewer rows', a4m10.rows, 55);
+  var land = Grid.compute({ paper: 'a4', cell: 'mm5', margin: 5, orientation: 'landscape' });
+  eq('P1 landscape swaps columns', land.cols, 57);
+  eq('P1 landscape swaps rows', land.rows, 40);
+  eq('P1 landscape paper width', land.paperW, 297);
+
+  var letter = Grid.compute({ paper: 'letter', cell: 'in4', margin: 10 });
+  eq('P2 letter quarter-inch columns', letter.cols, 30);
+  eq('P2 letter quarter-inch rows', letter.rows, 40);
+  near('P2 quarter inch in mm', letter.cell, 6.35, 0.0001);
+
+  var aida = Grid.compute({ paper: 'a4', cell: 'aida14', margin: 5, gridType: 'aida' });
+  eq('P3 aida 14 columns', aida.cols, 110);
+  eq('P3 aida 14 rows', aida.rows, 158);
+  eq('P3 aida count reported', aida.count, 14);
+  eq('P3 stitch total', aida.stitchCount, 110 * 158);
+  near('P3 aida cell', aida.cell, 1.8143, 0.001);
+  var aida18 = Grid.compute({ paper: 'a4', cell: 'aida18', margin: 5 });
+  ok('P3 18-count fits more stitches', aida18.cols > aida.cols);
+
+  var custom = Grid.compute({ paper: 'a5', cell: 'custom', customValue: 3, customUnit: 'mm', margin: 2 });
+  eq('P4 custom 3 mm columns', custom.cols, 48);
+  eq('P4 custom 3 mm rows', custom.rows, 68);
+  var inchCustom = Grid.compute({ paper: 'a5', cell: 'custom', customValue: 0.25, customUnit: 'in', margin: 2 });
+  near('P4 custom quarter inch', inchCustom.cell, 6.35, 0.0001);
+
+  ok('P5 margin too large is an error', !!Grid.compute({ paper: 'a4', cell: 'mm10', margin: 120 }).error);
+  ok('P5 zero cell is an error', !!Grid.compute({ paper: 'a4', cell: 'custom', customValue: 0 }).error);
+  ok('P5 cell bigger than paper is an error', !!Grid.compute({ paper: 'a5', cell: 'custom', customValue: 500 }).error);
+  eq('P5 guide off', Grid.compute({ paper: 'a4', cell: 'mm5', margin: 5, guideEvery: 0 }).guidesX.length, 0);
+  eq('P5 ten-cell guides', Grid.compute({ paper: 'a4', cell: 'mm5', margin: 5, guideEvery: 10 }).guidesX.length, 3);
+  eq('P5 unknown paper falls back to A4', Grid.compute({ paper: 'tabloid', cell: 'mm5' }).paper, 'a4');
+
+  var svgA4 = Grid.buildSvg({ paper: 'a4', cell: 'mm5', margin: 5, guideEvery: 5, centerMarks: false });
+  ok('P6 svg is millimetres wide', svgA4.indexOf('width="210mm"') > 0);
+  ok('P6 svg is millimetres tall', svgA4.indexOf('height="297mm"') > 0);
+  ok('P6 svg viewBox is in mm', svgA4.indexOf('viewBox="0 0 210 297"') > 0);
+  eq('P6 one line per column plus one', (svgA4.match(/<line/g) || []).length, 41 + 58);
+  var dotGrid = Grid.buildSvg({ paper: 'a4', cell: 'dot5', margin: 5, guideEvery: 5, centerMarks: false });
+  eq('P6 dot grid draws a dot per intersection', (dotGrid.match(/<circle/g) || []).length, 41 * 58);
+  eq('P6 dot grid draws no grid lines', (dotGrid.match(/<line/g) || []).length, 0);
+  ok('P6 line colour applied', svgA4.indexOf('#334155') > 0 || svgA4.indexOf('stroke=') > 0);
+  ok('P6 numbers printed', svgA4.indexOf('>10</text>') > 0);
+  var noNumbers = Grid.buildSvg({ paper: 'a4', cell: 'mm5', margin: 5, showNumbers: false, centerMarks: false });
+  ok('P6 numbers can be turned off', noNumbers.length < svgA4.length);
+  var withMarks = Grid.buildSvg({ paper: 'a4', cell: 'mm5', margin: 5, centerMarks: true });
+  ok('P6 centre markers add geometry', withMarks.length > noNumbers.length);
+  var aidaSvg = Grid.buildSvg({ paper: 'a4', cell: 'aida14', margin: 5, gridType: 'aida', centerMarks: false });
+  eq('P6 aida holes drawn', (aidaSvg.match(/<circle/g) || []).length, 111 * 159);
+
+  var sum = Grid.summary({ paper: 'a4', cell: 'mm5', margin: 5 });
+  eq('P7 summary headline', sum.headline, '40 × 57 cells');
+  ok('P7 summary detail names the paper', sum.detail.indexOf('A4') === 0);
+
+  /* ---------------- 24. Morse, Braille and NATO ---------------- */
+  eq('M0 SOS in Morse', Signal.textToMorse('SOS'), '... --- ...');
+  eq('M0 words separated by a slash', Signal.textToMorse('HI ME'), '.... .. / -- .');
+  eq('M0 lowercase handled', Signal.textToMorse('sos'), '... --- ...');
+  eq('M0 digits', Signal.textToMorse('10'), '.---- -----');
+  eq('M0 punctuation', Signal.textToMorse('?'), '..--..');
+  eq('M0 unknown becomes a question mark code', Signal.textToMorse('~'), '..--..');
+  eq('M0 decode SOS', Signal.morseToText('... --- ...'), 'SOS');
+  eq('M0 decode a phrase', Signal.morseToText('.... .. / -- .'), 'HI ME');
+  eq('M0 decode long gaps as word breaks', Signal.morseToText('.... ..   -- .'), 'HI ME');
+  eq('M0 decode typographic dots', Signal.morseToText('··· −−− ···'), 'SOS');
+  eq('M0 decode unknown code', Signal.morseToText('........'), '?');
+  eq('M0 round trip', Signal.morseToText(Signal.textToMorse('HELLO WORLD')), 'HELLO WORLD');
+
+  eq('M1 braille a', Signal.textToBraille('a'), '\u2801');
+  eq('M1 braille abc', Signal.textToBraille('abc'), '\u2801\u2803\u2809');
+  eq('M1 braille z', Signal.textToBraille('z'), '\u2835');
+  eq('M1 capital sign', Signal.textToBraille('A'), '\u2820\u2801');
+  eq('M1 number sign', Signal.textToBraille('42'), '\u283c\u2819\u2803');
+  eq('M1 one number sign for a run', (Signal.textToBraille('123').match(/\u283c/g) || []).length, 1);
+  eq('M1 decode braille', Signal.brailleToText('\u2801\u2803\u2809'), 'abc');
+  eq('M1 decode capital', Signal.brailleToText('\u2820\u2801'), 'A');
+  eq('M1 decode number sign', Signal.brailleToText('\u283c\u2819\u2803'), '42');
+  eq('M1 braille round trip', Signal.brailleToText(Signal.textToBraille('Hello 42')), 'Hello 42');
+  eq('M1 braille round trip with punctuation', Signal.brailleToText(Signal.textToBraille('The end.')), 'The end.');
+  ok('M1 space kept', Signal.textToBraille('a b').indexOf(' ') > 0);
+  eq('M1 unknown character becomes a question mark', Signal.textToBraille('☃'), '?');
+  eq('M1 capital indicator can be turned off', Signal.textToBraille('A', { capitalIndicator: false }), '\u2801');
+
+  eq('M2 NATO letters', Signal.textToNato('ab'), 'Alpha Bravo');
+  eq('M2 NATO digits', Signal.textToNato('12'), 'One Two');
+  eq('M2 NATO word break', Signal.textToNato('a b'), 'Alpha / Bravo');
+  eq('M2 NATO juliett spelling', Signal.textToNato('j'), 'Juliett');
+
+  var t20 = Signal.timing(20);
+  near('M3 20 wpm unit', t20.unit, 60, 1e-9);
+  near('M3 20 wpm dash', t20.dash, 180, 1e-9);
+  near('M3 20 wpm letter gap', t20.letterGap, 180, 1e-9);
+  near('M3 20 wpm word gap', t20.wordGap, 420, 1e-9);
+  near('M3 invalid speed falls back to 18', Signal.timing(0).unit, 1200 / 18, 1e-9);
+  near('M3 speed is capped at 60', Signal.timing(200).unit, 20, 1e-9);
+
+  var sos = Signal.encode('SOS', { wpm: 20, freq: 700 });
+  eq('M4 three letters marked', sos.marks.length, 3);
+  near('M4 letter one starts at zero', sos.marks[0].start, 0, 1e-9);
+  near('M4 letter one lasts five units', sos.marks[0].end, 300, 1e-9);
+  near('M4 letter two starts after the letter gap', sos.marks[1].start, 420, 1e-9);
+  near('M4 total duration after trimming', sos.durationMs, 1500, 1);
+  ok('M4 audio starts with a tone', sos.segments[0].tone === true);
+  ok('M4 dash is three times a dot', (function () {
+    var tones = sos.segments.filter(function (s) { return s.tone; });
+    return Math.abs(tones[3].ms - tones[0].ms * 3) < 1e-9;
+  })());
+
+  var wav = Signal.buildWav(sos, { sampleRate: 22050 });
+  eq('M5 wav length matches samples', wav.bytes.length, 44 + wav.samples * 2);
+  eq('M5 riff tag', String.fromCharCode(wav.bytes[0], wav.bytes[1], wav.bytes[2], wav.bytes[3]), 'RIFF');
+  eq('M5 wave tag', String.fromCharCode(wav.bytes[8], wav.bytes[9], wav.bytes[10], wav.bytes[11]), 'WAVE');
+  eq('M5 fmt chunk', String.fromCharCode(wav.bytes[12], wav.bytes[13], wav.bytes[14], wav.bytes[15]), 'fmt ');
+  eq('M5 data chunk', String.fromCharCode(wav.bytes[36], wav.bytes[37], wav.bytes[38], wav.bytes[39]), 'data');
+  eq('M5 16-bit mono', wav.bytes[22], 1);
+  eq('M5 header size field', wav.bytes[4] | (wav.bytes[5] << 8) | (wav.bytes[6] << 16) | (wav.bytes[7] << 24), 36 + wav.samples * 2);
+  eq('M5 sample rate field', wav.bytes[24] | (wav.bytes[25] << 8) | (wav.bytes[26] << 16) | (wav.bytes[27] << 24), 22050);
+  ok('M5 data uri prefix', wav.dataUri.indexOf('data:audio/wav;base64,') === 0);
+  ok('M5 audio is not silent', (function () {
+    for (var i = 44; i < Math.min(wav.bytes.length, 400); i += 2) {
+      if (wav.bytes[i] !== 0 || wav.bytes[i + 1] !== 0) return true;
+    }
+    return false;
+  })());
+
+  var analysis = Signal.analyse('SOS');
+  eq('M6 characters', analysis.characters, 3);
+  eq('M6 dots', analysis.dots, 6);
+  eq('M6 dashes', analysis.dashes, 3);
+  eq('M6 words', analysis.words, 1);
+  ok('M6 duration is positive', analysis.seconds > 0);
+
 
   return { pass: pass, fails: fails };
 }

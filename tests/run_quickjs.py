@@ -24,7 +24,9 @@ for name, var in [("calc-concrete.js", "ConcreteCalc"), ("calc-seller.js", "Sell
                   ("calc-generator.js", "GeneratorCalc"), ("calc-towing.js", "TowingCalc"),
                   ("calc-aquarium.js", "AquariumCalc"), ("calc-pool.js", "PoolCalc"),
                   ("calc-dcwire.js", "DcWireCalc"), ("calc-epoxy.js", "EpoxyCalc"),
-                  ("calc-tile.js", "TileCalc"), ("calc-sprayer.js", "SprayerCalc")]:
+                  ("calc-tile.js", "TileCalc"), ("calc-sprayer.js", "SprayerCalc"),
+                  ("guitar-chord.js", "ChordCalc"), ("seating-plan.js", "SeatingCalc"),
+                  ("grid-paper.js", "GridCalc"), ("signal-codec.js", "SignalCalc")]:
     src = (ROOT / "assets/js" / name).read_text(encoding="utf-8")
     parts.append("var module = {exports: {}};\n" + src + f"\nvar {var} = module.exports;\n")
 
@@ -33,7 +35,8 @@ cases = (ROOT / "tests/cases.js").read_text(encoding="utf-8").replace(
 )
 parts.append(cases)
 parts.append("""
-var result = runAll(ConcreteCalc, SellerCalc, SensCalc, TruckingCalc, GravelCalc, CobraCalc, EvCalc, StairCalc, BatteryCalc, StreamerCalc, Print3DCalc, ExifScan, GeneratorCalc, TowingCalc, AquariumCalc, PoolCalc, DcWireCalc, EpoxyCalc, TileCalc, SprayerCalc);
+var result = runAll(ConcreteCalc, SellerCalc, SensCalc, TruckingCalc, GravelCalc, CobraCalc, EvCalc, StairCalc, BatteryCalc, StreamerCalc, Print3DCalc, ExifScan, GeneratorCalc, TowingCalc, AquariumCalc, PoolCalc, DcWireCalc, EpoxyCalc, TileCalc, SprayerCalc,
+  ChordCalc, SeatingCalc, GridCalc, SignalCalc);
 JSON.stringify({pass: result.pass, fails: result.fails});
 """)
 

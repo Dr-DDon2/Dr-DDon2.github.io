@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<title>Guitar Chord Diagram Generator — Interactive Fretboard, SVG &amp; PNG</title>
+<meta name="description" content="Draw any guitar chord on a clickable six-string fretboard: open and muted strings, finger numbers, barres, start fret and 4–6 frets shown. 22 presets, six tunings, and a real SVG or transparent 2× PNG download — no sign-up.">
+<link rel="canonical" href="https://dr-ddon2.github.io/guitar-chord-chart/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Custom Guitar Chord Diagram Generator">
+<meta property="og:description" content="Click the fretboard, name the chord, download a clean SVG or a transparent high-resolution PNG.">
+<meta property="og:url" content="https://dr-ddon2.github.io/guitar-chord-chart/">
+<meta property="og:site_name" content="Toolbench">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129a">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Guitar Chord Diagram Generator","url":"https://dr-ddon2.github.io/guitar-chord-chart/","applicationCategory":"MusicApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draw guitar chord diagrams on an interactive fretboard and export them as SVG or high-resolution PNG."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a barre chord?","acceptedAnswer":{"@type":"Answer","text":"Place dots on two or more strings at the same fret and give them the same finger number — the tool draws them as one bar with the number in the middle."}},{"@type":"Question","name":"Can I use this for alternate tunings?","acceptedAnswer":{"@type":"Answer","text":"Yes. Standard, Drop D, DADGAD, Open G, Open D and half-step-down are built in, and the note readout tells you what each dot sounds."}},{"@type":"Question","name":"Is the PNG transparent?","acceptedAnswer":{"@type":"Answer","text":"Yes. The PNG is drawn from the same vectors onto an empty canvas, so it drops onto a slide or a coloured page without a white box."}}]}
+</script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/">DC wire gauge</a>
+          <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/">Epoxy resin mix</a>
+          <a href="/sprayer-mix/">Sprayer tank mix</a>
+          <a href="/guitar-chord-chart/" aria-current="page">Guitar chord diagrams</a>
+          <a href="/seating-chart/">Seating chart planner</a>
+          <a href="/printable-grid/">Printable grid paper</a>
+          <a href="/morse-braille/">Morse, Braille &amp; NATO</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Guitar chord diagrams</nav>
+      <h1>Custom Guitar Chord Diagram Generator</h1>
+      <p>Build the chord you actually play: tap strings to mute or open them, place dots on frets, number the fingers and watch a barre appear when one finger covers several strings. Then take it away as a vector SVG or a transparent PNG at two, three or four times the size.</p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="gc-controls-h">
+        <h2 id="gc-controls-h">Build the chord</h2>
+        <p class="panel-sub">Click the fretboard to place dots. Every export is generated from this diagram, not a screenshot.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="chordName">Chord name</label>
+            <input id="chordName" type="text" value="C" maxlength="24" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="tuning">Tuning</label>
+            <select id="tuning"></select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="startFret">Starting fret</label>
+            <select id="startFret"></select>
+          </div>
+          <div class="field">
+            <label for="fretCount">Frets shown</label>
+            <select id="fretCount">
+              <option value="4">4 frets</option>
+              <option value="5" selected>5 frets</option>
+              <option value="6">6 frets</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">Finger for the next dot</span>
+          <div class="chips" id="fingerChips" role="group" aria-label="Finger number">
+            <button class="chip is-active" type="button" data-finger="1">Index 1</button>
+            <button class="chip" type="button" data-finger="2">Middle 2</button>
+            <button class="chip" type="button" data-finger="3">Ring 3</button>
+            <button class="chip" type="button" data-finger="4">Pinky 4</button>
+            <button class="chip" type="button" data-finger="0">No number</button>
+          </div>
+          <p class="hint">A dot already on the board cycles 1 → 2 → 3 → 4 → blank when you click it again. Two dots with the same finger on one fret are drawn as a barre.</p>
+        </div>
+
+        <div class="field">
+          <span class="label">Quick presets</span>
+          <div class="chips" id="presets"></div>
+        </div>
+
+        <details class="advanced">
+          <summary>Display options</summary>
+          <div class="adv-body">
+            <div class="check"><input id="showFingers" type="checkbox" checked><label for="showFingers">Show finger numbers</label></div>
+            <div class="check"><input id="showTuning" type="checkbox" checked><label for="showTuning">Show tuning letters under the grid</label></div>
+            <div class="check"><input id="showNotes" type="checkbox"><label for="showNotes">Show the note each dot sounds</label></div>
+            <div class="field" style="margin-top:12px">
+              <label for="exportScale">PNG scale</label>
+              <select id="exportScale">
+                <option value="2" selected>2× (sharp on retina, print ready)</option>
+                <option value="3">3× (very large, posters)</option>
+                <option value="4">4× (maximum)</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <div class="tool-actions">
+          <button class="btn btn-primary" type="button" id="dlSvg">Download SVG</button>
+          <button class="btn btn-ghost" type="button" id="dlPng">Download PNG</button>
+          <button class="btn btn-ghost" type="button" id="resetChord">Reset</button>
+        </div>
+        <p class="hint" id="saveNote">The SVG is vector text-free geometry — it stays sharp at any size. The PNG is written from a canvas at the scale above, with a transparent background.</p>
+      </section>
+
+      <section class="panel results" aria-labelledby="gc-result-h">
+        <span class="label" id="gc-result-h">Your diagram</span>
+        <div class="big-number" id="chordTitle">C</div>
+        <div class="big-sub" id="chordSub">3 dots · frets 1–5 · standard tuning</div>
+
+        <div class="stage" id="stage" style="margin-top:14px">
+          <div id="stageSvg" style="width:100%;max-width:300px"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Sounding strings</div><div class="k-value" id="kSounding">5<small> of 6</small></div></div>
+          <div class="kpi"><div class="k-label">Open strings</div><div class="k-value" id="kOpen">3</div></div>
+          <div class="kpi"><div class="k-label">Muted</div><div class="k-value" id="kMuted">1</div></div>
+          <div class="kpi"><div class="k-label">Chord notes</div><div class="k-value" id="kNotes" style="font-size:1rem">C E G</div></div>
+        </div>
+
+        <div class="note" id="noteList">Notes low to high: C, E, G, C, E</div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What a chord diagram is for</h2>
+      <p>A chord diagram is a map of six strings and a handful of frets, drawn so that someone who cannot read a single note of staff notation can still put their fingers in the right place. It is the oldest piece of guitar notation in continuous use, and it survived for a reason: it shows the two things a beginner needs, which string to press and which fret to press it at, without asking them to think about pitch at all.</p>
+      <p>The diagram you are building above is the same object a teacher sketches on the back of a worksheet, with two differences. First, it is exact: the dots sit on the fret the model says they do, and a barre is drawn as one bar instead of five separate dots. Second, it is a real file. You can hand a student a vector SVG that prints crisply at A4, drop the transparent PNG into a slide or a chat message, or paste the SVG into a document and scale it to a poster without it turning into a staircase of pixels.</p>
+
+      <h2>How to read the grid</h2>
+      <p>The six vertical lines are the strings. The thickest line on the left is the low E string, closest to your chin; the thinnest on the right is the high E, closest to the floor. This is the reverse of most tablature, and it matches the view you get looking down at your own fretting hand.</p>
+      <p>Horizontal lines are frets, but they are not the metal. Each line is the fret wire itself, and the space between two lines is the fret you press. A dot in the second space from the top is a finger behind the second fret.</p>
+      <p>Above the grid, each string carries a letter or a symbol. An <strong>O</strong> means the string is played open — no finger at all. An <strong>X</strong> means it is not played: let it sit silent, usually by resting a finger lightly on it or by starting the strum below it. Below the grid the tuning is named, string by string, so the diagram is self-contained when it is printed on its own.</p>
+      <p>Numbers inside the dots are the fingers: 1 index, 2 middle, 3 ring, 4 pinky. A capital T, which this tool leaves out by default, means the thumb wrapped over the neck. A barre appears as a rounded bar spanning several strings at one fret, with the finger number centred on it — the standard way to show that one finger is doing the work of several.</p>
+
+      <h2>Why an exact diagram beats a screenshot</h2>
+      <p>Most chord charts on the internet are bitmap images sized for a web page. They look acceptable on a phone and terrible in a printed handout, and there is no way to move a single dot. A chord often needs one adjustment to suit a hand, a song or a particular guitar: a beginner cannot reach the third fret stretch in a C add 9, a player with small hands wants a simpler F, a teacher wants to show the same chord in a different position up the neck.</p>
+      <p>Because this page draws the diagram from a data model, every change is a real change. Move the starting fret and the dots shift with the window. Change the tuning and the open string letters and the sounding notes update, which is what makes the tool useful for drop D, DADGAD, open G, open D and half-step-down players instead of only standard tuning.</p>
+      <p>The SVG output is geometry: lines, circles, arcs and text elements. It contains no embedded font, no raster layer and no invisible bounding box, so it can be recoloured in a vector editor, placed inline in a webpage, or printed at any size. The PNG output is rendered from that same SVG onto a canvas at two, three or four times the diagram size, so it stays sharp on a retina display and holds up when a 260-pixel diagram is printed at 8 cm wide.</p>
+
+      <h2>Alternate tunings, and why the dots move</h2>
+      <p>A chord shape is not a chord. The same finger pattern sounds like a G major in standard tuning and a different chord entirely once the low E is dropped to D, because the intervals between the strings have changed. That is why the tuning selector changes more than the letters printed under the grid: it changes which note each dot sounds, and the page reports those notes so you can check the voicing by ear or against a tuner.</p>
+      <p>Drop D lowers the sixth string by two semitones, which turns the familiar D shape into a power chord with a root on the bottom and makes one-finger riffs possible. DADGAD lowers the first, second and sixth strings, producing a suspended, modal sound that suits Celtic and folk accompaniment; chords that were major in standard tuning become suspended, and the diagram is how you find out which shape still works.</p>
+      <p>Open G and open D tune the guitar so that strumming all six strings open already sounds a major chord. Slide players use them because a single barre anywhere on the neck is a chord, and the shapes you already know translate into new names. Half-step-down tuning lowers every string by one semitone for a singer who needs the key a little lower, and the shapes do not change at all — which is exactly why the note readout is useful: it tells you the sounding pitch, not just the shape.</p>
+
+      <h2>Worked example: C, F and B flat</h2>
+      <p><strong>C major</strong> is a good first case. The preset puts a finger on the second string at the first fret (index), the fourth string at the second fret (middle), and the fifth string at the third fret (ring). The sixth string is muted with an X, and the first and third strings ring open. The notes are C, E, G, C and E — a root, a third and a fifth twice over, which is why the chord sounds full without any doubling tricks.</p>
+      <p><strong>F major</strong> is the chord that stops beginners. The preset shows the full barre form: the index finger lies across all six strings at the first fret, the middle finger takes the third string at the second fret, and the ring and pinky take the fourth and fifth strings at the third fret. In the diagram the barre is one rounded bar rather than six dots, because six dots would suggest six separate fingers and hide the actual difficulty, which is the barre.</p>
+      <p><strong>B flat</strong> is the same shape moved up one fret, with the sixth string muted because the root is on the fifth string. The starting-fret window shifts to show frets one to five, and the diagram adds a "1fr" label so nobody mistakes the nut for a fret. Compare it with the F diagram and the pattern is identical: this is why players learn shapes and move them, and why a diagram generator has to support a starting fret at all.</p>
+
+      <h2>Teaching, printing and sharing</h2>
+      <p>A chord diagram is a worksheet component. Teachers build a page of eight chords for a beginner's first week, a church music team charts a song in a key the congregation can sing, a guitar club prints a sheet for a workshop. In all three cases the diagram has to be legible at arm's length on paper, and a screenshot pulled from a phone is not. The SVG download opens in Illustrator, Inkscape or Figma at any size, and the PNG at 2× is already 520 pixels wide, enough for a 5 cm printed diagram at 300 dpi.</p>
+      <p>Because the diagram is generated from the six fret values and nothing else, it is also small. A page of thirty chords is thirty short vectors, not thirty photos, so a worksheet stays under a megabyte and prints instantly. Nothing is uploaded, stored or tracked: the diagram exists in the tab until you download it, and the file is written by your own browser.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>How do I make a barre chord?</summary>
+        <div class="faq-body"><p>Place dots on two or more strings at the same fret and give them the same finger number — the tool draws them as one bar with the number in the middle. The F preset is the quickest way to see it: index finger across all six strings at fret one, ring and pinky on the third fret.</p></div>
+      </details>
+      <details class="faq"><summary>Why does the starting fret jump when I add a high dot?</summary>
+        <div class="faq-body"><p>The window always keeps the highest dot visible. If you place a dot at fret 9 while showing frets 1–5, the window slides to frets 5–9 and the left edge gains a "5fr" label. That is the same convention printed chord books use, and it prevents a dot from silently disappearing off the top of the grid.</p></div>
+      </details>
+      <details class="faq"><summary>Can I use this for bass or ukulele?</summary>
+        <div class="faq-body"><p>The grid is fixed at six strings, so a four-string ukulele or a five-string bass does not map cleanly. The shapes and tuning presets are guitar-specific; for ukulele, a dedicated four-string chart is the better tool.</p></div>
+      </details>
+      <details class="faq"><summary>What does the PNG background look like?</summary>
+        <div class="faq-body"><p>Transparent. The diagram is ink on an empty canvas, so it drops onto a coloured slide, a worksheet header or a dark video overlay without a white box around it. The SVG has no background either; if you need white, add a filled rectangle in your editor.</p></div>
+      </details>
+      <details class="faq"><summary>Are the chord presets the only correct fingerings?</summary>
+        <div class="faq-body"><p>No. They are the common open-position voicings, chosen because they are what most teachers show first. A chord has many valid fingerings up the neck, and the point of the editor is that you can build the one that suits your hand. Use a preset as a starting point, then move a dot.</p></div>
+      </details>
+      <details class="faq"><summary>Does the tool record what I build?</summary>
+        <div class="faq-body"><p>No. There is no account and no server: the chord lives in the page's memory and disappears when you close the tab. Download the SVG or PNG if you want to keep it.</p></div>
+      </details>
+      <details class="faq"><summary>Which finger number should a beginner use?</summary>
+        <div class="faq-body"><p>Index on the lowest fret of the shape, then middle, ring and pinky as the frets go up, unless the shape needs a barre or a stretch that makes another assignment easier. The numbers are a suggestion for the hand, not a rule about the chord.</p></div>
+      </details>
+
+      <h2>Before you print</h2>
+      <p>Check the tuning letters under the grid against the guitar in front of you, especially after using an alternate tuning preset. Check that the muted strings are the ones you mean to mute: a stray X on the fifth string turns a full C into a thin one, and it is much easier to spot on a diagram than by ear in the middle of a song. Then download the SVG, place it in your document at the size you need, and print a test page before running thirty copies.</p>
+      <p class="small muted">Chord shapes shown here are common voicings, not a substitute for a teacher's fingering advice. The page does no audio analysis and cannot tell you whether a shape sounds right on your instrument; it only draws what you enter.</p>
+
+      <div class="related">
+        <a href="/printable-grid/"><strong>Printable grid paper</strong><small>Blank fretboard and tab paper at exact scale</small></a>
+        <a href="/seating-chart/"><strong>Seating chart planner</strong><small>For the recital you are handing these diagrams out at</small></a>
+        <a href="/3d-print-cost/"><strong>3D print cost calculator</strong><small>Price a printed guitar stand or pick holder</small></a>
+      </div>
+    </section>
+
+<script src="/assets/js/guitar-chord.js?v=20261129a"></script>
+<script>
+(function () {
+  'use strict';
+  var G = window.GuitarChord;
+  var state = G.fromPreset('C');
+  var activeFinger = 1;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stageSvg');
+  var nameIn = $('chordName');
+  var tuningSel = $('tuning');
+  var startSel = $('startFret');
+  var fretSel = $('fretCount');
+
+  Object.keys(G.TUNINGS).forEach(function (key) {
+    var opt = document.createElement('option');
+    opt.value = key; opt.textContent = G.TUNINGS[key].label;
+    tuningSel.appendChild(opt);
+  });
+  for (var f = 1; f <= 12; f++) {
+    var o = document.createElement('option');
+    o.value = String(f); o.textContent = f === 1 ? '1 (open position)' : f + 'fr';
+    startSel.appendChild(o);
+  }
+
+  var presetWrap = $('presets');
+  G.PRESETS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = p.name; b.setAttribute('data-preset', p.name);
+    presetWrap.appendChild(b);
+  });
+
+  function themeColors() {
+    var cs = getComputedStyle(document.documentElement);
+    return {
+      ink: (cs.getPropertyValue('--text') || '#101828').trim(),
+      line: (cs.getPropertyValue('--muted') || '#475467').trim(),
+      accent: (cs.getPropertyValue('--accent') || '#4f46e5').trim()
+    };
+  }
+
+  function noteSummary() {
+    var notes = [], open = 0, muted = 0;
+    for (var i = 0; i < 6; i++) {
+      if (state.frets[i] === -1) { muted++; continue; }
+      if (state.frets[i] === 0) open++;
+      var n = G.noteAtFret(state.tuning, i, state.frets[i]);
+      if (notes.indexOf(n.name) < 0) notes.push(n.name);
+    }
+    return { notes: notes, open: open, muted: muted, sounding: 6 - muted };
+  }
+
+  function render() {
+    state = G.normalize(state);
+    var colors = themeColors();
+    var opts = {
+      ink: colors.ink, line: colors.line, accent: colors.accent,
+      showFingers: $('showFingers').checked,
+      showTuning: $('showTuning').checked,
+      showNotes: $('showNotes').checked
+    };
+    var svg = G.buildSvg(state, opts);
+    var L = G.layout(state);
+    var hits = L.cells.map(function (c) {
+      return '<rect data-s="' + c.string + '" data-f="' + c.fret + '" data-k="' + c.kind + '" x="' + c.x +
+        '" y="' + c.y + '" width="' + c.w + '" height="' + c.h + '" fill="transparent"/>';
+    }).join('');
+    stage.innerHTML = svg.replace('</svg>', hits + '</svg>');
+
+    $('chordTitle').textContent = state.name || 'Chord';
+    var n = noteSummary();
+    $('chordSub').textContent = L.dots.length + ' dots · frets ' + state.startFret + '–' +
+      (state.startFret + state.fretCount - 1) + ' · ' + G.TUNINGS[state.tuning].label.split('—')[0].trim();
+    $('kSounding').innerHTML = n.sounding + '<small> of 6</small>';
+    $('kOpen').textContent = n.open;
+    $('kMuted').textContent = n.muted;
+    $('kNotes').textContent = n.notes.join(' ') || '—';
+    var all = [];
+    for (var i = 0; i < 6; i++) {
+      all.push(state.frets[i] === -1 ? 'x' : G.noteAtFret(state.tuning, i, state.frets[i]).name);
+    }
+    $('noteList').textContent = 'Notes low to high: ' + all.join(', ') + '. Muted strings are marked x.';
+    nameIn.value = state.name;
+    tuningSel.value = state.tuning;
+    startSel.value = String(state.startFret);
+    fretSel.value = String(state.fretCount);
+
+    Array.prototype.forEach.call(presetWrap.children, function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-preset') === state.name);
+    });
+  }
+
+  stage.addEventListener('click', function (e) {
+    var hit = e.target.closest ? e.target.closest('[data-s]') : null;
+    if (!hit) return;
+    var s = Number(hit.getAttribute('data-s'));
+    var fret = Number(hit.getAttribute('data-f'));
+    if (fret === 0) {
+      if (state.frets[s] > 0) state.frets[s] = 0;
+      else state.frets[s] = state.frets[s] === 0 ? -1 : 0;
+      if (state.frets[s] === 0) state.fingers[s] = 0;
+    } else if (state.frets[s] === fret) {
+      state.fingers[s] = (state.fingers[s] + 1) % 5;
+      if (state.fingers[s] === 0) { /* keep the dot, just drop the number */ }
+    } else {
+      state.frets[s] = fret;
+      state.fingers[s] = activeFinger;
+    }
+    render();
+  });
+
+  nameIn.addEventListener('input', function () { state.name = nameIn.value; render(); });
+  tuningSel.addEventListener('change', function () { state.tuning = tuningSel.value; render(); });
+  startSel.addEventListener('change', function () { state.startFret = Number(startSel.value); render(); });
+  fretSel.addEventListener('change', function () { state.fretCount = Number(fretSel.value); render(); });
+  ['showFingers', 'showTuning', 'showNotes'].forEach(function (id) {
+    $(id).addEventListener('change', render);
+  });
+
+  $('fingerChips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-finger]');
+    if (!b) return;
+    activeFinger = Number(b.getAttribute('data-finger'));
+    Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle('is-active', c === b); });
+  });
+
+  presetWrap.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-preset]');
+    if (!b) return;
+    var next = G.fromPreset(b.getAttribute('data-preset'));
+    if (next) { state = next; render(); }
+  });
+
+  $('resetChord').addEventListener('click', function () {
+    state = G.normalize({ name: 'C', frets: [0, 0, 0, 0, 0, 0], fingers: [0, 0, 0, 0, 0, 0], startFret: 1, fretCount: 5, tuning: tuningSel.value });
+    render();
+  });
+
+  function slug() {
+    return (state.name || 'chord').replace(/[^\w\u00c0-\u024f]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'chord';
+  }
+  function saveBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+  }
+
+  $('dlSvg').addEventListener('click', function () {
+    var svg = G.buildSvg(state, {
+      ink: G.PALETTE_EXPORT.ink, line: G.PALETTE_EXPORT.line, accent: G.PALETTE_EXPORT.accent,
+      showFingers: $('showFingers').checked, showTuning: $('showTuning').checked, showNotes: $('showNotes').checked
+    });
+    saveBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), slug() + '-chord.svg');
+    $('saveNote').textContent = 'SVG saved as ' + slug() + '-chord.svg — ' + Math.round(svg.length / 1024 * 10) / 10 + ' KB of vectors.';
+  });
+
+  $('dlPng').addEventListener('click', function () {
+    var scale = Number($('exportScale').value) || 2;
+    var svg = G.buildSvg(state, {
+      ink: G.PALETTE_EXPORT.ink, line: G.PALETTE_EXPORT.line, accent: G.PALETTE_EXPORT.accent,
+      showFingers: $('showFingers').checked, showTuning: $('showTuning').checked, showNotes: $('showNotes').checked
+    });
+    var L = G.layout(state);
+    var blobUrl = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+    var img = new Image();
+    img.onload = function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(L.width * scale);
+      canvas.height = Math.round(L.height * scale);
+      var ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.drawImage(img, 0, 0, L.width, L.height);
+      URL.revokeObjectURL(blobUrl);
+      canvas.toBlob(function (blob) {
+        if (!blob) { $('saveNote').textContent = 'The browser could not encode the PNG. Try the SVG instead.'; return; }
+        saveBlob(blob, slug() + '-chord-' + scale + 'x.png');
+        $('saveNote').textContent = 'PNG saved at ' + canvas.width + ' × ' + canvas.height + ' px with a transparent background.';
+      }, 'image/png');
+    };
+    img.onerror = function () { $('saveNote').textContent = 'The browser refused to rasterise the SVG. Try the SVG download.'; };
+    img.src = blobUrl;
+  });
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', render);
+  }
+  render();
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators and interactive tools for building, selling, driving, printing and playing. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+        <a href="/guitar-chord-chart/">Guitar chord diagram maker</a>
+        <a href="/seating-chart/">Event seating chart planner</a>
+        <a href="/printable-grid/">Printable graph &amp; Aida grid</a>
+        <a href="/morse-braille/">Morse, Braille &amp; NATO studio</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials, set a price or print a sheet.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/assets/js/site.js?v=20261129a"></script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<title>Morse Code, Braille &amp; NATO Alphabet Converter — Audio, WAV &amp; Quiz</title>
+<meta name="description" content="Convert text to International Morse, Unicode Grade 1 Braille and the NATO phonetic alphabet live, and back again. Play the Morse with adjustable WPM and pitch, download a WAV, tap a key, and practise with a listening or reading quiz.">
+<link rel="canonical" href="https://dr-ddon2.github.io/morse-braille/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morse, Braille &amp; NATO Signal Studio">
+<meta property="og:description" content="Live Morse, Braille and NATO conversion both ways, real beep audio at any WPM, WAV export, a tap key and a quiz.">
+<meta property="og:url" content="https://dr-ddon2.github.io/morse-braille/">
+<meta property="og:site_name" content="Toolbench">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129a">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Morse, Braille & NATO Studio","url":"https://dr-ddon2.github.io/morse-braille/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert text to Morse, Braille and NATO words, decode them back, synthesise audio and export a WAV."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this American or international Morse?","acceptedAnswer":{"@type":"Answer","text":"International (ITU) Morse, the standard used for radio, aviation and signalling today."}},{"@type":"Question","name":"Can this produce contracted (Grade 2) Braille?","acceptedAnswer":{"@type":"Answer","text":"No. It produces Grade 1, which maps one cell to one letter and is what most teaching material starts with."}},{"@type":"Question","name":"Does the audio work on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The first tap creates the audio context; if Play is silent, tap it once more, and check that silent mode is off."}}]}
+</script>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/">DC wire gauge</a>
+          <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/">Epoxy resin mix</a>
+          <a href="/sprayer-mix/">Sprayer tank mix</a>
+          <a href="/guitar-chord-chart/">Guitar chord diagrams</a>
+          <a href="/seating-chart/">Seating chart planner</a>
+          <a href="/printable-grid/">Printable grid paper</a>
+          <a href="/morse-braille/" aria-current="page">Morse, Braille &amp; NATO</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Morse, Braille &amp; NATO</nav>
+      <h1>Morse Code, Braille &amp; NATO Signal Studio</h1>
+      <p>Type once and see the same message in three signals: dots and dashes, six-dot Braille cells, and the words a pilot would say down a radio. Decode any of them back, hear the Morse at your own speed, save it as a WAV, and practise by tapping or naming what you hear.</p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="mb-text-h">
+        <h2 id="mb-text-h">Text to signals</h2>
+        <p class="panel-sub">Type anything. Morse, Braille and the NATO alphabet update as you type, in the browser.</p>
+
+        <div class="field">
+          <label for="textInput">Your message</label>
+          <textarea id="textInput" rows="3" maxlength="400">SOS</textarea>
+          <p class="hint">Letters A–Z, digits, and common punctuation. Unknown characters are shown as ? rather than dropped silently.</p>
+        </div>
+
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="label" style="margin:0">International Morse</span>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy="morseOut">Copy</button>
+          </div>
+          <div class="mono-box" id="morseOut" aria-live="polite">...</div>
+        </div>
+
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="label" style="margin:0">Unicode Braille (Grade 1)</span>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy="brailleOut">Copy</button>
+          </div>
+          <div class="mono-box big" id="brailleOut" aria-live="polite">⠠⠎⠕⠎</div>
+          <p class="hint">The screen reader and most fonts render these as raised dots. ⠠ marks a capital, ⠼ starts a number.</p>
+        </div>
+
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="label" style="margin:0">NATO phonetic alphabet</span>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy="natoOut">Copy</button>
+          </div>
+          <div class="mono-box" id="natoOut" style="font-family:var(--font);font-size:.92rem">Sierra Oscar Sierra</div>
+          <p class="hint">Say it down a phone line: “Sierra Oscar Sierra” survives a bad connection that “S O S” does not.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Characters</div><div class="k-value" id="kChars">3</div></div>
+          <div class="kpi"><div class="k-label">Morse symbols</div><div class="k-value" id="kSymbols">9</div></div>
+          <div class="kpi"><div class="k-label">Sending time</div><div class="k-value" id="kTime">2.1<small> s</small></div></div>
+          <div class="kpi"><div class="k-label">Words</div><div class="k-value" id="kWords">1</div></div>
+        </div>
+      </section>
+
+      <section class="panel results" aria-labelledby="mb-audio-h">
+        <span class="label" id="mb-audio-h">Listen and decode</span>
+        <div class="big-number" id="audioHero">18 WPM</div>
+        <div class="big-sub" id="audioSub">700 Hz · 2.1 s of audio · press Play</div>
+
+        <div class="slider-row" style="margin-top:14px">
+          <div class="field mb0" style="margin:0">
+            <label for="wpm">Speed (words per minute)</label>
+            <input id="wpm" type="range" min="5" max="35" value="18" step="1">
+          </div>
+          <output id="wpmOut" for="wpm">18</output>
+        </div>
+        <div class="slider-row" style="margin:10px 0 0">
+          <div class="field mb0" style="margin:0">
+            <label for="freq">Pitch (Hz)</label>
+            <input id="freq" type="range" min="350" max="1000" value="700" step="10">
+          </div>
+          <output id="freqOut" for="freq">700</output>
+        </div>
+
+        <div class="mono-box" id="playMorse" style="margin-top:14px;font-size:1.05rem;letter-spacing:.04em"></div>
+
+        <div class="tool-actions" style="margin-top:12px">
+          <button class="btn btn-primary" type="button" id="playBtn">Play</button>
+          <button class="btn btn-ghost" type="button" id="stopBtn">Stop</button>
+          <button class="btn btn-ghost" type="button" id="dlWav">Download WAV</button>
+        </div>
+        <p class="hint" id="audioStatus">Audio is generated locally with the Web Audio API. Nothing is sent anywhere.</p>
+
+        <details class="advanced" open>
+          <summary>Decode a signal</summary>
+          <div class="adv-body">
+            <div class="field">
+              <label for="morseIn">Morse → text</label>
+              <input id="morseIn" type="text" value="... --- ..." autocomplete="off" spellcheck="false">
+              <p class="hint" id="morseDecoded">SOS</p>
+            </div>
+            <div class="field">
+              <label for="brailleIn">Braille → text</label>
+              <input id="brailleIn" type="text" value="⠠⠓⠑⠇⠇⠕" autocomplete="off" spellcheck="false">
+              <p class="hint" id="brailleDecoded">Hello</p>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="mb-tap-h">
+        <h2 id="mb-tap-h">Tap key</h2>
+        <p class="panel-sub">A short press is a dot, a long press is a dash. Works with a mouse, a thumb, or the space bar.</p>
+        <button class="tap-pad" type="button" id="tapPad">Press and hold
+
+          <span style="display:block;font-weight:600;font-size:.85rem;color:var(--muted)">tap = dot · hold = dash</span>
+        </button>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-ghost btn-sm" type="button" id="letterGap">Letter gap</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="wordGap">Word gap</button>
+        </div>
+        <div class="mono-box" id="tappedOut" style="margin-top:12px">…</div>
+        <p class="hint" id="tappedText">Nothing tapped yet.</p>
+        <button class="btn btn-ghost btn-sm" type="button" id="clearTap" style="margin-top:8px">Clear</button>
+      </section>
+
+      <section class="panel" aria-labelledby="mb-quiz-h">
+        <h2 id="mb-quiz-h">Practice</h2>
+        <p class="panel-sub">Ten questions, one letter at a time. Listen and name it, or read the code and name it.</p>
+        <div class="row">
+          <div class="field">
+            <label for="quizMode">Mode</label>
+            <select id="quizMode">
+              <option value="listen" selected>Listen — name the letter</option>
+              <option value="read">Read — name the letter</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quizAnswer">Your answer</label>
+            <input id="quizAnswer" type="text" maxlength="1" autocomplete="off" spellcheck="false" placeholder="A">
+          </div>
+        </div>
+        <div class="big-sub" id="quizPrompt" style="font-family:var(--mono);font-size:1.5rem;min-height:2.2rem">Press Start</div>
+        <div class="tool-actions" style="margin-top:12px">
+          <button class="btn btn-primary" type="button" id="quizStart">Start</button>
+          <button class="btn btn-ghost" type="button" id="quizCheck">Check</button>
+          <button class="btn btn-ghost" type="button" id="quizReplay">Replay</button>
+        </div>
+        <p class="hint" id="quizResult">No questions yet.</p>
+        <p class="small muted" id="quizScore">Score 0 / 0</p>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>Three alphabets, one message</h2>
+      <p>Morse code, Braille and the NATO phonetic alphabet were invented in three different centuries for three different problems, and they have one thing in common: each turns ordinary text into a form that survives a channel which destroys ordinary text. Morse survives a noisy radio channel and a wire that only knows on and off. Braille survives fingers instead of eyes. The NATO alphabet survives a telephone line, a cockpit radio and a call centre headset.</p>
+      <p>This page converts between them live, in both directions, and plays the Morse as audio you can slow down, speed up, download, or practise by tapping. It is a learning tool and a utility: a scout working on a signalling badge, a ham radio operator checking a callsign, a teacher making a Braille worksheet, a pilot spelling a tail number, a puzzle maker hiding a message in dots.</p>
+
+      <h2>Morse: the original digital code</h2>
+      <p>Morse encodes each character as a sequence of short and long signals. A dot is one unit of time, a dash is three units, the silent gap between the parts of one letter is one unit, the gap between letters is three, and the gap between words is seven. Those four numbers — 1, 3, 1, 3, 7 — are the whole specification. Everything else is which pattern belongs to which character.</p>
+      <p>A–Z and 0–9 are fixed by international treaty and have been since 1865; punctuation was added later and is less universal. SOS is three dots, three dashes, three dots, sent as one continuous signal with no letter gaps, which is why it is so recognisable: it is the simplest pattern that no ordinary transmission produces by accident.</p>
+      <p>Speed is measured in words per minute, and the “word” is a fiction: the standard is PARIS, five characters of 50 units, so a minute at 20 WPM is 1,200 units and one unit is 60 milliseconds. The tool uses that exact relationship. A dot at 20 WPM is 60 ms, a dash 180 ms, a letter gap 180 ms and a word gap 420 ms, and the audio you hear is scheduled from those numbers rather than approximated by a timer.</p>
+      <p>Because the timing is generated rather than recorded, the same message can be played at 5 WPM for a beginner and at 35 WPM for practice, at any pitch between 350 and 1,000 Hz, without the pitch drifting or the rhythm smearing. That is the advantage of synthesis over an MP3 of somebody else's practice file.</p>
+
+      <h2>Braille: six dots, sixty-four patterns</h2>
+      <p>A Braille cell is six dots in two columns of three, numbered 1 to 3 down the left and 4 to 6 down the right. Sixty-four combinations, including the empty cell, cover the alphabet, the digits, punctuation and a set of indicators. Grade 1 — the uncontracted form used here — maps one cell to one letter, which makes it the right level for a worksheet, a label or a first lesson.</p>
+      <p>Digits reuse the letters a to j behind a number sign, so 1 is the letter a, 2 is b, and 0 is j. A capital sign precedes a capital letter. That is why "Hello 42" is written ⠠⠓⠑⠇⠇⠕ ⠼⠙⠃: a capital sign, five letters, a space, a number sign, then the cells for 4 and 2. Read the reverse direction and the tool understands the same conventions.</p>
+      <p>Unicode puts Braille in a block starting at U+2800, and the low six bits of each code point are the dots. That matters practically: the characters can be copied into a document, pasted into a chat, searched and stored as text, and a screen reader or a Braille display can render them. They are not an image of dots; they are the dots.</p>
+      <p>Braille is not a font trick, though. A print-out of Unicode Braille is a visual reference for a sighted teacher, not a tactile page. Producing real embossed Braille needs a Braille printer or a slate and stylus, and the paper has to be heavier than office stock. This page generates the text; the embossing is a separate step.</p>
+
+      <h2>The NATO alphabet: spelling that survives noise</h2>
+      <p>The phonetic alphabet assigns a word to every letter: Alpha, Bravo, Charlie and so on, with Juliett spelled with two t's for French readers and Alfa spelled without the ph for the same reason. Digits get words too: Zero, One, Two. It exists because many consonant sounds are acoustically close — B, D, E, P, T, V all rhyme in English — and a bad line turns a callsign into a guess.</p>
+      <p>The tool spells your text word by word: letters become words, digits become number words, and word breaks become a slash. “SOS” becomes “Sierra Oscar Sierra”, which a listener can write down correctly on the first pass. For radio work the standard is to say each word clearly and pause between words rather than between letters, which is why the output is grouped by word.</p>
+
+      <h2>Learning Morse by ear, not by chart</h2>
+      <p>The mistake most beginners make is memorising the chart as dots and dashes and then counting them while listening. Counting does not survive speed: at 20 WPM a letter lasts a fraction of a second, and there is no time to count three dashes. The standard advice is to learn each letter as a rhythm — a sound shape — from the beginning, at a speed fast enough that counting is impossible, and to practise in short sessions.</p>
+      <p>That is what the WPM control is for. Start at 12 to 15 WPM with the letters you know, say the letter out loud as soon as you recognise it, and only then check the answer. The quiz in Listen mode does exactly that: it plays one letter and asks you to name it, without showing the dots. Read mode is the other direction, for sending and for reading a printed code.</p>
+      <p>The tap key gives the sending side the same treatment. A short press is a dot, a long press is a dash, with 180 ms as the boundary — roughly the dot length at 15 WPM. Tap a letter, add a letter gap, and the page decodes what you sent. It is a slow way to send a message and a fast way to feel where the rhythm lives.</p>
+
+      <h2>Worked example: SOS, and a callsign</h2>
+      <p>Type SOS. Morse is <code>... --- ...</code>: nine symbols, no letter gaps inside the group when sent as a distress call. At 18 WPM the unit is 66.7 ms, so the three dots take 200 ms plus gaps, the dashes 600 ms, and the whole signal about two seconds including the trailing gap. The page reports the exact duration, and the Play button sends it at the pitch you chose.</p>
+      <p>Type a callsign such as <code>K1ABC</code>. Morse gives <code>-.- .---- .- -... -.-.</code> and the NATO output gives “Kilo One Alpha Bravo Charlie”. The two outputs do different jobs on the same string: the Morse is what a key sends, the words are what a voice says. Together they are the standard way a station identifies itself, and seeing both side by side is a quick way to check that a callsign has been copied correctly.</p>
+
+      <h2>The WAV file, and what it is good for</h2>
+      <p>The download is a real 16-bit mono PCM WAV at 22,050 Hz, built byte by byte in the page with a proper RIFF header, so it plays in any audio player, imports into Audacity or a phone's music app, and can be attached to a lesson plan. It is not a recording: it is synthesised from the timing model, with a 4 ms fade on each tone so the beeps do not click.</p>
+      <p>Teachers use it for listening homework, clubs use it for a code-practice night, and anyone can use it to check a decoder. The file contains exactly the message on screen at the speed and pitch shown; change any of the three and download again.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>Is this the American or the international Morse code?</summary>
+        <div class="faq-body"><p>International (ITU) Morse, the one used for radio, aviation and signalling everywhere today. The older American Morse had different patterns for some letters and is not used here.</p></div>
+      </details>
+      <details class="faq"><summary>Why does my Braille copy show question marks or boxes?</summary>
+        <div class="faq-body"><p>The font in use has no glyph for the Braille block. Copy the text into a document with a font that covers U+2800–U+28FF, such as Noto Sans Symbols, DejaVu Sans or Segoe UI Symbol. The underlying characters are correct even when the display is not.</p></div>
+      </details>
+      <details class="faq"><summary>Can this produce contracted (Grade 2) Braille?</summary>
+        <div class="faq-body"><p>No. Grade 2 uses about 180 contractions and has language-specific rules, and a wrong contraction is worse than an uncontracted cell. The tool produces Grade 1, which is unambiguous and is what most teaching materials start with.</p></div>
+      </details>
+      <details class="faq"><summary>What does the number sign do?</summary>
+        <div class="faq-body"><p>It switches the next cells from letters to digits until a space or a non-digit appears. Without it, ⠙ is the letter d; after a number sign it is the digit 4. The encoder adds one number sign per run of digits, not one per digit.</p></div>
+      </details>
+      <details class="faq"><summary>Why is 20 WPM the standard speed?</summary>
+        <div class="faq-body"><p>Because the ARRL and most exams use it, and because the PARIS calibration makes 20 WPM exactly 60 ms per dot. At that speed an experienced operator can copy by ear without writing, which is the practical goal of most training.</p></div>
+      </details>
+      <details class="faq"><summary>Does the audio work on iPhone?</summary>
+        <div class="faq-body"><p>Yes, but the browser only allows audio after a tap. If Play seems silent, tap the button once more; the first tap creates the audio context and the second starts the tone. Silent mode on the phone also mutes it, as it does any web audio.</p></div>
+      </details>
+      <details class="faq"><summary>Is anything sent to a server?</summary>
+        <div class="faq-body"><p>No. Encoding, audio synthesis and the WAV file are all produced in the page. There is no account, no upload and no analytics on the message you type.</p></div>
+      </details>
+
+      <h2>Practice that actually sticks</h2>
+      <p>Ten minutes a day beats an hour on Sunday. Learn five letters, use Listen mode until you can name them without counting, then add five more. Keep the speed slightly faster than is comfortable, because slow code teaches counting and counting has to be unlearned later. When you can copy ten letters in a row, start on digits; when digits are solid, try a callsign.</p>
+      <p class="small muted">Morse patterns follow the ITU table, Braille follows Grade 1 conventions and the NATO words follow the ICAO spelling alphabet. Regional variations exist, and a licensed instructor or a national society's material is the authority for an exam.</p>
+
+      <div class="related">
+        <a href="/printable-grid/"><strong>Printable grid paper</strong><small>Dot grids and practice paper for copying code by hand</small></a>
+        <a href="/guitar-chord-chart/"><strong>Guitar chord diagrams</strong><small>Rhythm reading, the other kind of pattern practice</small></a>
+        <a href="/edpi/"><strong>Mouse sensitivity converter</strong><small>For the Morse trainer you write in your spare time</small></a>
+      </div>
+    </section>
+
+<script src="/assets/js/signal-codec.js?v=20261129a"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.SignalCodec;
+  var $ = function (id) { return document.getElementById(id); };
+  var textInput = $('textInput');
+
+  function renderText() {
+    var text = textInput.value;
+    var morse = S.textToMorse(text);
+    $('morseOut').textContent = morse || '—';
+    $('brailleOut').textContent = S.textToBraille(text) || '—';
+    $('natoOut').textContent = S.textToNato(text) || '—';
+
+    var stats = S.analyse(text);
+    $('kChars').textContent = stats.characters;
+    $('kSymbols').textContent = stats.morseSymbols;
+    $('kTime').innerHTML = stats.seconds + '<small> s</small>';
+    $('kWords').textContent = stats.words;
+
+    renderPlayLine(morse);
+    updateAudioLabels();
+  }
+
+  function currentWpm() { return Number($('wpm').value); }
+  function currentFreq() { return Number($('freq').value); }
+
+  function updateAudioLabels() {
+    var plan = S.encode(textInput.value, { wpm: currentWpm(), freq: currentFreq() });
+    $('audioHero').textContent = currentWpm() + ' WPM';
+    $('audioSub').textContent = currentFreq() + ' Hz · ' + (Math.round(plan.durationMs / 100) / 10) + ' s of audio · press Play';
+    $('wpmOut').textContent = String(currentWpm());
+    $('freqOut').textContent = String(currentFreq());
+    return plan;
+  }
+
+  var playMarks = [];
+  function renderPlayLine(morse) {
+    var plan = S.encode(textInput.value, { wpm: currentWpm(), freq: currentFreq() });
+    playMarks = plan.marks || [];
+    var box = $('playMorse');
+    box.innerHTML = '';
+    var tokens = String(morse).split(/(\s+)/);
+    var markIndex = 0;
+    tokens.forEach(function (tok) {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) { box.appendChild(document.createTextNode(tok)); return; }
+      var span = document.createElement('span');
+      span.textContent = tok;
+      if (tok !== '/') { span.setAttribute('data-mark', String(markIndex)); markIndex++; }
+      box.appendChild(span);
+    });
+  }
+
+  textInput.addEventListener('input', renderText);
+
+  $('morseIn').addEventListener('input', function () {
+    $('morseDecoded').textContent = '→ ' + (S.morseToText($('morseIn').value) || '—');
+  });
+  $('brailleIn').addEventListener('input', function () {
+    $('brailleDecoded').textContent = '→ ' + (S.brailleToText($('brailleIn').value) || '—');
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var el = $(btn.getAttribute('data-copy'));
+      var text = el.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
+        }, function () { btn.textContent = 'Select and copy'; });
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(range);
+        btn.textContent = 'Selected';
+      }
+    });
+  });
+
+  /* ---------- audio ---------- */
+  var audioCtx = null;
+  var playing = null;
+
+  function context() {
+    if (!audioCtx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function stop() {
+    if (playing) {
+      try { playing.nodes.forEach(function (n) { n.stop(); }); } catch (e) { /* already stopped */ }
+      if (playing.raf) cancelAnimationFrame(playing.raf);
+      playing = null;
+    }
+    Array.prototype.forEach.call($('playMorse').children, function (el) { el.classList && el.classList.remove('hl'); });
+    $('audioStatus').textContent = 'Stopped.';
+  }
+
+  function play(plan) {
+    var ctx = context();
+    if (!ctx) { $('audioStatus').textContent = 'This browser has no Web Audio support.'; return; }
+    stop();
+    var t0 = ctx.currentTime + 0.1;
+    var t = t0;
+    var nodes = [];
+    plan.segments.forEach(function (seg) {
+      var dur = seg.ms / 1000;
+      if (seg.tone) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(seg.freq, t);
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.28, t + 0.006);
+        gain.gain.setValueAtTime(0.28, Math.max(t + 0.006, t + dur - 0.006));
+        gain.gain.linearRampToValueAtTime(0, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.01);
+        nodes.push(osc);
+      }
+      t += dur;
+    });
+
+    var spans = $('playMorse').querySelectorAll('[data-mark]');
+    var startWall = performance.now();
+    playing = { nodes: nodes, raf: 0 };
+    $('audioStatus').textContent = 'Playing ' + (Math.round(plan.durationMs / 100) / 10) + ' s at ' + plan.wpm + ' WPM.';
+
+    function frame() {
+      if (!playing) return;
+      var elapsed = performance.now() - startWall - 100;
+      var mark = null;
+      for (var i = 0; i < plan.marks.length; i++) {
+        if (elapsed >= plan.marks[i].start && elapsed < plan.marks[i].end) { mark = i; break; }
+      }
+      Array.prototype.forEach.call(spans, function (el) {
+        el.classList.toggle('hl', mark !== null && el.getAttribute('data-mark') === String(mark));
+      });
+      if (elapsed < plan.durationMs + 200) playing.raf = requestAnimationFrame(frame);
+      else { playing = null; $('audioStatus').textContent = 'Finished. ' + plan.marks.length + ' letters sent.'; }
+    }
+    frame();
+  }
+
+  $('playBtn').addEventListener('click', function () {
+    var plan = S.encode(textInput.value, { wpm: currentWpm(), freq: currentFreq() });
+    if (!plan.segments.length) { $('audioStatus').textContent = 'There is nothing to send — type a letter first.'; return; }
+    play(plan);
+  });
+  $('stopBtn').addEventListener('click', stop);
+
+  ['wpm', 'freq'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      updateAudioLabels();
+      renderPlayLine(S.textToMorse(textInput.value));
+    });
+  });
+
+  $('dlWav').addEventListener('click', function () {
+    var plan = S.encode(textInput.value, { wpm: currentWpm(), freq: currentFreq() });
+    if (!plan.segments.length) { $('audioStatus').textContent = 'Nothing to write — type a letter first.'; return; }
+    var wav = S.buildWav(plan, { sampleRate: 22050 });
+    var blob = new Blob([wav.bytes], { type: 'audio/wav' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'morse-' + currentWpm() + 'wpm-' + currentFreq() + 'hz.wav';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+    $('audioStatus').textContent = 'WAV saved: ' + (wav.bytes.length / 1024).toFixed(1) + ' KB, ' +
+      (wav.durationMs / 1000).toFixed(1) + ' s at 22,050 Hz mono.';
+  });
+
+  /* ---------- tap key ---------- */
+  var tapped = '';
+  var downAt = 0;
+  var down = false;
+
+  function tapDown() {
+    if (down) return;
+    down = true; downAt = Date.now();
+    $('tapPad').classList.add('is-down');
+  }
+  function tapUp() {
+    if (!down) return;
+    down = false;
+    $('tapPad').classList.remove('is-down');
+    var dur = Date.now() - downAt;
+    tapped += dur >= 180 ? '-' : '.';
+    updateTapped(dur >= 180 ? 'dash (' + dur + ' ms)' : 'dot (' + dur + ' ms)');
+  }
+  function updateTapped(last) {
+    $('tappedOut').textContent = tapped || '…';
+    var decoded = S.morseToText(tapped.replace(/\s*\/\s*/g, ' / '));
+    $('tappedText').textContent = (last ? 'Last press: ' + last + '. ' : '') +
+      'Decoded: ' + (decoded || '—');
+  }
+
+  $('tapPad').addEventListener('pointerdown', function (e) { e.preventDefault(); tapDown(); });
+  $('tapPad').addEventListener('pointerup', function (e) { e.preventDefault(); tapUp(); });
+  $('tapPad').addEventListener('pointercancel', function () { down = false; $('tapPad').classList.remove('is-down'); });
+  $('letterGap').addEventListener('click', function () { tapped += ' '; updateTapped('letter gap'); });
+  $('wordGap').addEventListener('click', function () { tapped += ' / '; updateTapped('word gap'); });
+  $('clearTap').addEventListener('click', function () { tapped = ''; updateTapped(''); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.code !== 'Space' || e.repeat) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button') return;
+    e.preventDefault();
+    tapDown();
+  });
+  document.addEventListener('keyup', function (e) {
+    if (e.code !== 'Space') return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button') return;
+    e.preventDefault();
+    tapUp();
+  });
+
+  /* ---------- quiz ---------- */
+  var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  var quiz = { letter: null, correct: 0, total: 0, active: false };
+
+  function newQuestion() {
+    quiz.letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+    quiz.active = true;
+    $('quizAnswer').value = '';
+    $('quizAnswer').focus();
+    $('quizResult').textContent = 'Question ' + (quiz.total + 1) + ': name the letter.';
+    if ($('quizMode').value === 'read') {
+      $('quizPrompt').textContent = S.textToMorse(quiz.letter);
+    } else {
+      $('quizPrompt').textContent = '♪ listening…';
+      replay();
+    }
+  }
+
+  function replay() {
+    if (!quiz.letter) return;
+    var plan = S.encode(quiz.letter, { wpm: currentWpm(), freq: currentFreq() });
+    play(plan);
+    if ($('quizMode').value === 'listen') $('quizPrompt').textContent = '♪ listening…';
+  }
+
+  $('quizStart').addEventListener('click', function () {
+    if (!quiz.active) { quiz.correct = 0; quiz.total = 0; }
+    newQuestion();
+    $('quizScore').textContent = 'Score ' + quiz.correct + ' / ' + quiz.total;
+  });
+  $('quizReplay').addEventListener('click', replay);
+  $('quizCheck').addEventListener('click', function () {
+    if (!quiz.active || !quiz.letter) { $('quizResult').textContent = 'Press Start first.'; return; }
+    var answer = ($('quizAnswer').value || '').trim().toUpperCase();
+    if (!answer) { $('quizResult').textContent = 'Type a letter, then check.'; return; }
+    quiz.total += 1;
+    if (answer === quiz.letter) {
+      quiz.correct += 1;
+      $('quizResult').textContent = 'Correct — ' + quiz.letter + ' is ' + S.textToMorse(quiz.letter) + '. Press Start for the next one.';
+    } else {
+      $('quizResult').textContent = 'Not quite. That was ' + quiz.letter + ' — ' + S.textToMorse(quiz.letter) + '. Press Start for the next one.';
+    }
+    $('quizScore').textContent = 'Score ' + quiz.correct + ' / ' + quiz.total;
+    quiz.active = false;
+    $('quizPrompt').textContent = quiz.letter;
+  });
+  $('quizAnswer').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); $('quizCheck').click(); }
+  });
+
+  renderText();
+  $('morseDecoded').textContent = '→ ' + S.morseToText($('morseIn').value);
+  $('brailleDecoded').textContent = '→ ' + S.brailleToText($('brailleIn').value);
+  updateTapped('');
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators and interactive tools for building, selling, driving, printing and playing. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+        <a href="/guitar-chord-chart/">Guitar chord diagram maker</a>
+        <a href="/seating-chart/">Event seating chart planner</a>
+        <a href="/printable-grid/">Printable graph &amp; Aida grid</a>
+        <a href="/morse-braille/">Morse, Braille &amp; NATO studio</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials, set a price or print a sheet.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/assets/js/site.js?v=20261129a"></script>
+</body>
+</html>

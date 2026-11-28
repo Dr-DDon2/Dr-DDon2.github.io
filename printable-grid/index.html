@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<title>Printable Graph &amp; Cross-Stitch Grid Generator — Exact Scale, SVG &amp; Print</title>
+<meta name="description" content="Generate exact-scale printable graph paper, dot grids and Aida cross-stitch charts. Choose A4, Letter, A3, A5 or Legal, margins in mm, 5 mm or quarter-inch squares, 11/14/16/18 count Aida, heavy guides and centre marks, then print at 100% or download the SVG.">
+<link rel="canonical" href="https://dr-ddon2.github.io/printable-grid/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exact-Scale Printable Graph &amp; Cross-Stitch Grid">
+<meta property="og:description" content="Millimetre-accurate graph, dot and Aida grids with heavy guides and centre marks. Print at 100% or download real-size SVG.">
+<meta property="og:url" content="https://dr-ddon2.github.io/printable-grid/">
+<meta property="og:site_name" content="Toolbench">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129a">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Printable Grid Generator","url":"https://dr-ddon2.github.io/printable-grid/","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate millimetre-exact graph, dot and Aida cross-stitch grids and print them at 100% scale."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my printed grid slightly smaller than the preview?","acceptedAnswer":{"@type":"Answer","text":"The print dialog is scaling the page. Set scale to 100% / Actual size and turn off “fit to page”."}},{"@type":"Question","name":"How do I match a fabric that is not 11, 14, 16 or 18 count?","acceptedAnswer":{"@type":"Answer","text":"Use a custom cell of 25.4 ÷ count millimetres. For evenweave stitched over two threads, halve the thread count first."}},{"@type":"Question","name":"Is anything uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The grid is computed, drawn and printed inside your browser, with no account and no server storage."}}]}
+</script>
+<style id="pageRule">@page { size: 210mm 297mm; margin: 0; }</style>
+<style>
+#printSheet { display: none; }
+@media print {
+  body > * { display: none !important; }
+  #printSheet { display: block !important; margin: 0; padding: 0; }
+  #printSheet svg { display: block; width: 100%; height: 100%; }
+  html, body { background: #fff; margin: 0; padding: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/">DC wire gauge</a>
+          <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/">Epoxy resin mix</a>
+          <a href="/sprayer-mix/">Sprayer tank mix</a>
+          <a href="/guitar-chord-chart/">Guitar chord diagrams</a>
+          <a href="/seating-chart/">Seating chart planner</a>
+          <a href="/printable-grid/" aria-current="page">Printable grid paper</a>
+          <a href="/morse-braille/">Morse, Braille &amp; NATO</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Printable grid paper</nav>
+      <h1>Exact-Scale Printable Graph &amp; Cross-Stitch Grid</h1>
+      <p>Paper that measures what it says. Pick the sheet, the margin and the cell — 5 mm squares, a quarter inch, dot grid or 11 to 18 count Aida — and the page reports the columns and rows, prints at true size, and exports an SVG with millimetre units.</p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="pg-setup-h">
+        <h2 id="pg-setup-h">Sheet setup</h2>
+        <p class="panel-sub">Everything is computed in millimetres, so what prints is what the numbers say.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="paper">Paper size</label>
+            <select id="paper"></select>
+          </div>
+          <div class="field">
+            <label for="orientation">Orientation</label>
+            <select id="orientation">
+              <option value="portrait" selected>Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="margin">Margin (mm)</label>
+            <input id="margin" type="number" min="0" max="40" step="0.5" value="10">
+          </div>
+          <div class="field">
+            <label for="gridType">Grid type</label>
+            <select id="gridType">
+              <option value="square" selected>Square grid</option>
+              <option value="dot">Dot grid</option>
+              <option value="aida">Cross-stitch (Aida)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cell">Cell size</label>
+          <select id="cell"></select>
+          <p class="hint" id="cellHint">The grid snaps to whole cells; the leftover millimetres are shared between the two margins.</p>
+        </div>
+
+        <div class="row" id="customCellRow" hidden>
+          <div class="field">
+            <label for="customValue">Custom cell</label>
+            <input id="customValue" type="number" min="0.5" step="0.1" value="5">
+          </div>
+          <div class="field">
+            <label for="customUnit">Unit</label>
+            <select id="customUnit">
+              <option value="mm" selected>millimetres</option>
+              <option value="in">inches</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="guideEvery">Heavy guide every</label>
+            <select id="guideEvery">
+              <option value="0">No heavy guides</option>
+              <option value="5" selected>5 cells</option>
+              <option value="10">10 cells</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lineWidth">Line width (mm)</label>
+            <input id="lineWidth" type="number" min="0.05" max="1" step="0.05" value="0.2">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lineColor">Line colour</label>
+          <input id="lineColor" type="color" value="#334155" style="height:42px;padding:4px">
+        </div>
+
+        <div class="check"><input id="showNumbers" type="checkbox" checked><label for="showNumbers">Number the heavy guides</label></div>
+        <div class="check"><input id="centerMarks" type="checkbox" checked><label for="centerMarks">Centre markers and centre lines</label></div>
+
+        <div class="note">
+          <strong>Print at 100%.</strong> In the print dialog choose “Actual size” or set scale to 100%. “Fit to page” shrinks the sheet slightly and every measurement on it.
+        </div>
+
+        <div class="tool-actions">
+          <button class="btn btn-primary" type="button" id="dlSvg">Download SVG</button>
+          <button class="btn btn-ghost" type="button" id="printBtn">Print at 100%</button>
+        </div>
+      </section>
+
+      <section class="panel results" aria-labelledby="pg-result-h">
+        <span class="label" id="pg-result-h">Preview</span>
+        <div class="big-number" id="gridHero">40 × 57 cells</div>
+        <div class="big-sub" id="gridSub">A4 portrait · 5 mm square · 200 × 285 mm used</div>
+
+        <div class="paper-stage" style="margin:14px 0 0">
+          <div class="paper-sheet" id="paperSheet"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Columns</div><div class="k-value" id="kCols">40</div></div>
+          <div class="kpi"><div class="k-label">Rows</div><div class="k-value" id="kRows">57</div></div>
+          <div class="kpi"><div class="k-label">Cell</div><div class="k-value" id="kCell">5<small> mm</small></div></div>
+          <div class="kpi"><div class="k-label">Used area</div><div class="k-value" id="kUsed" style="font-size:1rem">200 × 285<small> mm</small></div></div>
+        </div>
+
+        <div class="note" id="gridNote">2,280 cells. The sheet has 2 mm spare vertically, 0 mm horizontally.</div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>Why exact scale is the whole point</h2>
+      <p>Printable graph paper sounds like a solved problem until you need a square to be a centimetre. Every office printer, PDF viewer and browser print dialog has a scaling option, and the default is usually “fit to page”, which quietly enlarges or shrinks the page by two or three percent. For a shopping list that does not matter. For a cross-stitch chart, a machining layout, a quilt block, a journal template or a maths worksheet, it is the difference between a pattern that fits the fabric and one that does not.</p>
+      <p>This page avoids the problem at the source. The grid is defined in millimetres, drawn into an SVG whose width and height attributes are real millimetre measurements, and printed with the browser's own page-size rule set to the paper you chose. There is no bitmap, no DPI guesswork and no image scaling between the numbers and the paper. A 5 mm square is 5 mm on the screen's ruler and 5 mm on the printed sheet, provided one setting in the print dialog is left alone.</p>
+      <p>The screen preview is a convenience, not a ruler. Phone and laptop screens report their own pixel density and some browsers lie about it. Use the printed sheet, or the SVG opened in a vector editor, when the measurement has to be exact.</p>
+
+      <h2>Paper, margins and the printable area</h2>
+      <p>Five paper sizes are supported: A4 (210 × 297 mm), US Letter (215.9 × 279.4 mm), A3 (297 × 420 mm), A5 (148 × 210 mm) and US Legal (215.9 × 355.6 mm). Orientation swaps width and height. The margin you set comes off all four sides, and what remains is the printable area.</p>
+      <p>Columns and rows are whole numbers, so the grid rarely fills the printable area exactly. The page takes the floor of the printable width divided by the cell width, then centres the resulting grid inside the printable area instead of leaving all the leftover space on the right and bottom. A 5 mm grid on A4 with a 5 mm margin gives 40 columns across 200 mm and 57 rows down 287 mm, which uses 285 mm of the height and leaves 1 mm top and bottom. That is visible in the preview as a slightly wider white border above and below the grid.</p>
+      <p>If the numbers come out impossible — a 20 mm cell on an A5 page with 15 mm margins, for example — the page says so rather than drawing a broken sheet. The minimum is one column and one row, and a cell larger than the printable area cannot satisfy that.</p>
+
+      <h2>Three kinds of grid</h2>
+      <p><strong>Square grid</strong> is the classic: lines in both directions at the cell size, with heavier guides every five or ten cells. It suits maths, engineering sketches, floor plans, journaling and any layout where you need to count squares in both axes. Line width is a real measurement in millimetres, so a 0.2 mm line stays a hairline when printed and does not turn into a grey band.</p>
+      <p><strong>Dot grid</strong> draws a dot at each intersection instead of full lines. It is the layout notebook standard because the page stays visually quiet: you can follow a dot row with a pen or a ruler, but the dots disappear behind writing. Dot size scales with the line width, and the dots on heavy guide intersections are larger, which gives a subtle five-cell block without drawing a line through your notes.</p>
+      <p><strong>Cross-stitch Aida</strong> is a different problem. The fabric is woven in blocks of threads, and a pattern is counted in stitches, not millimetres. The printable chart has to match the fabric so that one square on paper equals one stitch on cloth. The tool draws the grid and, for Aida, a small hole marker at each intersection, which is how a stitched chart is usually printed: the sewer counts squares, and the holes show where the needle goes.</p>
+
+      <h2>Aida counts and what “14 count” means</h2>
+      <p>Aida is graded by count, which is the number of stitches per inch. A 14-count fabric has 14 squares in every inch, so one square is 25.4 ÷ 14 = 1.814 mm. An 11-count fabric is coarser at 2.309 mm per stitch, and an 18-count is finer at 1.411 mm. The presets use those exact figures rather than rounded millimetres, because 0.05 mm per stitch across a 150-stitch chart becomes 7.5 mm of drift at the edge — enough to run off the fabric.</p>
+      <p>A4 with a 5 mm margin and 14-count Aida fits 110 stitches across and 158 down: 17,380 squares, a chart for a piece roughly 20 × 28.7 cm of stitched area. The same page on 18-count fits 141 by 203 stitches, because each stitch is smaller. That is the calculation a cross-stitcher does before buying fabric, and it is the reason this page reports columns and rows as the headline number rather than the paper size.</p>
+      <p>For evenweave and linen, where the stitcher works over two threads, use the custom cell size: measure the stitch count per inch of the fabric, or work over two threads of a 28-count linen and set the cell to 25.4 ÷ 14 mm. Custom cells accept millimetres or inches.</p>
+
+      <h2>Guides, numbering and centre marks</h2>
+      <p>Heavy guides every five cells are the standard for graph paper because counting five squares is fast and counting twenty is not. Every ten is the alternative for coarser work such as a quilt layout or a large floor plan. The numbering option prints the guide index — 5, 10, 15 — along the top and left edges, outside the grid, so a row can be named without counting from the corner. Numbers are set at a size derived from the cell, so they stay legible without crowding a fine 2 mm grid.</p>
+      <p>Centre marks are three things at once: a small triangle at the top centre pointing down, a triangle at the left centre pointing right, and two dashed centre lines across the sheet. They exist because almost every craft layout starts from the middle — a cross-stitch pattern is centred on the fabric, a quilt block is squared from its centre, a drawing is centred on the page. Printing them saves the step of measuring the paper's midline with a ruler and hoping the printer's margin is honest.</p>
+
+      <h2>Printing at 100%, and what to check</h2>
+      <p>Press Print, and the page hides everything except the sheet: no header, no buttons, no prose. The browser's page size is set to your chosen paper and orientation with a zero page margin, and the sheet itself is the full paper size. In the print dialog, choose the same paper, set scale to 100% or “Actual size”, and turn off “fit to page” and “shrink oversized pages”. Print one copy and measure a 10-cell block with a ruler before printing thirty.</p>
+      <p>If your printer has a hardware margin it cannot print into — most inkjets cannot reach the last four or five millimetres — increase the margin in the tool rather than letting the printer scale the page. A 10 mm margin is a safe default for home printers; a print shop can usually do 5 mm or less.</p>
+      <p>The SVG download is for everything the print dialog cannot do: placing the grid in a design tool, tiling it across a larger poster, recolouring it for a dark background, or sending it to a printer that wants vector files. It keeps millimetre units, so importing it at 100% gives the same size as the printed page.</p>
+
+      <h2>Worked examples</h2>
+      <div class="example">
+        <div class="ex-head">A4, 5 mm squares, 5 mm margin</div>
+        <p>Printable area 200 × 287 mm. Columns 200 ÷ 5 = 40 exactly; rows 287 ÷ 5 = 57.4, so 57 rows. The grid uses 200 × 285 mm, leaving 2 mm split top and bottom. That is 2,280 squares and a heavy guide every 25 mm, which is the layout most people mean by “graph paper”.</p>
+      </div>
+      <div class="example">
+        <div class="ex-head">US Letter, quarter-inch squares, 10 mm margin</div>
+        <p>Printable area 195.9 × 259.4 mm. A quarter inch is 6.35 mm, so 30 columns and 40 rows. Quarter-inch graph paper is still the default in American engineering notebooks and shop drawings, and the 30 × 40 block is the same one sold in pads — printed here with your own margins.</p>
+      </div>
+      <div class="example">
+        <div class="ex-head">A4, 14-count Aida, 5 mm margin</div>
+        <p>Cell 1.814 mm. 110 stitches across, 158 down, 17,380 stitches total, stitched area 200 × 287 mm. A pattern larger than that needs A3 or a smaller count; the page reports both numbers before you commit to fabric.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>Why is my printed grid slightly smaller than the preview?</summary>
+        <div class="faq-body"><p>Almost always the print dialog scaling the page to fit the printer's margins. Set scale to 100% / Actual size and disable “fit to page”. If the printer has a fixed non-printable border, raise the margin in the tool so the sheet fits inside what the printer can reach.</p></div>
+      </details>
+      <details class="faq"><summary>Can I get half-centimetre or 1 mm squares?</summary>
+        <div class="faq-body"><p>Yes. Choose “Custom cell size”, set the value and pick millimetres or inches. A 1 mm grid on A4 gives roughly 190 × 277 squares, which prints as a fine mesh; below 1 mm most inkjets start to fill in the gaps and the sheet turns grey.</p></div>
+      </details>
+      <details class="faq"><summary>How do I match a fabric that is not 11, 14, 16 or 18 count?</summary>
+        <div class="faq-body"><p>Measure how many stitches fit in one inch, or use the manufacturer's count, then set a custom cell of 25.4 ÷ count millimetres. If you stitch over two threads of evenweave, halve the thread count first: 28-count linen over two threads behaves like 14-count Aida.</p></div>
+      </details>
+      <details class="faq"><summary>Does the download include the paper edge?</summary>
+        <div class="faq-body"><p>Yes. The SVG is the full paper size with a white background, so opening it at 100% reproduces a sheet of paper with the grid centred in it. Crop the background if you want only the grid block.</p></div>
+      </details>
+      <details class="faq"><summary>Can I print on both sides or make a booklet?</summary>
+        <div class="faq-body"><p>The page prints one sheet. For a booklet, download the SVG and place it in a page-layout program; the vector keeps its exact size, so the book's grid stays true even when the booklet is imposed.</p></div>
+      </details>
+      <details class="faq"><summary>Is anything uploaded?</summary>
+        <div class="faq-body"><p>No. The grid is computed and drawn in your browser, and the SVG and print output are produced locally. There is no account and no server storage.</p></div>
+      </details>
+      <details class="faq"><summary>What if I need a grid larger than one page?</summary>
+        <div class="faq-body"><p>Choose a larger paper size (A3 is supported) or download the SVG and tile it in a design tool. The page deliberately does not print across multiple sheets: tiling needs registration marks and overlap, and a half-done tiling is worse than a deliberate one.</p></div>
+      </details>
+
+      <h2>Before you print a stack</h2>
+      <p>Print one sheet, measure ten cells with a steel ruler, and measure the distance from the paper edge to the first line against the margin you set. If both match, the rest of the stack will too. Check the ink: a 0.2 mm line at 300 dpi is about 2.4 pixels wide, which most printers render cleanly, but a tired cartridge will spread it. For a fine grid, a laser printer gives sharper lines than an inkjet.</p>
+      <p class="small muted">Paper sizes are the ISO and US standard dimensions. Real printers have non-printable edges, and real paper stretches slightly with humidity; for a measurement that has to be exact, print a test sheet and measure it before cutting anything.</p>
+
+      <div class="related">
+        <a href="/guitar-chord-chart/"><strong>Guitar chord diagrams</strong><small>Blank fretboard paper for the same notebook</small></a>
+        <a href="/tile-grout/"><strong>Tile &amp; grout calculator</strong><small>Turn a grid layout into tile and thinset quantities</small></a>
+        <a href="/3d-print-cost/"><strong>3D print cost calculator</strong><small>If you print the grid as a physical template</small></a>
+      </div>
+    </section>
+
+<script src="/assets/js/grid-paper.js?v=20261129a"></script>
+<script>
+(function () {
+  'use strict';
+  var P = window.GridPaper;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var paperSel = $('paper');
+  Object.keys(P.PAPER).forEach(function (key) {
+    var o = document.createElement('option');
+    o.value = key; o.textContent = P.PAPER[key].label + ' — ' + P.PAPER[key].w + ' × ' + P.PAPER[key].h + ' mm';
+    paperSel.appendChild(o);
+  });
+
+  var cellSel = $('cell');
+  var groups = { square: [], dot: [], aida: [] };
+  Object.keys(P.CELL).forEach(function (key) {
+    if (key === 'custom') return;
+    groups[P.CELL[key].type].push(key);
+  });
+  [['square', 'Squares'], ['dot', 'Dot grid'], ['aida', 'Cross-stitch']].forEach(function (pair) {
+    var og = document.createElement('optgroup');
+    og.label = pair[1];
+    groups[pair[0]].forEach(function (key) {
+      var o = document.createElement('option');
+      o.value = key; o.textContent = P.CELL[key].label;
+      og.appendChild(o);
+    });
+    cellSel.appendChild(og);
+  });
+  var customOpt = document.createElement('option');
+  customOpt.value = 'custom'; customOpt.textContent = 'Custom cell size…';
+  cellSel.appendChild(customOpt);
+  cellSel.value = 'mm5';
+
+  function cfg() {
+    return {
+      paper: paperSel.value,
+      orientation: $('orientation').value,
+      margin: Number($('margin').value),
+      gridType: $('gridType').value,
+      cell: cellSel.value,
+      customValue: Number($('customValue').value),
+      customUnit: $('customUnit').value,
+      guideEvery: Number($('guideEvery').value),
+      lineWidth: Number($('lineWidth').value),
+      lineColor: $('lineColor').value,
+      showNumbers: $('showNumbers').checked,
+      centerMarks: $('centerMarks').checked
+    };
+  }
+
+  function render() {
+    var c = cfg();
+    $('customCellRow').hidden = c.cell !== 'custom';
+
+    var g = P.compute(c);
+    if (g.error) {
+      $('gridHero').textContent = 'Cannot fit';
+      $('gridSub').textContent = g.error;
+      $('paperSheet').innerHTML = '';
+      $('gridNote').textContent = g.error;
+      return;
+    }
+
+    var svg = P.buildSvg(c, { color: c.lineColor });
+    $('paperSheet').innerHTML = svg;
+    $('paperSheet').style.aspectRatio = g.paperW + ' / ' + g.paperH;
+
+    $('gridHero').textContent = g.cols + ' × ' + g.rows + ' cells';
+    $('gridSub').textContent = g.paperLabel + ' ' + g.orientation + ' · ' + g.cellLabel + ' · ' +
+      P.round(g.contentW, 1) + ' × ' + P.round(g.contentH, 1) + ' mm used';
+    $('kCols').textContent = g.cols;
+    $('kRows').textContent = g.rows;
+    $('kCell').innerHTML = P.round(g.cell, 2) + '<small> mm</small>';
+    $('kUsed').innerHTML = P.round(g.contentW, 1) + ' × ' + P.round(g.contentH, 1) + '<small> mm</small>';
+
+    var note = g.totalCells.toLocaleString() + ' cells. ';
+    note += (g.slackX || g.slackY)
+      ? 'The sheet has ' + P.round(g.slackX, 1) + ' mm spare across and ' + P.round(g.slackY, 1) + ' mm down, shared between the margins.'
+      : 'The grid fills the printable area exactly.';
+    if (g.gridType === 'aida') {
+      note += ' Aida ' + g.count + '-count: stitch area ' + P.round(g.contentW / 10, 1) + ' × ' + P.round(g.contentH / 10, 1) + ' cm.';
+    }
+    $('gridNote').textContent = note;
+
+    $('pageRule').textContent = '@page { size: ' + g.paperW + 'mm ' + g.paperH + 'mm; margin: 0; }';
+    $('printSheet').innerHTML = svg;
+  }
+
+  ['paper', 'orientation', 'margin', 'gridType', 'cell', 'customValue', 'customUnit', 'guideEvery',
+    'lineWidth', 'lineColor', 'showNumbers', 'centerMarks'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  cellSel.addEventListener('change', function () {
+    var preset = P.CELL[cellSel.value];
+    if (preset && preset.type) $('gridType').value = preset.type;
+    render();
+  });
+
+  $('dlSvg').addEventListener('click', function () {
+    var svg = P.buildSvg(cfg(), { color: $('lineColor').value });
+    var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'grid-' + paperSel.value + '-' + (cellSel.value === 'custom' ? $('customValue').value + $('customUnit').value : cellSel.value) + '.svg';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+  });
+
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  render();
+})();
+</script>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators and interactive tools for building, selling, driving, printing and playing. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+        <a href="/guitar-chord-chart/">Guitar chord diagram maker</a>
+        <a href="/seating-chart/">Event seating chart planner</a>
+        <a href="/printable-grid/">Printable graph &amp; Aida grid</a>
+        <a href="/morse-braille/">Morse, Braille &amp; NATO studio</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials, set a price or print a sheet.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+<div id="printSheet" aria-hidden="true"></div>
+
+<script src="/assets/js/site.js?v=20261129a"></script>
+</body>
+</html>

@@ -22,10 +22,14 @@ const DcWire = require(path.join(ROOT, 'assets/js/calc-dcwire.js'));
 const Epoxy = require(path.join(ROOT, 'assets/js/calc-epoxy.js'));
 const Tile = require(path.join(ROOT, 'assets/js/calc-tile.js'));
 const Sprayer = require(path.join(ROOT, 'assets/js/calc-sprayer.js'));
+const Chord = require(path.join(ROOT, 'assets/js/guitar-chord.js'));
+const Seating = require(path.join(ROOT, 'assets/js/seating-plan.js'));
+const Grid = require(path.join(ROOT, 'assets/js/grid-paper.js'));
+const Signal = require(path.join(ROOT, 'assets/js/signal-codec.js'));
 const { runAll } = require('./cases.js');
 
 const r = runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan,
-  Generator, Towing, Aquarium, Pool, DcWire, Epoxy, Tile, Sprayer);
+  Generator, Towing, Aquarium, Pool, DcWire, Epoxy, Tile, Sprayer, Chord, Seating, Grid, Signal);
 console.log(`PASS ${r.pass}  FAIL ${r.fails.length}`);
 if (r.fails.length) {
   r.fails.forEach(f => console.log('  x ' + f));

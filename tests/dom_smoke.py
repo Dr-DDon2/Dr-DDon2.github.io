@@ -24,6 +24,10 @@ PAGES = {
     "tile-grout/index.html": ["tileHero", "kvTiles", "kvThinset", "kvGrout"],
     "epoxy-resin/index.html": ["epoxyHero", "kvA", "kvB", "kvGrams"],
     "sprayer-mix/index.html": ["sprayHero", "kvPerGal", "kvWater", "kvCoverage"],
+    "guitar-chord-chart/index.html": ["chordTitle", "kNotes", "noteList"],
+    "seating-chart/index.html": ["scHero", "kGuests", "kSeats"],
+    "printable-grid/index.html": ["gridHero", "kCols", "gridNote"],
+    "morse-braille/index.html": ["morseOut", "brailleOut", "natoOut"],
 }
 
 INPUT_RE = re.compile(r'<input\b[^>]*>', re.I)
@@ -54,6 +58,10 @@ def collect(html):
             radios.setdefault(a["name"], []).append(entry)
             if a.get("type") == "radio" and a.get("id"):
                 ids[a["id"]] = entry
+    for m in re.finditer(r'<textarea\b([^>]*)>(.*?)</textarea>', html, re.I | re.S):
+        a = attrs("<textarea " + m.group(1) + ">")
+        if "id" in a:
+            ids[a["id"]] = {"value": m.group(2).strip(), "checked": False, "type": "textarea"}
     for m in SELECT_RE.finditer(html):
         sel_id, body = m.group(1), m.group(2)
         chosen = ""
@@ -85,11 +93,21 @@ function __El(spec) {
     style: {},
     addEventListener: function () {},
     removeEventListener: function () {},
-    querySelector: function () { return { innerHTML: '', textContent: '' }; },
+    querySelector: function () { return __El({}); },
     querySelectorAll: function () { return []; },
     setAttribute: function () {},
     getAttribute: function () { return null; },
-    classList: { add: function () {}, remove: function () {}, toggle: function () {} }
+    removeAttribute: function () {},
+    appendChild: function (c) { st.children.push(c); return c; },
+    removeChild: function () {},
+    remove: function () {},
+    focus: function () {},
+    closest: function () { return null; },
+    contains: function () { return false; },
+    getBoundingClientRect: function () { return { left: 0, top: 0, width: 1000, height: 620 }; },
+    setPointerCapture: function () {},
+    children: [],
+    classList: { add: function () {}, remove: function () {}, toggle: function () {}, contains: function () { return false; } }
   };
   return st;
 }
@@ -133,8 +151,13 @@ var document = {
   addEventListener: function () {},
   documentElement: { setAttribute: function () {} },
   body: { appendChild: function () {}, classList: { add: function () {} } },
-  createElement: function () { return __El({}); }
+  createElement: function () { return __El({}); },
+  createTextNode: function (t) { return __El({ value: t }); },
+  createDocumentFragment: function () { return __El({}); }
 };
+var getComputedStyle = function () { return { getPropertyValue: function () { return ''; } }; };
+var performance = { now: function () { return 0; } };
+var navigator = { clipboard: null };
 var window = { matchMedia: function () { return { matches: false, addEventListener: function () {} }; } };
 var localStorage = { getItem: function () { return null; }, setItem: function () {} };
 var __out = {};
@@ -151,7 +174,9 @@ def page_scripts(html):
     for attrs_s, body in SCRIPT_RE.findall(html):
         a = attrs("<script " + attrs_s + ">")
         src = a.get("src", "").split("?")[0]
-        if src.startswith("/assets/js/calc-") or src.startswith("/assets/js/exif-"):
+        if (src.startswith("/assets/js/calc-") or src.startswith("/assets/js/exif-")
+                or src in ("/assets/js/guitar-chord.js", "/assets/js/seating-plan.js",
+                           "/assets/js/grid-paper.js", "/assets/js/signal-codec.js")):
             f = ROOT / src.lstrip("/")
             libs.append(f.read_text(encoding="utf-8"))
             continue

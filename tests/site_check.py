@@ -13,14 +13,16 @@ pages = ["index.html", "concrete/index.html", "seller-fee/index.html", "edpi/ind
          "streamer-payout/index.html", "3d-print-cost/index.html", "exif-stripper/index.html",
          "generator-watts/index.html", "towing-payload/index.html", "aquarium-stocking/index.html",
          "pool-chemical/index.html", "dc-wire-gauge/index.html", "tile-grout/index.html",
-         "epoxy-resin/index.html", "sprayer-mix/index.html",
+         "epoxy-resin/index.html", "sprayer-mix/index.html", "guitar-chord-chart/index.html",
+         "seating-chart/index.html", "printable-grid/index.html", "morse-braille/index.html",
          "about/index.html", "contact/index.html",
          "privacy-policy/index.html", "404.html"]
 TOOL_PAGES = ("concrete/", "seller-fee/", "edpi/", "trucking-profit/", "gravel-mulch/",
               "cobra-vs-aca/", "ev-vs-gas/", "stair-roof/", "battery-runtime/",
               "streamer-payout/", "3d-print-cost/", "exif-stripper/", "generator-watts/",
               "towing-payload/", "aquarium-stocking/", "pool-chemical/", "dc-wire-gauge/",
-              "tile-grout/", "epoxy-resin/", "sprayer-mix/")
+              "tile-grout/", "epoxy-resin/", "sprayer-mix/", "guitar-chord-chart/",
+              "seating-chart/", "printable-grid/", "morse-braille/")
 
 fail = []
 
@@ -119,7 +121,9 @@ for f in ["sitemap.xml", "robots.txt", "favicon.svg", ".nojekyll",
           "assets/js/calc-streamer.js", "assets/js/calc-print3d.js", "assets/js/exif-scan.js",
           "assets/js/calc-generator.js", "assets/js/calc-towing.js", "assets/js/calc-aquarium.js",
           "assets/js/calc-pool.js", "assets/js/calc-dcwire.js", "assets/js/calc-epoxy.js",
-          "assets/js/calc-tile.js", "assets/js/calc-sprayer.js"]:
+          "assets/js/calc-tile.js", "assets/js/calc-sprayer.js",
+          "assets/js/guitar-chord.js", "assets/js/seating-plan.js",
+          "assets/js/grid-paper.js", "assets/js/signal-codec.js"]:
     if not (ROOT / f).exists():
         fail.append(f"missing required file {f}")
 
