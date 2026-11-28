@@ -516,19 +516,25 @@ coverage behind a 50 lb bag:
     rows += '<div class="breakdown-row"><span>Tile: ' + r.boxes + ' boxes × ' + r.perBox + ' (' + fmt(r.boxCoverageSqFt, 1) + ' sq ft each)</span><span class="v">' +
       (r.boxPrice > 0 ? '$' + fmt(r.tileCost, 2) : r.tiles + ' tiles') + '</span></div>';
     rows += '<div class="breakdown-row"><span>Thinset: ' + fmt(r.thinsetLb, 1) + ' lb (' + fmt(r.thinsetKg, 1) + ' kg)</span><span class="v">' +
-      r.thinsetBags + ' bags' + (r.thinsetPrice > 0 ? ' · $' + fmt(r.thinsetCost, 2) : '') + '</span></div>';
+      r.thinsetBags + (r.thinsetBags === 1 ? ' bag' : ' bags') + (r.thinsetPrice > 0 ? ' · $' + fmt(r.thinsetCost, 2) : '') + '</span></div>';
     rows += '<div class="breakdown-row"><span>Grout: ' + fmt(r.groutLb, 2) + ' lb (' + fmt(r.groutKg, 2) + ' kg)</span><span class="v">' +
-      r.groutBags + ' bags' + (r.groutPrice > 0 ? ' · $' + fmt(r.groutCost, 2) : '') + '</span></div>';
+      r.groutBags + (r.groutBags === 1 ? ' bag' : ' bags') + (r.groutPrice > 0 ? ' · $' + fmt(r.groutCost, 2) : '') + '</span></div>';
     rows += '<div class="breakdown-row total"><span>Area to buy</span><span class="v">' + fmt(r.buySqFt, 1) + ' sq ft (' + fmt(r.areaM2, 1) + ' m²)</span></div>';
     $('tileRows').innerHTML = rows;
 
-    var joints = [0.0625, 0.09375, 0.125, 0.1875, 0.25];
+    var joints = [
+      { inch: 0.0625, label: '1/16 in' },
+      { inch: 0.09375, label: '3/32 in' },
+      { inch: 0.125, label: '1/8 in' },
+      { inch: 0.1875, label: '3/16 in' },
+      { inch: 0.25, label: '1/4 in' }
+    ];
     var gtbody = joints.map(function (j) {
-      var vol = (144 / r.tileSqIn) * ((r.tileW + r.tileH) * j * r.thickIn);
+      var vol = (144 / r.tileSqIn) * ((r.tileW + r.tileH) * j.inch * r.thickIn);
       var lbft = vol / 1728 * T.GROUT_LB_PER_CUFT;
       var total = lbft * r.areaSqFt * (1 + r.surplusPct / 100);
-      var active = Math.abs(j - r.jointIn) < 0.005 ? ' class="is-active"' : '';
-      var label = Math.round(j * 16) + '/16 in (' + fmt(j * 25.4, 1) + ' mm)';
+      var active = Math.abs(j.inch - r.jointIn) < 0.005 ? ' class="is-active"' : '';
+      var label = j.label + ' (' + fmt(j.inch * 25.4, 1) + ' mm)';
       return '<tr' + active + '><td>' + label + '</td><td>' + fmt(lbft, 3) + '</td><td>' + fmt(total, 1) + ' lb</td></tr>';
     }).join('');
     $('groutTable').querySelector('tbody').innerHTML = gtbody;
