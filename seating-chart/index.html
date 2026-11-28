@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dr-ddon2.github.io/seating-chart/">
 <meta property="og:site_name" content="Toolbench">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129e">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129f">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Seating Chart Planner","url":"https://dr-ddon2.github.io/seating-chart/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Plan event and classroom seating with draggable tables, a rule-based auto-arranger, print output, CSV and JSON."}
@@ -27,6 +27,9 @@
 @media print {
   body > * { display: none !important; }
   #printArea { display: block !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  #printArea, #printArea * { color: #000 !important; background: transparent !important; }
+  #printArea h3 small { color: #444 !important; }
   #printArea h1 { font-size: 20pt; margin: 0 0 4pt; }
   #printArea h2 { font-size: 13pt; margin: 14pt 0 6pt; border-bottom: 1px solid #999; padding-bottom: 2pt; }
   #printArea h3 { font-size: 11pt; margin: 10pt 0 3pt; }
@@ -256,7 +259,7 @@
       </div>
     </section>
 
-<script src="/assets/js/seating-plan.js?v=20261129e"></script>
+<script src="/assets/js/seating-plan.js?v=20261129f"></script>
 <script>
 (function () {
   'use strict';
@@ -726,7 +729,7 @@
 
   $('printBtn').addEventListener('click', function () {
     var model = S.printModel(guests, tables);
-    var date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    var date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     var html = [];
     html.push('<h1>' + escapeHtml($('eventName').value || 'Seating chart') + '</h1>');
     html.push('<p class="print-sub">Seating chart · ' + date + ' · ' + guests.length + ' guests · ' + tables.length + ' tables</p>');
@@ -820,6 +823,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=20261129e"></script>
+<script src="/assets/js/site.js?v=20261129f"></script>
 </body>
 </html>
