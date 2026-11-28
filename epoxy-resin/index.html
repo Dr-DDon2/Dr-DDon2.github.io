@@ -492,7 +492,7 @@ batch = volume × (1 + allowance)</div>
     $('kvA').innerHTML = fmt(r.partA.flOz, 2) + ' <small>fl oz</small>';
     $('kvB').innerHTML = fmt(r.partB.flOz, 2) + ' <small>fl oz</small>';
     $('kvGrams').innerHTML = fmt(r.totalGrams, 0) + ' <small>g</small>';
-    $('kvKits').innerHTML = r.kits > 0 ? r.kits + ' <small>kits</small>' : '—';
+    $('kvKits').innerHTML = r.kits > 0 ? r.kits + ' <small>' + (r.kits === 1 ? 'kit' : 'kits') + '</small>' : '—';
 
     var rows = '';
     rows += '<div class="breakdown-row"><span>Surface and depth</span><span class="v">' + fmt(r.areaSqIn, 0) + ' sq in × ' + fmt(r.depthIn, 3) + ' in</span></div>';
