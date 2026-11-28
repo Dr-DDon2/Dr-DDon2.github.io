@@ -152,6 +152,7 @@
         <div class="big-sub" id="scSub">Nothing seated yet — press Auto-arrange or drag a name onto a seat.</div>
 
         <div class="board" id="board" style="margin-top:14px"></div>
+        <div class="tbl-roster" id="tableRoster" aria-live="polite"></div>
 
         <div class="kpi-grid">
           <div class="kpi"><div class="k-label">Guests</div><div class="k-value" id="kGuests">20</div></div>
@@ -305,10 +306,6 @@
     return false;
   }
 
-  function firstName(name) {
-    return String(name || '').trim().split(/\s+/)[0] || '';
-  }
-
   function shortName(name) {
     var parts = String(name || '').trim().split(/\s+/);
     if (!parts[0]) return '';
@@ -449,23 +446,57 @@
         seat.textContent = occupant ? '' : String(idx + 1);
         board.appendChild(seat);
 
-        if (occupant) {
-          /* Labels sit just outside the seat ring, pushed away from the table
-             centre, so a full table reads as a ring of names instead of a pile. */
-          var dx = pos.x - t.x, dy = pos.y - t.y;
-          var len = Math.sqrt(dx * dx + dy * dy) || 1;
-          var out = S.tableRadius(t) > 0 ? 15 : 12;
-          var tok = document.createElement('div');
-          tok.className = 'seat-token';
-          tok.setAttribute('data-token-guesto', occupant.id);
-          tok.style.left = ((pos.x + dx / len * out) / 10) + '%';
-          tok.style.top = ((pos.y + dy / len * out) / 6.2) + '%';
-          tok.textContent = firstName(occupant.name);
-          tok.title = occupant.name + (occupant.group ? ' · ' + occupant.group : '') + ' — tap to unseat';
-          board.appendChild(tok);
-        }
       });
     });
+  }
+
+  function renderRoster() {
+    var wrap = $('tableRoster');
+    wrap.innerHTML = '';
+    var model = S.printModel(guests, tables);
+    model.tables.forEach(function (t) {
+      var row = document.createElement('div');
+      row.className = 'rt';
+      var head = document.createElement('b');
+      head.textContent = t.name + ':';
+      row.appendChild(head);
+      var seated = t.rows.filter(function (r) { return !r.empty; });
+      if (!seated.length) {
+        var none = document.createElement('span');
+        none.className = 'muted';
+        none.textContent = 'empty';
+        row.appendChild(none);
+      }
+      seated.forEach(function (r, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'roster-name';
+        b.textContent = r.name + ' (' + r.seat + ')';
+        b.title = r.name + ' — seat ' + r.seat + '. Tap to select, then tap a seat to move.';
+        b.addEventListener('click', function () {
+          var g = null;
+          guests.forEach(function (q) { if (q.tableId === t.id && Number(q.seat) === r.seat - 1) g = q; });
+          selectedGuest = g ? g.id : null;
+          renderGuests();
+        });
+        row.appendChild(b);
+      });
+      wrap.appendChild(row);
+    });
+    var free = guests.filter(function (g) { return !g.tableId; });
+    if (free.length) {
+      var row = document.createElement('div');
+      row.className = 'rt unassigned';
+      var head = document.createElement('b');
+      head.textContent = 'Unassigned:';
+      row.appendChild(head);
+      free.forEach(function (g) {
+        var span = document.createElement('span');
+        span.textContent = g.name;
+        row.appendChild(span);
+      });
+      wrap.appendChild(row);
+    }
   }
 
   function renderStats() {
@@ -513,6 +544,7 @@
     renderGuests();
     renderTableEditor();
     renderBoard();
+    renderRoster();
     renderStats();
     renderConflicts();
   }
@@ -527,12 +559,6 @@
   }
 
   $('board').addEventListener('click', function (e) {
-    var token = e.target.closest('[data-token-guesto]');
-    if (token) {
-      S.unassign(guests, token.getAttribute('data-token-guesto'));
-      render(); save();
-      return;
-    }
     var seat = e.target.closest('[data-seat]');
     if (!seat) return;
     var tableId = seat.getAttribute('data-table');

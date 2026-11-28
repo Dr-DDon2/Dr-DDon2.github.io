@@ -464,6 +464,15 @@ table.data td.bad-cell { color: var(--bad); font-weight: 700; }
   z-index: 6; cursor: pointer; box-shadow: var(--shadow-sm);
   letter-spacing: -.01em;
 }
+.tbl-roster { display: grid; gap: 4px; margin-top: 10px; font-size: .8rem; line-height: 1.5; }
+.tbl-roster .rt { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.tbl-roster .rt b { color: var(--text); font-weight: 700; }
+.tbl-roster .rt.unassigned { color: var(--muted); }
+.tbl-roster .roster-name {
+  border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.tbl-roster .roster-name:hover { text-decoration-color: var(--accent); }
 .seat-token:hover { border-color: var(--accent); }
 .guest-list { max-height: 240px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
 .guest-chip {
