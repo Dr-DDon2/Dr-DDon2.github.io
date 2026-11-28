@@ -207,14 +207,13 @@
 
         <div class="band-bar">
           <div class="band-track">
-            <span style="background:#bbf7d0"></span>
-            <span style="background:#86efac"></span>
-            <span style="background:#fde68a"></span>
-            <span style="background:#fdba74"></span>
-            <span style="background:#fca5a5"></span>
+            <span style="flex:40;background:#bbf7d0"></span>
+            <span style="flex:35;background:#86efac"></span>
+            <span style="flex:20;background:#fde68a"></span>
+            <span style="flex:25;background:#fca5a5"></span>
           </div>
           <div class="band-marker" id="stockMarker" style="left:0"></div>
-          <div class="band-labels"><span>Roomy</span><span>Good</span><span>Full</span><span>Over</span><span>Far over</span></div>
+          <div class="band-labels"><span style="flex:40">Roomy</span><span style="flex:35">Good</span><span style="flex:20">Full</span><span style="flex:25">Over</span></div>
         </div>
 
         <div class="kpi-grid">
@@ -486,8 +485,10 @@ weekly change  = clamp(10 + stocking % × 0.25 + messy bonus, 10, 50)</div>
       ? r.band.label + ' · ' + fmt(r.inches, 0) + ' inches of adult fish in ' + fmt(r.gallons, 1) + ' gallons'
       : 'Add a fish to begin';
 
+    /* The gauge is 120 percent wide: roomy to 40, good to 75, full to 95 and
+       over beyond, with the marker scaled onto the same axis. */
     var pct = Math.max(0, Math.min(120, r.stockingPct));
-    $('stockMarker').style.left = pct + '%';
+    $('stockMarker').style.left = (pct / 120) * 100 + '%';
 
     $('kvGal').innerHTML = fmt(r.gallons, 1) + ' <small>gal</small>';
     $('kvSurface').innerHTML = fmt(r.surfaceIn2, 0) + ' <small>in²</small>';
