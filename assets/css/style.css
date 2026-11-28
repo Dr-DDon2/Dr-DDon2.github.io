@@ -458,10 +458,11 @@ table.data td.bad-cell { color: var(--bad); font-weight: 700; }
 .seat:hover, .seat.is-target { border-color: var(--accent); color: var(--accent); }
 .seat.is-filled { border-style: solid; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
 .seat-token {
-  position: absolute; transform: translate(-50%, -50%); max-width: 90px; padding: 1px 5px;
+  position: absolute; transform: translate(-50%, -50%); max-width: 62px; padding: 1px 5px;
   border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-  font-size: .56rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: .52rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   z-index: 6; cursor: pointer; box-shadow: var(--shadow-sm);
+  letter-spacing: -.01em;
 }
 .seat-token:hover { border-color: var(--accent); }
 .guest-list { max-height: 240px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }

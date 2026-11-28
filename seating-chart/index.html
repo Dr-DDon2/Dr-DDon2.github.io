@@ -305,6 +305,10 @@
     return false;
   }
 
+  function firstName(name) {
+    return String(name || '').trim().split(/\s+/)[0] || '';
+  }
+
   function shortName(name) {
     var parts = String(name || '').trim().split(/\s+/);
     if (!parts[0]) return '';
@@ -446,13 +450,18 @@
         board.appendChild(seat);
 
         if (occupant) {
+          /* Labels sit just outside the seat ring, pushed away from the table
+             centre, so a full table reads as a ring of names instead of a pile. */
+          var dx = pos.x - t.x, dy = pos.y - t.y;
+          var len = Math.sqrt(dx * dx + dy * dy) || 1;
+          var out = S.tableRadius(t) > 0 ? 15 : 12;
           var tok = document.createElement('div');
           tok.className = 'seat-token';
           tok.setAttribute('data-token-guesto', occupant.id);
-          tok.style.left = (pos.x / 10) + '%';
-          tok.style.top = ((pos.y + (pos.y < t.y ? -13 : 13)) / 6.2) + '%';
-          tok.textContent = shortName(occupant.name);
-          tok.title = occupant.name + ' — tap to unseat';
+          tok.style.left = ((pos.x + dx / len * out) / 10) + '%';
+          tok.style.top = ((pos.y + dy / len * out) / 6.2) + '%';
+          tok.textContent = firstName(occupant.name);
+          tok.title = occupant.name + (occupant.group ? ' · ' + occupant.group : '') + ' — tap to unseat';
           board.appendChild(tok);
         }
       });

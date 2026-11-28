@@ -269,12 +269,13 @@
     presetWrap.appendChild(b);
   });
 
+  /* The preview uses the same ink as the exported file, on the same white
+     stage, so what you see is what the SVG and PNG contain. */
   function themeColors() {
-    var cs = getComputedStyle(document.documentElement);
     return {
-      ink: (cs.getPropertyValue('--text') || '#101828').trim(),
-      line: (cs.getPropertyValue('--muted') || '#475467').trim(),
-      accent: (cs.getPropertyValue('--accent') || '#4f46e5').trim()
+      ink: G.PALETTE_EXPORT.ink,
+      line: G.PALETTE_EXPORT.line,
+      accent: G.PALETTE_EXPORT.accent
     };
   }
 
@@ -421,10 +422,6 @@
     img.src = blobUrl;
   });
 
-  if (window.matchMedia) {
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if (mq.addEventListener) mq.addEventListener('change', render);
-  }
   render();
 })();
 </script>
