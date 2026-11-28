@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dr-ddon2.github.io/printable-grid/">
 <meta property="og:site_name" content="Toolbench">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129d">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129e">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Printable Grid Generator","url":"https://dr-ddon2.github.io/printable-grid/","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate millimetre-exact graph, dot and Aida cross-stitch grids and print them at 100% scale."}
@@ -34,6 +34,7 @@
 </style>
 </head>
 <body>
+<div id="printSheet" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -273,7 +274,7 @@
       </div>
     </section>
 
-<script src="/assets/js/grid-paper.js?v=20261129d"></script>
+<script src="/assets/js/grid-paper.js?v=20261129e"></script>
 <script>
 (function () {
   'use strict';
@@ -360,8 +361,8 @@
     $('gridNote').textContent = note;
 
     $('pageRule').textContent = '@page { size: ' + g.paperW + 'mm ' + g.paperH + 'mm; margin: 0; }';
-    $('printSheet').style.width = g.paperW + 'mm';
-    $('printSheet').innerHTML = svg;
+    var sheet = $('printSheet');
+    if (sheet) { sheet.style.width = g.paperW + 'mm'; sheet.innerHTML = svg; }
   }
 
   ['paper', 'orientation', 'margin', 'gridType', 'cell', 'customValue', 'customUnit', 'guideEvery',
@@ -444,8 +445,7 @@
     </div>
   </div>
 </footer>
-<div id="printSheet" aria-hidden="true"></div>
 
-<script src="/assets/js/site.js?v=20261129d"></script>
+<script src="/assets/js/site.js?v=20261129e"></script>
 </body>
 </html>
