@@ -161,7 +161,7 @@
           <div class="kpi"><div class="k-label">Running load</div><div class="k-value" id="kvRun">— <small>W</small></div></div>
           <div class="kpi"><div class="k-label">Starting requirement</div><div class="k-value" id="kvSurge">— <small>W</small></div></div>
           <div class="kpi"><div class="k-label">Biggest surge</div><div class="k-value" id="kvPeak">—</div></div>
-          <div class="kpi"><div class="k-label">Household circuits</div><div class="k-value" id="kvCircuits">— <small>× 20 A</small></div></div>
+          <div class="kpi"><div class="k-label">Of one 20 A circuit</div><div class="k-value" id="kvCircuits">— <small>%</small></div></div>
         </div>
 
         <h2 style="margin-top:22px">How the number is built</h2>
@@ -435,7 +435,7 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
     $('kvRun').innerHTML = fmt(Math.round(r.runTotal), 0) + ' <small>W</small>';
     $('kvSurge').innerHTML = fmt(Math.round(r.surgeRequirement), 0) + ' <small>W</small>';
     $('kvPeak').innerHTML = fmt(Math.round(r.peak.extra), 0) + ' <small>W from ' + r.peak.name + '</small>';
-    $('kvCircuits').innerHTML = fmt(r.circuits20a, 1) + ' <small>× 20 A</small>';
+    $('kvCircuits').innerHTML = fmt(r.circuits20a * 100, 0) + ' <small>% of a 20 A circuit</small>';
 
     $('rowRun').textContent = watts(r.runTotal);
     $('rowExtra').textContent = watts(r.peak.extra) + ' (' + r.peak.name + ')';
