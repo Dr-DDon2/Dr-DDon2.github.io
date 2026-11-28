@@ -1293,6 +1293,8 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   eq('G3 dot names its note', cL.dots.filter(function (d) { return d.string === 1; })[0].note, 'C');
   eq('G3 click zones cover every fret cell', cL.cells.length, 6 * (cPreset.fretCount + 1));
   eq('G3 open zone marks the string', cL.cells[0].kind, 'open');
+  ok('G3 the title clears the open and mute markers', cL.markers[0].y - cL.titleY >= 28);
+  ok('G3 the board starts below the markers', cL.board.y - cL.markers[0].y >= 12);
 
   var fL = Chord.layout(Chord.fromPreset('F'));
   eq('G4 F has six dots', fL.dots.length, 6);

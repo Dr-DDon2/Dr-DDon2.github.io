@@ -108,7 +108,7 @@
   }
 
   var DEFAULT_GEOM = {
-    width: 260, height: 330, padX: 30, padTop: 52, padBottom: 34,
+    width: 260, height: 356, padX: 30, padTop: 78, padBottom: 34,
     stringGap: null, fretGap: null
   };
 
@@ -178,7 +178,7 @@
     }
 
     return {
-      state: s, width: width, height: height, padX: padX, padTop: padTop,
+      state: s, width: width, height: height, padX: padX, padTop: padTop, titleY: 30,
       board: { x: boardX, y: boardY, w: boardW, h: boardH },
       stringX: stringX, stringGap: stringGap, fretY: fretY, fretGap: fretGap,
       dots: dots, markers: markers, bars: bars, cells: cells,
