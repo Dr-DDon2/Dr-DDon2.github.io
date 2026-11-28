@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RV &amp; Trailer Towing, Tongue Weight &amp; Payload Checker</title>
+<meta name="description" content="Free towing calculator: enter your truck or SUV's payload and tow rating, the trailer weight and tongue weight, and get a pass, caution or overweight verdict for each limit.">
+<link rel="canonical" href="https://dr-ddon2.github.io/towing-payload/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RV &amp; Trailer Towing, Tongue Weight &amp; Payload Checker">
+<meta property="og:description" content="Payload, tow rating and hitch tongue weight checked separately — the three limits that fail independently on a real tow setup.">
+<meta property="og:url" content="https://dr-ddon2.github.io/towing-payload/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"RV & Trailer Towing, Tongue Weight & Payload Checker","url":"https://dr-ddon2.github.io/towing-payload/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Check payload, towing rating and hitch tongue weight against a real trailer, with a pass, caution or overweight verdict for each limit."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does tongue weight count against payload?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tongue weight is carried by the tow vehicle, so it comes straight off the payload sticker along with the passengers and the cargo in the truck."}},
+{"@type":"Question","name":"What is a good tongue weight percentage?","acceptedAnswer":{"@type":"Answer","text":"10 to 15 percent of the loaded trailer weight. Under 10 percent the trailer tends to sway at highway speed; over 15 percent the rear axle and the hitch are doing work they were not rated for."}},
+{"@type":"Question","name":"Does a weight distribution hitch increase my payload?","acceptedAnswer":{"@type":"Answer","text":"No. It moves tongue weight off the rear axle and spreads it to the front axle and the trailer axles, and it usually raises the receiver's tongue-weight rating. The payload number on the door jamb does not change, and the hitch head itself adds about 90 lb to it."}},
+{"@type":"Question","name":"Why can my truck tow 9,000 lb but not this 7,000 lb trailer?","acceptedAnswer":{"@type":"Answer","text":"Because the trailer's tongue weight, plus passengers and cargo, exceeds the payload rating. Towing capacity assumes a base vehicle with one 150 lb driver; every passenger and every pound of gear is subtracted from payload before the tongue weight is counted."}},
+{"@type":"Question","name":"Should I use the trailer's dry weight or GVWR?","acceptedAnswer":{"@type":"Answer","text":"GVWR. The dry weight is a trailer with no water, no propane, no battery and no gear, and it is usually several hundred pounds under what you will actually pull. A scale ticket on the loaded trailer is better than either."}},
+{"@type":"Question","name":"Do I need a weight distribution hitch?","acceptedAnswer":{"@type":"Answer","text":"Most trailers above about 5,000 lb or 500 lb of tongue weight benefit from one, and some tow vehicles require it above a stated trailer weight. It also adds sway control, which is the part that matters on a windy day."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/" aria-current="page">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Towing &amp; payload checker</nav>
+      <h1>RV &amp; Trailer Towing, Tongue Weight &amp; Payload Checker</h1>
+      <p>“My truck can tow 9,000 lb” is the answer to a question nobody asked. What decides whether a trailer is safe is three separate limits — payload, tow rating and the receiver's tongue weight — and a rig can pass two of them and fail the third. Enter the sticker numbers, the people and gear, and the trailer, and this page checks all three at once.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="tow-input-h">
+        <h2 id="tow-input-h">The tow vehicle</h2>
+        <div class="field">
+          <label>Weight unit</label>
+          <div class="segmented">
+            <label><input type="radio" name="towUnits" value="lb" checked><span>Pounds</span></label>
+            <label><input type="radio" name="towUnits" value="kg"><span>Kilograms</span></label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="payloadCapacity">Max payload</label>
+            <div class="input-group">
+              <input id="payloadCapacity" type="number" inputmode="decimal" min="1" step="10" value="1600">
+              <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+            <p class="hint">Door-jamb sticker: “the combined weight of occupants and cargo should never exceed…”</p>
+          </div>
+          <div class="field">
+            <label for="maxTowing">Max towing rating</label>
+            <div class="input-group">
+              <input id="maxTowing" type="number" inputmode="decimal" min="1" step="100" value="9200">
+              <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="hitchLimit">Hitch tongue limit</label>
+            <div class="input-group">
+              <input id="hitchLimit" type="number" inputmode="decimal" min="1" step="10" value="920">
+              <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+            <p class="hint">The weight-carrying rating stamped on the receiver.</p>
+          </div>
+          <div class="field">
+            <label for="hitchLimitWDH">With a WDH</label>
+            <div class="input-group">
+              <input id="hitchLimitWDH" type="number" inputmode="decimal" min="0" step="10" value="920">
+              <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+            <p class="hint">Weight-distribution rating, usually higher. Leave equal if unknown.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">What is in the vehicle</h2>
+        <div class="row">
+          <div class="field">
+            <label for="passengers">People, driver included</label>
+            <div class="input-group">
+              <input id="passengers" type="number" inputmode="decimal" min="0" step="10" value="400">
+              <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vehicleCargo">Cargo in the vehicle</label>
+            <div class="input-group">
+              <input id="vehicleCargo" type="number" inputmode="decimal" min="0" step="10" value="300">
+              <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+            <p class="hint">Cooler, tools, firewood, the dog, the hitch hardware if you leave the box unticked.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">The trailer</h2>
+        <div class="row">
+          <div class="field">
+            <label for="trailerWeight">Trailer weight</label>
+            <div class="input-group">
+              <input id="trailerWeight" type="number" inputmode="decimal" min="1" step="100" value="6000">
+              <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="weightBasis">Which weight is that?</label>
+            <select id="weightBasis">
+              <option value="gvwr" selected>Trailer GVWR (sticker)</option>
+              <option value="measured">Loaded weight (scale)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Tongue weight</label>
+          <div class="segmented">
+            <label><input type="radio" name="tongueMode" value="ratio" checked><span>Estimate as a %</span></label>
+            <label><input type="radio" name="tongueMode" value="measured"><span>I weighed it</span></label>
+          </div>
+        </div>
+
+        <div id="ratioBox">
+          <div class="field">
+            <label for="tonguePct">Tongue weight as a share of the trailer: <strong id="pctOut">12%</strong></label>
+            <input id="tonguePct" type="range" min="8" max="18" step="0.5" value="12" style="width:100%;accent-color:var(--accent)">
+            <p class="hint">10 to 15 percent is the safe window. Under 10 the trailer sways; over 15 the rear axle is overloaded.</p>
+          </div>
+        </div>
+
+        <div id="measuredBox" hidden>
+          <div class="field">
+            <label for="tongueWeight">Tongue weight on a scale</label>
+            <div class="input-group">
+              <input id="tongueWeight" type="number" inputmode="decimal" min="1" step="10" value="720">
+              <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+            <p class="hint">A bathroom scale under the coupler at hitch height, with the trailer loaded as it will be towed.</p>
+          </div>
+        </div>
+
+        <label class="check"><input id="wdh" type="checkbox"> <span>Weight-distribution hitch (WDH) fitted</span></label>
+        <div class="field" id="wdhWeightBox" hidden>
+          <label for="wdhWeight">Hitch head and bars weigh</label>
+          <div class="input-group">
+            <input id="wdhWeight" type="number" inputmode="decimal" min="0" step="10" value="90">
+            <select class="unit-label" aria-label="Unit" disabled><option>lb</option></select>
+          </div>
+          <p class="hint">Counts as payload. About 90 lb is typical for a 10,000 lb setup.</p>
+        </div>
+
+        <div class="note">
+          <strong>Three limits, three failures.</strong> Payload is vertical load on the vehicle. Towing is the mass dragged behind it. The hitch limit is what the receiver can take at the ball. A rig that is inside its tow rating can still be over payload every day of the week.
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="tow-result-h">
+        <span class="label" id="tow-result-h">Verdict</span>
+        <div class="big-number" id="towHero">—</div>
+        <div class="big-sub" id="towSub">Enter the sticker numbers to begin</div>
+
+        <div class="kpi-grid">
+          <div class="kpi" id="kpiPayload"><div class="k-label">Payload left</div><div class="k-value" id="kvPayload">—</div></div>
+          <div class="kpi" id="kpiTow"><div class="k-label">Tow rating left</div><div class="k-value" id="kvTow">—</div></div>
+          <div class="kpi" id="kpiTongue"><div class="k-label">Tongue weight</div><div class="k-value" id="kvTongue">—</div></div>
+          <div class="kpi" id="kpiTonguePct"><div class="k-label">Tongue share</div><div class="k-value" id="kvTonguePct">—</div></div>
+        </div>
+
+        <h2 style="margin-top:22px">Each limit separately</h2>
+        <div class="cmp" id="barsBox"></div>
+
+        <div class="note" id="towReasons"><strong>Findings:</strong> —</div>
+        <div class="note" id="towNotes"></div>
+
+        <div style="margin-top:14px">
+          <div class="breakdown">
+            <div class="breakdown-row"><span>People</span><span class="v" id="rowPeople">—</span></div>
+            <div class="breakdown-row"><span>Cargo in the vehicle</span><span class="v" id="rowCargo">—</span></div>
+            <div class="breakdown-row"><span>Tongue weight</span><span class="v" id="rowTongue">—</span></div>
+            <div class="breakdown-row"><span>WDH hardware</span><span class="v" id="rowHDW">—</span></div>
+            <div class="breakdown-row"><span>Payload used of <span id="rowPayloadCap">—</span></span><span class="v" id="rowUsed">—</span></div>
+            <div class="breakdown-row total"><span>Payload left</span><span class="v" id="rowLeft">—</span></div>
+          </div>
+        </div>
+
+        <div class="note" id="maxTrailerNote"><strong>Largest trailer this setup can take:</strong> —</div>
+        <div class="note" id="towError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator answers</h2>
+      <p>Trailer towing is the one part of driving where the manufacturer's headline number is a marketing figure rather than a limit. “Up to 9,200 lb” assumes a base vehicle, one 150 lb driver, no cargo and a trailer whose tongue weight happens to suit. Fill the truck with a family and a cooler, add a 6,000 lb trailer with 12 percent tongue weight, and the same truck can be over its payload sticker while still being comfortably inside its tow rating. The two numbers fail independently, and only one of them is anywhere near the driver's attention.</p>
+      <p>This page checks all three limits — payload, tow rating and the receiver's tongue-weight limit — against the trailer you actually have, in the units you actually think in. It then reports the tongue weight as a share of the trailer, because 8 percent and 16 percent are both legal and both wrong for different reasons, and it returns the largest trailer the vehicle can still pull with the load you have described.</p>
+
+      <h2>Why payload, towing and tongue weight are three separate questions</h2>
+      <p><strong>Payload</strong> is the vertical load the vehicle is allowed to carry: people, cargo, the tongue weight of the trailer and the hitch itself. It is printed on the door jamb and it is the number that quietly binds first, because a half-ton pickup with a crew cab and a diesel has a payload around 1,500 lb, and two adults, two children, a cooler, a generator and 700 lb of tongue weight use most of that before anything is in the bed.</p>
+      <p><strong>Tow rating</strong> is the mass the vehicle is rated to drag. It is limited by engine cooling, brakes, transmission and, above all, the vehicle's own weight against the trailer's — a light tow vehicle with a heavy trailer is a handling problem no brake controller fixes.</p>
+      <p><strong>The hitch limit</strong> is what the receiver bolted to the frame will take at the ball, in weight-carrying mode, and separately when a weight-distribution hitch is fitted. It is often lower than either of the vehicle's own limits: a receiver rated for 6,000 lb of trailer may only take 600 lb of tongue weight, which caps the trailer at about 5,000 lb at 12 percent.</p>
+
+      <h2>The arithmetic</h2>
+      <div class="formula">tongue weight    = trailer weight × (percentage ÷ 100)
+payload used     = people + cargo + tongue weight + WDH hardware
+payload left     = max payload − payload used
+tow left         = max towing − trailer weight
+tongue share     = tongue weight ÷ trailer weight × 100
+
+largest trailer  = min(max towing, (max payload − people − cargo − hardware) ÷ tongue share)</div>
+      <p>The last line is the one that surprises people. Because tongue weight scales with the trailer, the payload left over after the people and the cargo determines a maximum trailer weight directly — and that ceiling is usually lower than the tow rating. In the default example on this page, a 1,600 lb payload with 700 lb spoken for leaves 900 lb for tongue weight, which at 12 percent is a 7,500 lb trailer, not the 9,200 lb on the brochure.</p>
+      <p>A weight-distribution hitch changes two things in that arithmetic and neither is the payload rating. It moves tongue weight off the rear axle and onto the front axle and the trailer axles, which restores steering and levels the truck, and it usually raises the receiver's usable tongue weight, often by half again. What it does not do is increase the payload sticker, and the hitch head and spring bars themselves weigh about 90 lb, which the calculator adds to the payload when you tick the box.</p>
+
+      <h2>Worked example: a half-ton truck and a 6,000 lb travel trailer</h2>
+      <div class="example">
+        <div class="ex-head">Comfortable, with 180 lb to spare</div>
+        <p>A 1,600 lb payload, a 9,200 lb tow rating and a 920 lb receiver. Two adults and two children are 400 lb, the bed carries 300 lb of gear, and the trailer is 6,000 lb with 12 percent tongue weight — 720 lb. Payload used is 400 + 300 + 720 = 1,420 lb, leaving 180 lb. Towing is at 65 percent of its rating, the tongue is at 78 percent of the receiver limit, and the tongue share is 12 percent. All three limits pass.</p>
+        <p>Note how little margin is left, though: 180 lb is one more passenger and a full tank of fuel away from the caution line. That is the normal state of a half-ton towing a trailer it is “rated” for.</p>
+      </div>
+
+      <h2>Worked example: the same truck, a bigger trailer, and the trap</h2>
+      <div class="example">
+        <div class="ex-head">Inside the tow rating, over the payload</div>
+        <p>Keep everything and change the trailer to 8,000 lb with a 15 percent tongue weight of 1,200 lb. Towing is still only 87 percent of the 9,200 lb rating — under the limit. Payload used is 400 + 300 + 1,200 = 1,900 lb against a 1,600 lb sticker, 300 lb over. The receiver is 280 lb over its limit too, because 1,200 lb is what a 2.5 ton axle and a weight-distribution hitch are for, not a 920 lb receiver.</p>
+        <p>This is the classic travel-trailer mistake: the brochure says 9,200 lb, so the trailer is bought at 8,000 lb, and the truck is overloaded from the first trip. The fix is a lighter trailer, a heavier truck, or a tongue share at the bottom of the window — and the last one has a hard floor at 10 percent.</p>
+      </div>
+
+      <h2>Worked example: a boat on a single-axle trailer</h2>
+      <div class="example">
+        <div class="ex-head">Too little tongue weight is its own failure</div>
+        <p>A 4,000 lb boat and trailer with 8 percent tongue weight is 320 lb — well inside both the 1,600 lb payload and the 920 lb receiver. Payload used comes to 620 lb with two people and 100 lb of gear, 39 percent of the sticker. Every number passes except the one that has no sticker: the tongue share.</p>
+        <p>Eight percent is where trailers start to sway at highway speed, and a boat trailer loaded with the outboard at the back is the usual offender. Move the winch post forward, shift the battery and the fuel tank ahead of the axle, or load the anchor locker first, and the share comes back above 10 percent. The calculator calls this out as a caution rather than a pass, which is the whole point of checking the ratio at all.</p>
+      </div>
+
+      <h2>How to get a real tongue weight</h2>
+      <p>Load the trailer the way you will tow it: water tank full, propane full, gear in the lockers. Park on level ground, unhitch, and put a bathroom scale under the coupler at the same height it sits when hitched — a tongue that is 4 inches low reads heavy. A 2×4 across two scales, or a purpose-made tongue scale for anything above 500 lb, gives a number you can trust.</p>
+      <p>Then weigh the whole rig at a CAT scale if you can: the steer axle, the drive axle and the trailer axles separately, loaded. That ticket tells you what the payload actually is, what the tongue weight actually is, and whether the rear axle is over its GAWR — which is the fourth limit nobody checks and the one that surprises people who tow a fifth wheel with a half-ton.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>Does tongue weight count against payload?</summary>
+        <div class="faq-body"><p>Yes, and it is the single biggest item on the sticker. A 700 lb tongue weight leaves a 1,600 lb payload with 900 lb for people and cargo. That is why the payload rating, not the tow rating, decides whether a family can travel with a travel trailer.</p></div>
+      </details>
+      <details class="faq"><summary>What does a weight distribution hitch actually do?</summary>
+        <div class="faq-body"><p>It uses spring bars to lever some of the tongue weight forward onto the front axle and back onto the trailer axles. The result is a level truck, steering that still works, and a rear axle that is not carrying the whole hitch load. It also keeps the truck and trailer in one plane so the trailer resists sway. It does not change the payload rating, and the hardware costs about 90 lb of payload.</p></div>
+      </details>
+      <details class="faq"><summary>Is 15 percent tongue weight too much?</summary>
+        <div class="faq-body"><p>It is at the top of the window. Fifteen percent tracks well and resists sway, but it loads the rear axle and often pushes the payload over. Above 15 percent the trailer is nose-heavy: the front axle of the trailer is doing more work than the rear, the hitch is stressed and the truck squats. Twelve to 13 percent is the usual sweet spot for a travel trailer.</p></div>
+      </details>
+      <details class="faq"><summary>What is the difference between GVWR, GAWR and payload?</summary>
+        <div class="faq-body"><p>GVWR is the most the vehicle may weigh loaded, all in. GAWR is the most on one axle. Payload is GVWR minus the vehicle's own weight — what is left for people, cargo and tongue weight. All three are on the door jamb, and a CAT scale ticket tells you which one you are actually near.</p></div>
+      </details>
+      <details class="faq"><summary>Can I tow more with a diesel or a bigger truck of the same class?</summary>
+        <div class="faq-body"><p>Usually less payload, not more. A heavy diesel engine and a crew cab with a long options list eat the difference between GVWR and curb weight, so a diesel half-ton often has a lower payload sticker than the petrol version of the same truck. Check the sticker on the exact vehicle, not the brochure for the model.</p></div>
+      </details>
+      <details class="faq"><summary>Do I need a brake controller and sway bars?</summary>
+        <div class="faq-body"><p>Electric trailer brakes are required in most states above 3,000 lb of trailer, and they need a controller in the cab. Sway control is not usually a legal requirement but is cheap insurance on anything with a large side profile. Neither changes the numbers on this page; both change what happens when a truck passes you at 65 mph.</p></div>
+      </details>
+
+      <h2>Before you buy the trailer</h2>
+      <p>Take a photograph of the door jamb sticker and the receiver label before you go shopping, and work backwards from the payload rather than forwards from the tow rating. Then weigh the vehicle at a CAT scale loaded as you travel, subtract that from the GVWR, and you have the real payload — usually a few hundred pounds less than the sticker once fuel, tools and the hitch are in. Only then choose the trailer, and check its tongue weight with a scale rather than believing the brochure.</p>
+      <p class="small muted">This calculator provides planning estimates from the numbers you enter. Ratings, laws and axle limits vary by vehicle and jurisdiction. Verify every limit against the door jamb sticker, the receiver label and your owner's manual, and never exceed a manufacturer's rating to make a trip work.</p>
+
+      <div class="related">
+        <a href="/trucking-profit/"><strong>Trucking cost per mile</strong><small>What the same trip costs when you are paid for it</small></a>
+        <a href="/generator-watts/"><strong>Generator wattage</strong><small>The load in the trailer, not the load on the ball</small></a>
+        <a href="/concrete/"><strong>Concrete slab &amp; bags</strong><small>Weight per cubic foot, if you are hauling material</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-towing.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var T = window.TowingCalc;
+  var unit = 'lb';
+
+  /* Fixed-decimal formatting with thousands separators, without relying on
+     Intl being present. */
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts.join('.');
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out = parts[0] + '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+  function wt(n, d) { return fmt(n, d === undefined ? 0 : d) + ' ' + unit; }
+
+  /* Switching units relabels the fields and rescales the numbers already typed,
+     so a 1,600 lb payload becomes 726 kg rather than 1,600 kg. */
+  function relabel() {
+    document.querySelectorAll('.unit-label option').forEach(function (o) { o.textContent = unit; });
+  }
+
+  function tongueMode() {
+    var el = document.querySelector('input[name=tongueMode]:checked');
+    return el ? el.value : 'ratio';
+  }
+
+  function render() {
+    var r = T.compute({
+      units: unit,
+      payloadCapacity: $('payloadCapacity').value,
+      maxTowing: $('maxTowing').value,
+      hitchLimit: $('hitchLimit').value,
+      hitchLimitWDH: $('hitchLimitWDH').value,
+      passengers: $('passengers').value,
+      vehicleCargo: $('vehicleCargo').value,
+      trailerWeight: $('trailerWeight').value,
+      weightBasis: $('weightBasis').value,
+      tongueMode: tongueMode(),
+      tonguePct: $('tonguePct').value,
+      tongueWeight: $('tongueWeight').value,
+      wdh: $('wdh').checked,
+      wdhWeight: $('wdhWeight').value
+    });
+
+    if (r.error) {
+      $('towError').hidden = false;
+      $('towError').textContent = r.error;
+      $('towHero').textContent = '—';
+      $('towSub').textContent = r.error;
+      $('barsBox').innerHTML = '';
+      return;
+    }
+    $('towError').hidden = true;
+
+    var verdictText = r.verdict === 'over' ? 'OVERWEIGHT' : (r.verdict === 'caution' ? 'CAUTION' : 'PASS');
+    $('towHero').textContent = verdictText;
+    $('towHero').style.color = r.verdict === 'over' ? 'var(--bad)' : (r.verdict === 'caution' ? 'var(--text)' : 'var(--good)');
+    $('towSub').textContent = r.limitedBy === 'payload'
+      ? 'Payload is the binding limit, not the tow rating.'
+      : 'The tow rating is the binding limit here.';
+
+    $('kvPayload').innerHTML = (r.payloadRemaining >= 0 ? '' : '−') + fmt(Math.abs(r.payloadRemaining), 0) + ' <small>' + unit + '</small>';
+    $('kpiPayload').className = 'kpi ' + (r.payloadStatus === 'over' ? 'bad' : (r.payloadStatus === 'ok' ? 'good' : ''));
+    $('kvTow').innerHTML = fmt(Math.max(0, r.towingRemaining), 0) + ' <small>' + unit + '</small>';
+    $('kpiTow').className = 'kpi ' + (r.towingStatus === 'over' ? 'bad' : (r.towingStatus === 'ok' ? 'good' : ''));
+    $('kvTongue').innerHTML = fmt(r.tongueWeight, 0) + ' <small>' + unit + '</small>';
+    $('kpiTongue').className = 'kpi ' + (r.hitchStatus === 'over' ? 'bad' : (r.hitchStatus === 'ok' ? 'good' : ''));
+    $('kvTonguePct').innerHTML = fmt(r.tonguePct, 1) + ' <small>%</small>';
+    $('kpiTonguePct').className = 'kpi ' + (r.tongueStatus === 'over' ? 'bad' : (r.tongueStatus === 'ok' ? 'good' : ''));
+
+    var rows = [
+      { label: 'Payload', used: r.payloadUsed, cap: r.payloadCapacity, status: r.payloadStatus },
+      { label: 'Towing', used: r.trailerWeight, cap: r.maxTowing, status: r.towingStatus },
+      { label: 'Tongue', used: r.tongueWeight, cap: r.effectiveHitch, status: r.hitchStatus }
+    ];
+    var html = '';
+    rows.forEach(function (row) {
+      var pct = row.cap > 0 ? (row.used / row.cap) * 100 : 0;
+      var width = Math.max(1, Math.min(100, pct));
+      var color = row.status === 'over' ? 'var(--bad)' : (row.status === 'ok' ? 'var(--good)' : '#d97706');
+      html += '<div class="cmp-row"><span class="cmp-label">' + row.label + '</span>' +
+        '<span class="cmp-track"><span class="cmp-fill" style="width:' + width + '%;background:' + color + '"></span></span>' +
+        '<span class="cmp-val">' + fmt(pct, 0) + '%</span></div>';
+    });
+    $('barsBox').innerHTML = html;
+
+    $('towReasons').innerHTML = r.reasons.length
+      ? '<strong>Findings:</strong><br>' + r.reasons.map(function (x) { return '· ' + x; }).join('<br>')
+      : '<strong>Findings:</strong> all three limits pass and the tongue share is inside the 10 to 15 percent window.';
+
+    $('towNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
+
+    $('rowPeople').textContent = wt(r.passengers);
+    $('rowCargo').textContent = wt(r.vehicleCargo);
+    $('rowTongue').textContent = wt(r.tongueWeight) + ' (' + fmt(r.tonguePct, 1) + '% of trailer)';
+    $('rowHDW').textContent = r.wdh ? wt(r.hardware) : 'not counted';
+    $('rowPayloadCap').textContent = wt(r.payloadCapacity);
+    $('rowUsed').textContent = wt(r.payloadUsed) + ' · ' + fmt(r.payloadPct, 0) + '%';
+    $('rowLeft').textContent = wt(r.payloadRemaining);
+
+    $('maxTrailerNote').innerHTML = '<strong>Largest trailer this setup can take:</strong> ' +
+      wt(Math.max(0, r.maxTrailer)) + ' — limited by the ' + r.limitedBy + ' side. With this trailer and this load, ' +
+      (r.maxTrailer > r.trailerWeight
+        ? 'there is room for about ' + wt(r.maxTrailer - r.trailerWeight) + ' more trailer.'
+        : 'the trailer is already past it.');
+  }
+
+  function syncUnitFields() {
+    relabel();
+  }
+
+  document.querySelectorAll('input[name=towUnits]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var next = el.value;
+      if (next === unit) return;
+      var f = next === 'kg' ? 1 / 2.2046226 : 2.2046226;
+      ['payloadCapacity', 'maxTowing', 'hitchLimit', 'hitchLimitWDH', 'passengers', 'vehicleCargo',
+        'trailerWeight', 'tongueWeight', 'wdhWeight'].forEach(function (id) {
+        var v = parseFloat($(id).value);
+        if (isFinite(v)) $(id).value = Math.round(v * f);
+      });
+      var pct = parseFloat($('tonguePct').value);
+      if (isFinite(pct)) $('pctOut').textContent = pct + '%';
+      unit = next;
+      syncUnitFields();
+      render();
+    });
+  });
+
+  document.querySelectorAll('input[name=tongueMode]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var measured = tongueMode() === 'measured';
+      $('ratioBox').hidden = measured;
+      $('measuredBox').hidden = !measured;
+      render();
+    });
+  });
+
+  $('wdh').addEventListener('change', function () {
+    $('wdhWeightBox').hidden = !$('wdh').checked;
+    render();
+  });
+
+  $('tonguePct').addEventListener('input', function () {
+    $('pctOut').textContent = $('tonguePct').value + '%';
+    render();
+  });
+
+  ['payloadCapacity', 'maxTowing', 'hitchLimit', 'hitchLimitWDH', 'passengers', 'vehicleCargo',
+    'trailerWeight', 'tongueWeight', 'wdhWeight'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+  });
+  $('weightBasis').addEventListener('change', render);
+
+  syncUnitFields();
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261127b"></script>
+</body>
+</html>

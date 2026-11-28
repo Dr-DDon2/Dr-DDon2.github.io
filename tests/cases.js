@@ -2,7 +2,8 @@
    quickjs runner (tests/run_quickjs.py). No Node or browser APIs here. */
 'use strict';
 
-function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan) {
+function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan,
+                Generator, Towing, Aquarium, Pool) {
   var pass = 0;
   var fails = [];
 
@@ -765,6 +766,236 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
   eq('X10 non-ascii name falls back', ExifScan.cleanFileName('\uB0B4 \uC0AC\uC9C4.jpg'), 'image-clean.jpg');
   eq('X11 byte formatting', ExifScan.formatBytes(1536), '1.5 KB');
   eq('X12 megabyte formatting', ExifScan.formatBytes(3 * 1024 * 1024), '3.00 MB');
+
+
+  /* ---------------- 13. Portable generator sizing ---------------- */
+  var g1 = Generator.compute({
+    loads: [{ name: 'Fridge', run: 150, surge: 1200 }, { name: 'Window AC', run: 700, surge: 1500 }],
+    mode: 'sequential', marginPct: 20, surgeMarginPct: 5
+  });
+  near('G1 running total', g1.runTotal, 850, 0.001);
+  near('G1 sequential surge', g1.sequentialSurge, 1900, 0.001);
+  near('G1 simultaneous surge', g1.simultaneousSurge, 2700, 0.001);
+  eq('G1 peak is the fridge', g1.peak.name, 'Fridge');
+  eq('G1 recommended running', g1.recommendedRunRounded, 1600);
+  eq('G1 recommended peak', g1.recommendedSurge, 2000);
+  eq('G1 outlet', g1.outlet.key, '20a120');
+
+  var g2 = Generator.compute({
+    loads: [{ name: 'Fridge', run: 150, surge: 1200 }, { name: 'Window AC', run: 700, surge: 1500 }],
+    mode: 'simultaneous', marginPct: 20, surgeMarginPct: 5
+  });
+  eq('G2 simultaneous recommended running', g2.recommendedRunRounded, 2300);
+  eq('G2 simultaneous recommended peak', g2.recommendedSurge, 2900);
+  eq('G2 outlet moves up to 30 A', g2.outlet.key, '30a120');
+
+  var g3 = Generator.compute({
+    loads: [{ name: 'Fridge', run: 150, surge: 1200, qty: 2 }, { name: 'Router', run: 15, surge: 15 }],
+    mode: 'sequential', marginPct: 15
+  });
+  near('G3 quantity doubles the running load', g3.runTotal, 315, 0.001);
+  near('G3 only one motor starts at a time', g3.sequentialSurge, 1365, 0.001);
+  eq('G3 rounds up to whole hundreds', g3.recommendedRunRounded % 100, 0);
+
+  var g4 = Generator.compute({ loads: [] });
+  eq('G4 empty list is an error', !!g4.error, true);
+
+  var g5 = Generator.compute({ loads: [{ name: 'Heater', run: 500, surge: 300 }], marginPct: 0, surgeMarginPct: 0 });
+  near('G5 surge below running is clamped', g5.surgeAll, 500, 0.001);
+  eq('G5 no margin, no surge, resistive load', g5.recommendedRunRounded, 500);
+  eq('G5 peak clears the 1.25 ratio', g5.recommendedSurge, 700);
+
+  var g6 = Generator.compute({ loads: [{ name: 'Odd load', run: 333, surge: 333 }], marginPct: 20, surgeMarginPct: 5 });
+  eq('G6 399.6 W rounds to 400', g6.recommendedRunRounded, 400);
+  eq('G6 400 W on a 20 A circuit', g6.outlet.key, '20a120');
+  eq('G6 outlet above 5 kW needs 240 V', Generator.outletFor(5000).key, '30a240');
+  eq('G6 outlet above 12 kW is standby', Generator.outletFor(13000).key, 'over');
+
+  /* ---------------- 14. Towing, tongue weight and payload ---------------- */
+  var t1 = Towing.compute({
+    units: 'lb', payloadCapacity: 1600, maxTowing: 9200, hitchLimit: 920,
+    passengers: 400, vehicleCargo: 300, trailerWeight: 6000, tongueMode: 'ratio', tonguePct: 12, wdh: false
+  });
+  near('T1 payload used', t1.payloadUsed, 1420, 0.001);
+  near('T1 payload left', t1.payloadRemaining, 180, 0.001);
+  near('T1 tongue weight', t1.tongueWeight, 720, 0.001);
+  near('T1 tongue share', t1.tonguePct, 12, 0.001);
+  eq('T1 verdict', t1.verdict, 'pass');
+  near('T1 largest trailer from payload', t1.maxTrailer, 7500, 0.001);
+  eq('T1 limited by payload, not the tow rating', t1.limitedBy, 'payload');
+
+  var t2 = Towing.compute({
+    units: 'lb', payloadCapacity: 1600, maxTowing: 9200, hitchLimit: 920,
+    passengers: 400, vehicleCargo: 300, trailerWeight: 8000, tongueMode: 'ratio', tonguePct: 15, wdh: false
+  });
+  near('T2 payload is 300 lb over', t2.payloadUsed, 1900, 0.001);
+  eq('T2 payload over', t2.payloadStatus, 'over');
+  eq('T2 hitch over', t2.hitchStatus, 'over');
+  eq('T2 verdict', t2.verdict, 'over');
+  eq('T2 reports two reasons', t2.reasons.length, 2);
+
+  var t3 = Towing.compute({
+    units: 'lb', payloadCapacity: 1600, maxTowing: 9200, hitchLimit: 920,
+    passengers: 200, vehicleCargo: 100, trailerWeight: 4000, tongueMode: 'ratio', tonguePct: 8
+  });
+  near('T3 eight percent tongue', t3.tonguePct, 8, 0.001);
+  eq('T3 light tongue is a caution', t3.verdict, 'caution');
+  eq('T3 payload itself passes', t3.payloadStatus, 'ok');
+
+  var t4 = Towing.compute({
+    units: 'kg', payloadCapacity: 726, maxTowing: 4173, hitchLimit: 417, hitchLimitWDH: 835,
+    passengers: 200, trailerWeight: 2000, tongueMode: 'measured', tongueWeight: 220, wdh: true, wdhWeight: 40
+  });
+  near('T4 kilograms convert to pounds', t4.payloadUsed, 440.9 + 485 + 88.2, 0.5);
+  near('T4 tongue share still 11 percent', t4.tonguePct, 11, 0.01);
+  eq('T4 WDH uses the distribution rating', t4.hitchStatus, 'ok');
+  eq('T4 verdict', t4.verdict, 'pass');
+
+  var t5 = Towing.compute({
+    units: 'lb', payloadCapacity: 1600, maxTowing: 9200, hitchLimit: 920, hitchLimitWDH: 1200,
+    passengers: 400, vehicleCargo: 300, trailerWeight: 6000, tongueMode: 'ratio', tonguePct: 12, wdh: true
+  });
+  near('T5 WDH hardware counts as payload', t5.payloadUsed, 1510, 0.001);
+  eq('T5 payload is nearly gone', t5.payloadStatus, 'caution');
+  near('T5 tongue is inside the WDH limit', t5.hitchPct, 60, 0.001);
+
+  var t6 = Towing.compute({
+    units: 'lb', payloadCapacity: 1600, maxTowing: 9200, hitchLimit: 920,
+    passengers: 400, vehicleCargo: 300, trailerWeight: 8740, tongueMode: 'ratio', tonguePct: 10
+  });
+  eq('T6 at 95 percent of the tow rating', t6.towingStatus, 'caution');
+
+  var t7 = Towing.compute({ units: 'lb', payloadCapacity: 0 });
+  eq('T7 missing payload is an error', !!t7.error, true);
+
+  /* ---------------- 15. Aquarium stocking ---------------- */
+  var a1 = Aquarium.compute({
+    tankMode: 'preset', tankId: '20l', filterGph: 100, filterUnit: 'gph',
+    species: [{ id: 'neon', qty: 6 }]
+  });
+  near('A1 20 long volume', a1.gallons, 18.7013, 0.001);
+  near('A1 surface area', a1.surfaceIn2, 360, 0.001);
+  near('A1 turnover', a1.turnover, 5.3472, 0.001);
+  near('A1 capacity with filter credit', a1.capacityInches, 37.5, 0.001);
+  near('A1 stocking level', a1.stockingPct, 24, 0.001);
+  eq('A1 band', a1.band.key, 'roomy');
+  near('A1 filter needed at 4x', a1.requiredGph, 74.805, 0.01);
+  eq('A1 filtration passes', a1.filtrationStatus, 'ok');
+  eq('A1 no warnings for six neons', a1.warnings.length, 0);
+
+  var a2 = Aquarium.compute({
+    tankMode: 'preset', tankId: '20l', filterGph: 100,
+    species: [{ id: 'common-pleco', qty: 10 }]
+  });
+  ok('A2 ten plecos are overstocked', a2.stockingPct > 100, 'got ' + a2.stockingPct);
+  eq('A2 band', a2.band.key, 'heavy');
+  eq('A2 min tank warning', a2.warnings.some(function (w) { return w.type === 'min-tank'; }), true);
+  eq('A2 filter warning', a2.warnings.some(function (w) { return w.type === 'filtration'; }), true);
+
+  var a3 = Aquarium.compute({
+    tankMode: 'dims', dims: { l: 60, w: 30, h: 40 }, dimUnit: 'cm', filterGph: 600,
+    species: [{ id: 'betta', qty: 1 }, { id: 'guppy', qty: 6 }]
+  });
+  near('A3 centimetres convert to gallons', a3.gallons, 19.0204, 0.001);
+  eq('A3 betta with guppies is flagged', a3.warnings.some(function (w) { return w.type === 'aggression'; }), true);
+
+  var a4 = Aquarium.compute({
+    tankMode: 'preset', tankId: '55', filterGph: 300,
+    species: [{ id: 'discus', qty: 5 }, { id: 'white-cloud', qty: 6 }]
+  });
+  eq('A4 discus needs a bigger tank', a4.warnings.some(function (w) { return w.type === 'min-tank'; }), true);
+  eq('A4 temperatures do not overlap', a4.tempRange.conflict, true);
+  eq('A4 temp warning raised', a4.warnings.some(function (w) { return w.type === 'temp'; }), true);
+
+  var a5 = Aquarium.compute({
+    tankMode: 'preset', tankId: '55', filterGph: 300,
+    species: [{ id: 'fancy-goldfish', qty: 2 }]
+  });
+  eq('A5 messy fish need 6x turnover', a5.baseTurnover, 6);
+  near('A5 required flow', a5.requiredGph, 56.7273 * 6, 0.05);
+  eq('A5 filter is short of it', a5.filtrationStatus, 'caution');
+
+  var a6 = Aquarium.compute({
+    tankMode: 'volume', gallons: 20, filterGph: 100, species: [{ id: 'neon', qty: 2 }]
+  });
+  near('A6 volume-only surface is a cube', a6.surfaceIn2, 277.2, 0.9);
+  eq('A6 two neons are a schooling problem', a6.warnings.some(function (w) { return w.type === 'schooling'; }), true);
+
+  var a7 = Aquarium.compute({
+    tankMode: 'preset', tankId: '10', filterGph: 40, species: [{ custom: true, name: 'Test fish', size: 2, body: 'medium', minGal: 10, qty: 4 }]
+  });
+  eq('A7 custom species is counted', a7.rows.length, 1);
+  near('A7 custom bioload 2 × 1.3 × 1.1 × 4', a7.demand, 11.44, 0.01);
+
+  var a8 = Aquarium.compute({ tankMode: 'preset', tankId: '20l', filterGph: 40, species: [] });
+  eq('A8 empty tank is roomy', a8.stockingPct, 0);
+  eq('A8 only the small filter is worth mentioning', a8.warnings.length, 1);
+eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
+
+  /* ---------------- 16. Pool chemicals ---------------- */
+  var p1 = Pool.compute({
+    volumeMode: 'gallons', gallons: 20000, fc: { current: 1, target: 3 }, chlorine: 'liquid10',
+    ph: { current: 7.8, target: 7.4 }, ta: { current: 100, target: 100 }
+  });
+  near('P1 free chlorine needed', p1.fc.delta, 2, 0.001);
+  near('P1 10 percent dose in gallons', p1.fc.selected.gallons, 0.4, 0.0001);
+  near('P1 10 percent dose in fl oz', p1.fc.selected.flOz, 51.2, 0.01);
+  near('P1 muriatic acid for 0.4 pH', p1.ph.down.muriaticOz, 104, 0.5);
+  near('P1 acid also cuts TA', p1.ph.down.taDropMuriatic, 20.31, 0.05);
+
+  var p2 = Pool.compute({
+    volumeMode: 'shape', dims: { shape: 'rect', unit: 'ft', length: 20, width: 40, depth: 4.5 },
+    fc: { current: 0, target: 10, shock: true, cya: 40 }, chlorine: 'calhypo'
+  });
+  near('P2 rectangular volume', p2.volumeGal, 26929.87, 0.1);
+  near('P2 SLAM level is 40 percent of CYA', p2.fc.target, 16, 0.001);
+  near('P2 cal-hypo pounds', p2.fc.selected.lb, 5.532, 0.01);
+  near('P2 dichlor also adds CYA', p2.fc.cyaAdded, 14.4, 0.01);
+
+  var p3 = Pool.compute({
+    volumeMode: 'shape', dims: { shape: 'round', unit: 'ft', diameter: 18, depth: 4 },
+    fc: { current: 2, target: 4, cya: 0 }, chlorine: 'liquid125'
+  });
+  near('P3 round pool volume', p3.volumeGal, 7614.24, 0.5);
+  near('P3 12.5 percent dose', p3.fc.selected.flOz, 15.59, 0.05);
+
+  var p4 = Pool.compute({
+    volumeMode: 'shape', dims: { shape: 'rect', unit: 'm', length: 10, width: 5, depth: 1.5 },
+    fc: { current: 1, target: 3 }, chlorine: 'dichlor'
+  });
+  near('P4 metres to gallons', p4.volumeGal, 19812.9, 1);
+  near('P4 dichlor dose', p4.fc.selected.lb, 0.5905, 0.001);
+
+  var p5 = Pool.compute({
+    volumeMode: 'gallons', gallons: 10000, fc: { current: 3, target: 3 }, ta: { current: 60, target: 100 }
+  });
+  near('P5 baking soda for 40 ppm', p5.ta.dose.bakingSodaLb, 5.6, 0.01);
+  eq('P5 no chlorine dose when already there', p5.fc.delta, 0);
+
+  var p6 = Pool.compute({
+    volumeMode: 'gallons', gallons: 10000, fc: { current: 1, target: 3 }, ta: { current: 140, target: 100 }
+  });
+  eq('P6 alkalinity down', p6.ta.dose.direction, 'down');
+  near('P6 acid gallons for 40 ppm', p6.ta.dose.muriaticGal, 0.8, 0.001);
+
+  var p7 = Pool.compute({ volumeMode: 'liters', liters: 50000, fc: { current: 1, target: 3 } });
+  near('P7 litres to gallons', p7.volumeGal, 13208.6, 1);
+
+  var p8 = Pool.compute({ volumeMode: 'gallons', gallons: 50, fc: { current: 1, target: 3 } });
+  eq('P8 under 100 gallons is rejected', !!p8.error, true);
+
+  var p9 = Pool.compute({
+    volumeMode: 'gallons', gallons: 10000, fc: { current: 2, target: 10, shock: true, cya: 0 },
+    ph: { current: 7.4, target: 7.4 }
+  });
+  near('P9 shock without CYA is 10 ppm', p9.fc.target, 10, 0.001);
+  eq('P9 pH in range needs nothing', p9.ph.up === null && p9.ph.down === null, true);
+
+  var p10 = Pool.compute({
+    volumeMode: 'gallons', gallons: 10000, fc: { current: 2, target: 3 }, ph: { current: 7.2, target: 7.6 },
+    ta: { current: 100, target: 100 }
+  });
+  near('P10 soda ash for 0.4 pH', p10.ph.up.sodaOz, 12, 0.05);
 
   return { pass: pass, fails: fails };
 }

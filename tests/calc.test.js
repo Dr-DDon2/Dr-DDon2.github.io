@@ -14,9 +14,14 @@ const Battery = require(path.join(ROOT, 'assets/js/calc-battery.js'));
 const Streamer = require(path.join(ROOT, 'assets/js/calc-streamer.js'));
 const Print3D = require(path.join(ROOT, 'assets/js/calc-print3d.js'));
 const ExifScan = require(path.join(ROOT, 'assets/js/exif-scan.js'));
+const Generator = require(path.join(ROOT, 'assets/js/calc-generator.js'));
+const Towing = require(path.join(ROOT, 'assets/js/calc-towing.js'));
+const Aquarium = require(path.join(ROOT, 'assets/js/calc-aquarium.js'));
+const Pool = require(path.join(ROOT, 'assets/js/calc-pool.js'));
 const { runAll } = require('./cases.js');
 
-const r = runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan);
+const r = runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan,
+  Generator, Towing, Aquarium, Pool);
 console.log(`PASS ${r.pass}  FAIL ${r.fails.length}`);
 if (r.fails.length) {
   r.fails.forEach(f => console.log('  x ' + f));

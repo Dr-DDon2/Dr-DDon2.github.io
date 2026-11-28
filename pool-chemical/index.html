@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Chlorine, Shock, pH &amp; Alkalinity Calculator</title>
+<meta name="description" content="Free pool chemical calculator: liquid chlorine, cal-hypo or dichlor for free chlorine and shock, plus soda ash, muriatic acid and baking soda doses in fl oz, cups and pounds for your pool volume.">
+<link rel="canonical" href="https://dr-ddon2.github.io/pool-chemical/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pool Chlorine, Shock, pH &amp; Alkalinity Calculator">
+<meta property="og:description" content="Exact chlorine, shock, pH and total alkalinity doses for your pool volume, in the units on the bottle.">
+<meta property="og:url" content="https://dr-ddon2.github.io/pool-chemical/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pool Chlorine, Shock, pH & Alkalinity Calculator","url":"https://dr-ddon2.github.io/pool-chemical/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate pool volume from dimensions, then dose liquid chlorine, cal-hypo or dichlor for free chlorine and shock, plus pH and total alkalinity adjustments."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much liquid chlorine raises free chlorine by 1 ppm?","acceptedAnswer":{"@type":"Answer","text":"In 10,000 gallons, 1.28 fl oz of 10 percent liquid chlorine adds 1 ppm, and the same amount of 12.5 percent adds 1.25 ppm. Scale it with the pool: a 20,000 gallon pool needs 2.56 fl oz of 10 percent per ppm."}},
+{"@type":"Question","name":"How much shock does a 10,000 gallon pool need?","acceptedAnswer":{"@type":"Answer","text":"To go from 1 to 10 ppm you need about 9 ppm, which is 1 gal of 10 percent liquid chlorine, or 1.15 lb of 65 percent cal-hypo. If cyanuric acid is above 40 ppm the shock level is higher: SLAM is 40 percent of CYA, so CYA 50 means 20 ppm."}},
+{"@type":"Question","name":"Should I use cal-hypo or liquid chlorine?","acceptedAnswer":{"@type":"Answer","text":"Liquid chlorine adds nothing but salt and water, so it never raises stabiliser or calcium. Cal-hypo is easier to carry and store but raises calcium hardness, which becomes scale in hard water. Dichlor adds cyanuric acid and should not be a daily habit."}},
+{"@type":"Question","name":"How much muriatic acid lowers pH?","acceptedAnswer":{"@type":"Answer","text":"About 26 fl oz of 31.45 percent muriatic acid per 10,000 gallons drops pH by 0.2 at a total alkalinity near 100 ppm. Higher alkalinity needs more acid; lower needs less. The same dose also removes about 10 ppm of total alkalinity."}},
+{"@type":"Question","name":"How do I raise total alkalinity?","acceptedAnswer":{"@type":"Answer","text":"Baking soda, at about 1.4 lb per 10,000 gallons for every 10 ppm. It barely moves pH, which is exactly why it is the right chemical for alkalinity and soda ash is the right one for pH."}},
+{"@type":"Question","name":"Why does my pH keep climbing?","acceptedAnswer":{"@type":"Answer","text":"Usually high total alkalinity, or aeration from a waterfall or salt cell. Fix the alkalinity to 80 to 120 ppm first and the pH drift usually stops. Adding pH down every week without addressing TA is a treadmill."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/" aria-current="page">Pool chemicals</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Pool chemical calculator</nav>
+      <h1>Pool Chlorine, Shock, pH &amp; Alkalinity Calculator</h1>
+      <p>Pool dosing goes wrong in one of two ways: the volume is guessed and every dose is wrong by the same percentage, or the product strength on the label does not match the chart in the shop's head. This page calculates the volume from your pool's dimensions, then returns the dose for the exact product you have — liquid chlorine at 6, 10 or 12.5 percent, cal-hypo 65, or dichlor 56 — in fluid ounces, cups and pounds.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="pool-input-h">
+        <h2 id="pool-input-h">Pool volume</h2>
+        <div class="field">
+          <label>How do you want to give the volume?</label>
+          <div class="segmented">
+            <label><input type="radio" name="volMode" value="gallons" checked><span>I know it</span></label>
+            <label><input type="radio" name="volMode" value="shape"><span>Measure the pool</span></label>
+          </div>
+        </div>
+
+        <div id="galBox">
+          <div class="field">
+            <label for="volValue">Volume</label>
+            <div class="input-group">
+              <input id="volValue" type="number" inputmode="decimal" min="100" step="500" value="15000">
+              <select id="volUnit">
+                <option value="gal" selected>gal</option>
+                <option value="l">litres</option>
+              </select>
+            </div>
+            <p class="hint">A length × width × depth estimate is usually within 10 percent; a water bill or a fill timer is exact.</p>
+          </div>
+        </div>
+
+        <div id="shapeBox" hidden>
+          <div class="row">
+            <div class="field">
+              <label for="shape">Shape</label>
+              <select id="shape">
+                <option value="rect" selected>Rectangle / square</option>
+                <option value="round">Round</option>
+                <option value="oval">Oval</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dimUnit">Unit</label>
+              <select id="dimUnit">
+                <option value="ft" selected>Feet</option>
+                <option value="m">Metres</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field" id="lenField">
+              <label for="poolLen" id="lenLabel">Length</label>
+              <input id="poolLen" type="number" inputmode="decimal" min="1" step="0.5" value="30">
+            </div>
+            <div class="field" id="widField">
+              <label for="poolWid" id="widLabel">Width</label>
+              <input id="poolWid" type="number" inputmode="decimal" min="1" step="0.5" value="15">
+            </div>
+          </div>
+          <div class="field">
+            <label for="poolDepth">Average depth</label>
+            <input id="poolDepth" type="number" inputmode="decimal" min="0.5" step="0.25" value="5">
+            <p class="hint" id="depthHint">Deep end + shallow end ÷ 2. A 3 ft shallow end and 8 ft deep end average 5.5 ft.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">Free chlorine</h2>
+        <div class="row">
+          <div class="field">
+            <label for="fcNow">Current FC</label>
+            <div class="input-group">
+              <input id="fcNow" type="number" inputmode="decimal" min="0" step="0.5" value="1">
+              <select aria-label="Unit" disabled><option>ppm</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fcTarget">Target FC</label>
+            <div class="input-group">
+              <input id="fcTarget" type="number" inputmode="decimal" min="0" step="0.5" value="3">
+              <select aria-label="Unit" disabled><option>ppm</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="cya">Cyanuric acid (CYA)</label>
+            <div class="input-group">
+              <input id="cya" type="number" inputmode="decimal" min="0" step="5" value="40">
+              <select aria-label="Unit" disabled><option>ppm</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="chlorine">Which chlorine?</label>
+            <select id="chlorine">
+              <option value="liquid10" selected>Liquid 10%</option>
+              <option value="liquid125">Liquid 12.5%</option>
+              <option value="bleach6">Household bleach 6%</option>
+              <option value="calhypo">Cal-hypo 65% granular</option>
+              <option value="dichlor">Dichlor 56% granular</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check"><input id="shock" type="checkbox"> <span>Shock / SLAM instead of a normal target</span></label>
+        <p class="hint" id="shockHint">Shock uses 10 ppm, or 40 percent of CYA when CYA is known — the SLAM level.</p>
+
+        <h2 style="margin-top:22px">pH</h2>
+        <div class="row">
+          <div class="field">
+            <label for="phNow">Current pH</label>
+            <input id="phNow" type="number" inputmode="decimal" min="6.5" max="9.2" step="0.1" value="7.8">
+          </div>
+          <div class="field">
+            <label for="phTarget">Target pH</label>
+            <input id="phTarget" type="number" inputmode="decimal" min="6.5" max="9.2" step="0.1" value="7.4">
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">Total alkalinity</h2>
+        <div class="row">
+          <div class="field">
+            <label for="taNow">Current TA</label>
+            <div class="input-group">
+              <input id="taNow" type="number" inputmode="decimal" min="0" step="10" value="100">
+              <select aria-label="Unit" disabled><option>ppm</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="taTarget">Target TA</label>
+            <div class="input-group">
+              <input id="taTarget" type="number" inputmode="decimal" min="0" step="10" value="100">
+              <select aria-label="Unit" disabled><option>ppm</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>One dose at a time.</strong> Chlorine, acid and stabiliser interact. Add chlorine first, circulate, then adjust pH, then alkalinity. Do not add two chemicals to the same spot in one afternoon, and never mix acid with chlorine in any container.
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="pool-result-h">
+        <span class="label" id="pool-result-h">Chlorine dose</span>
+        <div class="big-number" id="poolHero">—</div>
+        <div class="big-sub" id="poolSub">Enter your readings to begin</div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Pool volume</div><div class="k-value" id="kvVol">— <small>gal</small></div></div>
+          <div class="kpi"><div class="k-label">Free chlorine needed</div><div class="k-value" id="kvFc">— <small>ppm</small></div></div>
+          <div class="kpi"><div class="k-label">pH correction</div><div class="k-value" id="kvPh">—</div></div>
+          <div class="kpi"><div class="k-label">Alkalinity correction</div><div class="k-value" id="kvTa">—</div></div>
+        </div>
+
+        <h2 style="margin-top:22px">Chlorine, every product</h2>
+        <div style="overflow-x:auto">
+          <table class="data" id="chlorTable">
+            <thead><tr><th>Product</th><th>Dose</th><th>Per ppm</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h2 style="margin-top:22px">pH and alkalinity</h2>
+        <div class="breakdown" id="chemRows"></div>
+
+        <div class="note" id="poolNotes"></div>
+        <div class="note" id="poolError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator answers</h2>
+      <p>Pool chemistry is arithmetic plus one reading. The reading comes from a test kit; the arithmetic is a dilution: how much of a chemical, at what strength, in how much water. Everything that goes wrong with a pool — a cloudy pool after shocking, a pH that will not settle, chlorine that vanishes overnight — starts with one of those two inputs being wrong, and the volume is the one people guess.</p>
+      <p>This page asks for the pool's dimensions and works the volume out itself, then converts your readings into doses for the product you actually have. A jug of 12.5 percent liquid chlorine is 25 percent stronger than a jug of 10 percent; a pool calculator that assumes one of them quietly under- or overdoses every time. The same applies to cal-hypo at 65 or 73 percent, and to dichlor, which also drags cyanuric acid into the pool with every dose.</p>
+
+      <h2>Volume first, because every dose depends on it</h2>
+      <p>A rectangular pool is length times width times average depth in cubic feet, and 7.48 gallons to the cubic foot. A 30 by 15 foot pool at 5 feet average depth is 2,250 cubic feet, or 16,830 gallons. A round pool is π times the radius squared times depth, which is why an 18 foot above-ground pool at 4 feet holds only 7,600 gallons — a third of the rectangular pool that looks twice its size.</p>
+      <p>Average depth is the one to be careful with. The mean of the shallow and deep ends is close enough for dosing, but a pool with a large diving well or a spa spillover can be several hundred gallons off. If you have a water meter, filling the pool once gives you an exact number that never needs to be estimated again; write it on the pump housing.</p>
+
+      <h2>The chlorine arithmetic</h2>
+      <div class="formula">liquid chlorine:  fl oz = ppm × gallons ÷ (strength % × 100) × 0.128
+cal-hypo 65%:    lb    = ppm × gallons × 3.785 ÷ (0.65 × 453,592)
+dichlor 56%:     lb    = ppm × gallons × 3.785 ÷ (0.56 × 453,592)
+                 and adds about 0.9 ppm of CYA per ppm of chlorine
+
+shock level      = 10 ppm, or 40% of CYA for SLAM
+target FC        = about 7.5% of CYA for a stabilised pool</div>
+      <p>Those constants are worth understanding rather than memorising. Liquid chlorine is sold as percent available chlorine by volume, so one gallon of 10 percent in 10,000 gallons adds 10 ppm — the familiar rule. One fl oz is a 128th of a gallon, so it adds 10 ÷ 128 = 0.078 ppm, and a 20,000 gallon pool needs twice as much for the same effect.</p>
+      <p>Granular products are sold by weight, so the same conversion needs the density of water: 1 ppm is 1 mg per litre, and a gallon is 3.785 litres. A pound of 65 percent cal-hypo contains 295 grams of available chlorine, which in 10,000 gallons comes to about 7.8 ppm. That is why cal-hypo doses look surprisingly small next to a jug: the granules are almost a third chlorine by weight, and a jug is 90 percent water.</p>
+
+      <h2>Shock, SLAM and cyanuric acid</h2>
+      <p>Shocking means raising free chlorine far above the normal range to oxidise whatever is growing in the water. The old advice is 10 ppm, and that is the right number for an unstabilised pool. A stabilised outdoor pool is different: cyanuric acid buffers chlorine, so the same 10 ppm is far less aggressive than it looks. The Trouble Free Pool method calls the effective shock level SLAM — shock level and maintain — and sets it at 40 percent of CYA. At CYA 50 that is 20 ppm, held until the water is clear and the overnight chlorine loss is under 1 ppm.</p>
+      <p>That is why this page asks for CYA before it asks what you want. A pool at CYA 0 needs 10 ppm and will lose most of it to sunlight by the afternoon. A pool at CYA 60 needs 24 ppm, and adding 10 will not do anything except waste chlorine.</p>
+
+      <h2>Worked example: shocking a 15,000 gallon pool</h2>
+      <div class="example">
+        <div class="ex-head">From 1 ppm to 10</div>
+        <p>A 15,000 gallon pool reads 1 ppm free chlorine and needs to go to 10. The delta is 9 ppm. Liquid 10 percent needs 9 × 15,000 ÷ 100,000 = 1.35 gallons, which is 173 fl oz or 21.6 cups. Liquid 12.5 percent needs 1.08 gallons, and household bleach at 6 percent needs 2.25 gallons — nine bottles, which is why nobody shocks a pool with grocery bleach.</p>
+        <p>Cal-hypo 65 needs 9 × 15,000 × 3.785 ÷ 294,835 = 1.73 lb, and dichlor 56 needs 2.01 lb plus about 8 ppm of cyanuric acid it did not need. In a pool already at CYA 40, the dichlor dose is the one that turns a short-term fix into a long-term problem.</p>
+      </div>
+
+      <h2>Worked example: pH and alkalinity in one afternoon</h2>
+      <div class="example">
+        <div class="ex-head">The acid does two jobs at once</div>
+        <p>A 20,000 gallon pool reads pH 7.8, TA 110, and the goal is 7.4. Dropping pH by 0.4 at TA 110 needs 0.4 ÷ 0.2 × 26 × 2 × 1.1 = 114 fl oz of 31.45 percent muriatic acid — about 3.5 quarts, added slowly at the deep end with the pump running.</p>
+        <p>That same dose removes about 22 ppm of total alkalinity, taking TA from 110 to 88 — which is inside the target range by accident. Had TA been 60, the acid would have pushed it to 38 and the pH would have become unstable in the other direction, which is why the calculator scales the dose with the alkalinity and reports the side effect rather than hiding it.</p>
+      </div>
+
+      <h2>Worked example: a small above-ground pool</h2>
+      <div class="example">
+        <div class="ex-head">Where a jug is too much</div>
+        <p>An 18 foot round pool at 4 feet of water is π × 9² × 4 × 7.48 = 7,614 gallons. To go from 2 to 4 ppm needs 2 ppm, which is 15.6 fl oz of 10 percent — half a bottle, not a whole one. The usual mistake at this size is pouring a full jug in and taking the pool to 10 ppm, which then reads as a chlorine smell and stinging eyes and gets blamed on “too much chlorine” rather than too little free chlorine and a pile of chloramines.</p>
+        <p>For a pool this size the liquid doses are small enough that a measuring cup matters. One cup is 8 fl oz, so 2 cups is 2 ppm, and the difference between a cup and a jug is the difference between a swimmable pool and a wasted week.</p>
+      </div>
+
+      <h2>pH, total alkalinity and why they fight</h2>
+      <p>pH measures acidity; total alkalinity measures the water's resistance to pH change. They are related but not the same, and confusing them is the single most common pool-chemistry error. Baking soda raises TA and barely touches pH. Soda ash raises pH and raises TA a little. Muriatic acid lowers both, which is why “just add pH down” every week eventually leaves a pool with no buffering capacity at all.</p>
+      <p>The order that works: get TA into 80 to 120 ppm first, because it is the buffer that keeps pH where you put it. Then adjust pH. If TA is high and pH is high, lower both with acid and aerate the water — the aeration drives off CO₂ and brings pH back up without bringing TA back. That is the process the notes on this page are describing when it says acid plus aeration rather than one big dose.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>How much chlorine do I add to a 10,000 gallon pool?</summary>
+        <div class="faq-body"><p>For 1 ppm of free chlorine: 1.28 fl oz of 10 percent liquid, 1.02 fl oz of 12.5 percent, or 0.11 lb of 65 percent cal-hypo. A normal weekly top-up of 2 to 3 ppm is therefore 2.5 to 4 fl oz of 10 percent, not a jug. Shocking to 10 ppm takes 1 gallon.</p></div>
+      </details>
+      <details class="faq"><summary>My pool smells of chlorine — do I need more or less?</summary>
+        <div class="faq-body"><p>More free chlorine, almost always. The smell is chloramines, which form when chlorine is used up fighting contamination. A pool with plenty of free chlorine has no smell at all. Test: if free chlorine is under 2 ppm and combined chlorine is over 0.5, shock it rather than draining it.</p></div>
+      </details>
+      <details class="faq"><summary>Can I use household bleach instead of pool chlorine?</summary>
+        <div class="faq-body"><p>Plain 6 percent sodium hypochlorite with no additives, yes — but it takes 1.67 times the volume of 10 percent, and many household bleaches now contain thickeners or scents that leave residue. It also degrades fast in storage, so the strength on the bottle may be optimistic by the time you use it.</p></div>
+      </details>
+      <details class="faq"><summary>How long after shocking can I swim?</summary>
+        <div class="faq-body"><p>Until free chlorine falls below the shock level, which is usually 24 to 48 hours in sunlight and can be much longer at a high CYA. Never swim above the SLAM level: at 20 ppm the water irritates eyes and bleaches swimwear. Test before swimming rather than counting hours.</p></div>
+      </details>
+      <details class="faq"><summary>Is cal-hypo safe for a vinyl pool?</summary>
+        <div class="faq-body"><p>Yes, and it is the usual choice for vinyl liners because it does not raise pH the way liquid chlorine does. Pre-dissolve it in a bucket of pool water first — undissolved granules sitting on a liner leave a bleached spot that never fades — and never mix it with dichlor or trichlor in the same container.</p></div>
+      </details>
+      <details class="faq"><summary>Why is my cyanuric acid so high?</summary>
+        <div class="faq-body"><p>Trichlor tablets and dichlor granules both add stabiliser, and it never evaporates or gets filtered out. Two seasons of tablets in a floater can put CYA above 100 ppm, at which point chlorine stops working properly. The only fix is a partial drain and refill — usually a third to a half of the pool.</p></div>
+      </details>
+
+      <h2>Before you dose</h2>
+      <p>Test with a proper kit rather than strips: a strip reads free chlorine in steps of 1 ppm and CYA in steps of 20, which is not enough resolution to dose safely. Write the readings down with the time, because chlorine loss overnight is the best indicator of whether the water is clean. And measure the volume once, properly, so that every dose afterwards is right the first time.</p>
+      <p class="small muted">This calculator gives doses from standard product strengths and chart values. Product concentration and pool volume vary; start with 75 percent of any dose, circulate for an hour and retest. Handle all pool chemicals with gloves and eye protection, never mix them, and follow the label over this page whenever the two disagree.</p>
+
+      <div class="related">
+        <a href="/aquarium-stocking/"><strong>Aquarium stocking &amp; filter</strong><small>The same water chemistry at a much smaller scale</small></a>
+        <a href="/gravel-mulch/"><strong>Gravel &amp; substrate</strong><small>How much sand or stone a pool surround takes</small></a>
+        <a href="/ev-vs-gas/"><strong>EV vs gas</strong><small>What a pool pump and a car have in common: kWh</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-pool.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var P = window.PoolCalc;
+
+  /* Fixed-decimal formatting with thousands separators, without relying on
+     Intl being present. */
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts.join('.');
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out = parts[0] + '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+  /* Liquid doses are big or small enough that the unit has to change with them. */
+  function liquidDose(gal) {
+    var oz = gal * 128;
+    if (gal >= 0.5) return fmt(gal, 2) + ' gal';
+    if (oz >= 8) return fmt(oz, 0) + ' fl oz';
+    return fmt(oz, 1) + ' fl oz';
+  }
+  function dryDose(lb) {
+    if (lb >= 1) return fmt(lb, 2) + ' lb';
+    return fmt(lb * 16, 1) + ' oz';
+  }
+  function volumeMode() {
+    var el = document.querySelector('input[name=volMode]:checked');
+    return el ? el.value : 'gallons';
+  }
+  function syncShapeFields() {
+    var shape = $('shape').value;
+    var unit = $('dimUnit').value === 'm' ? 'm' : 'ft';
+    $('widField').hidden = shape === 'round';
+    $('lenLabel').textContent = shape === 'round' ? 'Diameter' : (shape === 'oval' ? 'Long diameter' : 'Length');
+    $('widLabel').textContent = shape === 'oval' ? 'Short diameter' : 'Width';
+    $('depthHint').textContent = unit === 'm'
+      ? 'Deep end + shallow end ÷ 2, in metres. A 1 m shallow end and 2.5 m deep end average 1.75 m.'
+      : 'Deep end + shallow end ÷ 2, in feet. A 3 ft shallow end and 8 ft deep end average 5.5 ft.';
+  }
+
+  function render() {
+    var mode = volumeMode();
+    var unitSel = $('volUnit').value;
+    var r = P.compute({
+      volumeMode: mode,
+      gallons: unitSel === 'gal' ? $('volValue').value : '',
+      liters: unitSel === 'l' ? $('volValue').value : '',
+      dims: {
+        shape: $('shape').value,
+        unit: $('dimUnit').value,
+        length: $('poolLen').value,
+        width: $('poolWid').value,
+        diameter: $('shape').value === 'round' ? $('poolLen').value : '',
+        depth: $('poolDepth').value
+      },
+      fc: {
+        current: $('fcNow').value,
+        target: $('fcTarget').value,
+        shock: $('shock').checked,
+        cya: $('cya').value
+      },
+      chlorine: $('chlorine').value,
+      ph: { current: $('phNow').value, target: $('phTarget').value },
+      ta: { current: $('taNow').value, target: $('taTarget').value }
+    });
+
+    if (r.error) {
+      $('poolError').hidden = false;
+      $('poolError').textContent = r.error;
+      $('poolHero').textContent = '—';
+      $('poolSub').textContent = r.error;
+      $('chlorTable').querySelector('tbody').innerHTML = '';
+      $('chemRows').innerHTML = '';
+      return;
+    }
+    $('poolError').hidden = true;
+
+    var sel = r.fc.selected;
+    var selText = sel.unit === 'liquid' ? liquidDose(sel.gallons) : dryDose(sel.lb);
+    $('poolHero').textContent = r.fc.delta > 0 ? selText : 'No dose';
+    $('poolSub').textContent = r.fc.delta > 0
+      ? sel.label + ' raises chlorine by ' + fmt(r.fc.delta, 1) + ' ppm → ' + fmt(r.fc.target, 1) + ' ppm (' + r.fc.basis + ')'
+      : 'Free chlorine is already at or above the target of ' + fmt(r.fc.target, 1) + ' ppm.';
+
+    $('kvVol').innerHTML = fmt(r.volumeGal, 0) + ' <small>gal</small>';
+    $('kvFc').innerHTML = fmt(r.fc.delta, 1) + ' <small>ppm</small>';
+    $('kvPh').textContent = r.ph.up ? '+ soda ash' : (r.ph.down ? '− acid' : 'in range');
+    $('kvTa').textContent = r.ta.dose ? (r.ta.dose.direction === 'up' ? '+' + fmt(r.ta.dose.delta, 0) + ' ppm' : '−' + fmt(r.ta.dose.delta, 0) + ' ppm') : 'in range';
+
+    var rows = '';
+    r.fc.liquids.forEach(function (l) {
+      rows += '<tr' + (sel.key === l.key ? ' class="is-active"' : '') + '><td>' + l.label + '</td><td>' + liquidDose(l.gallons) + '</td><td>' + fmt(l.ppmPerGal, 2) + ' ppm/gal</td></tr>';
+    });
+    rows += '<tr' + (sel.key === 'calhypo' ? ' class="is-active"' : '') + '><td>Cal-hypo 65% granular</td><td>' + dryDose(r.fc.calHypo.lb) + '</td><td>' + fmt(1 / (r.fc.calHypo.lb / Math.max(r.fc.delta, 0.0001)), 2) + ' ppm/lb</td></tr>';
+    rows += '<tr' + (sel.key === 'dichlor' ? ' class="is-active"' : '') + '><td>Dichlor 56% granular</td><td>' + dryDose(r.fc.dichlor.lb) + '</td><td>+' + fmt(r.fc.cyaAdded, 1) + ' ppm CYA</td></tr>';
+    $('chlorTable').querySelector('tbody').innerHTML = rows;
+
+    var chem = '';
+    if (r.ph.down) {
+      chem += '<div class="breakdown-row"><span>Muriatic acid 31.45% (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')</span><span class="v">' + fmt(r.ph.down.muriaticOz, 0) + ' fl oz</span></div>';
+      chem += '<div class="breakdown-row"><span>Dry acid, same job</span><span class="v">' + fmt(r.ph.down.dryAcidOz, 1) + ' oz</span></div>';
+      chem += '<div class="breakdown-row"><span>Alkalinity the acid removes</span><span class="v">− ' + fmt(r.ph.down.taDropMuriatic, 0) + ' ppm</span></div>';
+    } else if (r.ph.up) {
+      chem += '<div class="breakdown-row"><span>Soda ash (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')</span><span class="v">' + fmt(r.ph.up.sodaOz, 1) + ' oz</span></div>';
+      chem += '<div class="breakdown-row"><span>Alkalinity the soda ash adds</span><span class="v">+ ' + fmt(r.ph.up.taRise, 1) + ' ppm</span></div>';
+    } else if (r.ph.blocked) {
+      chem += '<div class="breakdown-row"><span>pH</span><span class="v">check the reading</span></div>';
+    } else {
+      chem += '<div class="breakdown-row"><span>pH</span><span class="v">no adjustment</span></div>';
+    }
+
+    if (r.ta.dose) {
+      if (r.ta.dose.direction === 'up') {
+        chem += '<div class="breakdown-row"><span>Baking soda, +' + fmt(r.ta.dose.delta, 0) + ' ppm TA</span><span class="v">' + fmt(r.ta.dose.bakingSodaLb, 2) + ' lb</span></div>';
+        chem += '<div class="breakdown-row"><span>Soda ash for the same TA rise</span><span class="v">' + fmt(r.ta.dose.sodaAshLb, 2) + ' lb</span></div>';
+      } else {
+        chem += '<div class="breakdown-row"><span>Muriatic acid, −' + fmt(r.ta.dose.delta, 0) + ' ppm TA</span><span class="v">' + fmt(r.ta.dose.muriaticOz, 0) + ' fl oz</span></div>';
+        chem += '<div class="breakdown-row"><span>Dry acid for the same drop</span><span class="v">' + fmt(r.ta.dose.dryAcidLb, 2) + ' lb</span></div>';
+      }
+    } else {
+      chem += '<div class="breakdown-row"><span>Total alkalinity</span><span class="v">no adjustment</span></div>';
+    }
+    $('chemRows').innerHTML = chem;
+
+    $('poolNotes').innerHTML = r.notes.length
+      ? '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>')
+      : '<strong>Notes:</strong> nothing to add — the readings are in range.';
+  }
+
+  document.querySelectorAll('input[name=volMode]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var m = volumeMode();
+      $('galBox').hidden = m !== 'gallons';
+      $('shapeBox').hidden = m !== 'shape';
+      render();
+    });
+  });
+  ['volValue', 'volUnit', 'shape', 'dimUnit', 'poolLen', 'poolWid', 'poolDepth',
+    'fcNow', 'fcTarget', 'cya', 'chlorine', 'phNow', 'phTarget', 'taNow', 'taTarget'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('shape').addEventListener('change', syncShapeFields);
+  $('dimUnit').addEventListener('change', syncShapeFields);
+  $('shock').addEventListener('change', function () {
+    $('fcTarget').disabled = $('shock').checked;
+    $('shockHint').textContent = $('shock').checked
+      ? 'Shock is on: the target is 10 ppm, or 40 percent of CYA when CYA is above zero — the SLAM level.'
+      : 'Shock uses 10 ppm, or 40 percent of CYA when CYA is known — the SLAM level.';
+    render();
+  });
+
+  syncShapeFields();
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261127b"></script>
+</body>
+</html>

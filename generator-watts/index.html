@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portable Generator Wattage &amp; Surge Watts Calculator</title>
+<meta name="description" content="Free generator sizing calculator: pick your appliances, add running and starting watts, and get the generator running and surge rating you need — with 30 A and 50 A inlet advice.">
+<link rel="canonical" href="https://dr-ddon2.github.io/generator-watts/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Portable Generator Wattage &amp; Surge Watts Calculator">
+<meta property="og:description" content="Add up fridge, AC, well pump and electronics in running and starting watts, then size the generator, the inlet and the cord.">
+<meta property="og:url" content="https://dr-ddon2.github.io/generator-watts/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Portable Generator Wattage & Surge Watts Calculator","url":"https://dr-ddon2.github.io/generator-watts/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Size a portable generator from appliance running watts and starting surge watts, with sequential and simultaneous start-up modes and inlet guidance."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many watts does a refrigerator need to start?","acceptedAnswer":{"@type":"Answer","text":"A typical 18 cu ft fridge draws about 150 W running and 1,000 to 1,200 W for the second or two the compressor starts. That starting spike, not the running draw, is what decides whether a small generator can carry it."}},
+{"@type":"Question","name":"What size generator do I need for a fridge and a window AC?","acceptedAnswer":{"@type":"Answer","text":"About 1,600 W running and 2,000 W peak if you start them one at a time, or 2,300 W running and 2,900 W peak if both can restart together. Add 15 to 20 percent headroom on top of the running total."}},
+{"@type":"Question","name":"Do I add up all the surge watts?","acceptedAnswer":{"@type":"Answer","text":"Only if everything can start at once. In a managed start-up the generator needs the full running load plus the single biggest starting surge, because the other motors are already running when the largest one kicks in."}},
+{"@type":"Question","name":"Can a 2,000 W inverter generator run a well pump?","acceptedAnswer":{"@type":"Answer","text":"Usually not a 3/4 HP pump, which surges to about 3,000 W. A 1/2 HP pump at 2,100 W surge can work if nothing else is drawing at that moment and the generator's peak rating really is 2,000 W or more."}},
+{"@type":"Question","name":"What is the difference between running watts and surge watts on a generator?","acceptedAnswer":{"@type":"Answer","text":"Running watts is what the generator can supply continuously, hour after hour. Surge or peak watts is what it can deliver for a few seconds while a motor starts. The peak figure is often 1.25 to 1.5 times the running figure and cannot be held."}},
+{"@type":"Question","name":"Do I need a 30 A or 50 A inlet?","acceptedAnswer":{"@type":"Answer","text":"A 120 V 30 A inlet carries 3,600 W, 240 V 30 A carries 7,200 W and 240 V 50 A carries 12,000 W. Size the inlet on 80 percent of the generator's running rating so a long outage does not sit at the breaker's limit."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/generator-watts/" aria-current="page">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Generator wattage calculator</nav>
+      <h1>Portable Generator Wattage &amp; Surge Watts Calculator</h1>
+      <p>Tick what you want to keep running, and this page adds up the two numbers that matter — running watts for the hours-long load and starting watts for the second a compressor or pump kicks in. It then returns the generator rating that clears both, the 15 to 20 percent headroom a real outage needs, and the inlet size that goes with it.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="gen-input-h">
+        <h2 id="gen-input-h">What will be running?</h2>
+        <p class="panel-sub">Tick the appliances. The small number is running draw, the big one is the start-up surge.</p>
+
+        <div class="field">
+          <label>Start-up assumption</label>
+          <div class="segmented">
+            <label><input type="radio" name="genMode" value="sequential" checked><span>One motor at a time</span></label>
+            <label><input type="radio" name="genMode" value="simultaneous"><span>Everything can restart together</span></label>
+          </div>
+          <p class="hint">Sequential needs the running load plus the worst single surge. Simultaneous adds every surge, which is what happens after an outage.</p>
+        </div>
+
+        <div id="genPresets"></div>
+
+        <div class="advanced" open>
+          <summary>Add a load that is not in the list</summary>
+          <div class="adv-body">
+            <div class="row-3">
+              <div class="field">
+                <label for="cName">Name</label>
+                <input id="cName" type="text" placeholder="Hot tub pump">
+              </div>
+              <div class="field">
+                <label for="cRun">Running W</label>
+                <input id="cRun" type="number" inputmode="decimal" min="1" step="10" placeholder="1200">
+              </div>
+              <div class="field">
+                <label for="cSurge">Surge W</label>
+                <input id="cSurge" type="number" inputmode="decimal" min="1" step="10" placeholder="2400">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="cQty">How many</label>
+                <input id="cQty" type="number" inputmode="numeric" min="1" step="1" value="1">
+              </div>
+              <div class="field" style="align-self:end">
+                <button class="btn btn-primary" id="addLoad" type="button" style="width:100%">Add load</button>
+              </div>
+            </div>
+            <div id="customRows"></div>
+          </div>
+        </div>
+
+        <div class="advanced" open>
+          <summary>Headroom</summary>
+          <div class="adv-body">
+            <div class="row">
+              <div class="field">
+                <label for="margin">Running headroom</label>
+                <div class="input-group">
+                  <input id="margin" type="number" inputmode="decimal" min="0" max="60" step="5" value="20">
+                  <select aria-label="Headroom unit" disabled><option>%</option></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="surgeMargin">Surge headroom</label>
+                <div class="input-group">
+                  <input id="surgeMargin" type="number" inputmode="decimal" min="0" max="40" step="5" value="5">
+                  <select aria-label="Surge headroom unit" disabled><option>%</option></select>
+                </div>
+              </div>
+            </div>
+            <p class="hint">15 to 20 percent covers an ageing generator, a hot day and the microwave that got switched on. Below 10 percent is how people end up with a generator that trips the moment the fridge starts.</p>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Surge lasts seconds, running lasts hours.</strong> A generator's running rating is what it can hold all night. Its peak rating is a short burst, usually 1.25 to 1.5 times the running figure, and it is printed second and in smaller type for a reason.
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="gen-result-h">
+        <span class="label" id="gen-result-h">Recommended generator</span>
+        <div class="big-number" id="genHero">—</div>
+        <div class="big-sub" id="genSub">Tick an appliance to begin</div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Running load</div><div class="k-value" id="kvRun">— <small>W</small></div></div>
+          <div class="kpi"><div class="k-label">Starting requirement</div><div class="k-value" id="kvSurge">— <small>W</small></div></div>
+          <div class="kpi"><div class="k-label">Biggest surge</div><div class="k-value" id="kvPeak">—</div></div>
+          <div class="kpi"><div class="k-label">Household circuits</div><div class="k-value" id="kvCircuits">— <small>× 20 A</small></div></div>
+        </div>
+
+        <h2 style="margin-top:22px">How the number is built</h2>
+        <div class="breakdown">
+          <div class="breakdown-row"><span>Running total of everything ticked</span><span class="v" id="rowRun">—</span></div>
+          <div class="breakdown-row"><span>Worst start-up surge above running</span><span class="v" id="rowExtra">—</span></div>
+          <div class="breakdown-row"><span>Starting total (<span id="rowModeLabel">sequential</span>)</span><span class="v" id="rowSurge">—</span></div>
+          <div class="breakdown-row"><span>Running headroom</span><span class="v" id="rowMargin">—</span></div>
+          <div class="breakdown-row"><span>Surge headroom</span><span class="v" id="rowSurgeMargin">—</span></div>
+          <div class="breakdown-row total"><span>Generator running / peak rating</span><span class="v" id="rowRec">—</span></div>
+        </div>
+
+        <div class="note" id="outletNote"><strong>Connection:</strong> —</div>
+        <div class="note" id="genNotes"></div>
+
+        <h2 style="margin-top:22px">Your loads</h2>
+        <div style="overflow-x:auto">
+          <table class="data" id="loadTable">
+            <thead><tr><th>Appliance</th><th>Qty</th><th>Running W</th><th>Surge W</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="note" id="genError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator answers</h2>
+      <p>Generator shopping runs on one sentence: “will it run my fridge?” The sticker on the side of the generator gives two numbers, and neither one answers that question on its own. The running watts say what the machine can hold all night. The peak watts say what it can survive for the second or two that a compressor needs to come up to speed. The appliance labels do exactly the same thing from the other side, which is why a 150 W refrigerator can stop a 2,000 W generator dead if the generator is already loaded.</p>
+      <p>This page takes your appliance list and works both directions at once. It adds the continuous draw of everything you ticked, finds the single worst starting surge, and returns the running and peak rating that clears both with a sane margin. It also reports which inlet size that rating implies, because a 5,000 W generator connected to a 120 V 20 A household circuit is a 2,400 W generator with extra steel around it.</p>
+
+      <h2>Running watts and surge watts are two different numbers</h2>
+      <p>Anything with a motor has a starting current several times its running current. A compressor that draws 700 W while it is pumping can pull 1,500 W for the first second, because the motor is accelerating from a standstill with no back-EMF to limit the current. The same is true of well pumps, sump pumps, furnace blowers, the compressor in a dehumidifier and, at the extreme end, air compressors and table saws, which can surge to twice their running figure.</p>
+      <p>Resistive loads do not do this. A space heater, a kettle, a toaster, an induction hob or a water heater element draws its full rating the instant it is switched on and nothing more. So the surge column on this page is often identical to the running column for those appliances, and much larger for anything with a motor in it. When you add a custom load, the surge figure can never be lower than the running figure — if you leave it blank the calculator treats them as equal.</p>
+
+      <h2>The arithmetic behind the result</h2>
+      <div class="formula">running total      = Σ (running W × qty)
+worst extra surge  = max(running W × (surge ÷ running − 1)) for a single unit
+sequential start   = running total + worst extra surge
+simultaneous start = Σ (surge W × qty)
+
+starting need      = start total × (1 + surge headroom)
+running need       = running total × (1 + running headroom)
+recommended size   = max(running need, starting need ÷ 1.25)</div>
+      <p>The last line is the part most size charts skip. A conventional generator's peak rating is roughly 1.25 times its running rating, so a starting requirement cannot be met by a running rating below one twenty-fifth of the peak figure. If you have to choose, the machine must satisfy both bars, which is why the recommendation is the larger of the two demands rather than the sum of them.</p>
+      <p>The sequential model adds the full running load plus one starting surge, because in a managed start-up the other motors are already spinning when the biggest one kicks in. The simultaneous model adds every surge, which is what actually happens after an outage: the fridge, the freezer and the AC all have their thermostats calling at once, and they all restart together when the generator comes online.</p>
+
+      <h2>Worked example: fridge, router and lights</h2>
+      <div class="example">
+        <div class="ex-head">The 1,600 W answer</div>
+        <p>A fridge draws 150 W and surges to 1,200 W, a router takes 15 W and ten LED bulbs take 100 W. The running total is 265 W. The worst surge above running is the fridge's 1,050 W, so the sequential starting requirement is 265 + 1,050 = 1,315 W. With 20 percent running headroom the running need is 318 W, and 1,315 ÷ 1.25 is 1,052 W for the peak side.</p>
+        <p>Add the window AC at 700 W running and 1,500 W surging and the picture changes: the running total is 850 W, the starting requirement is 850 + 1,050 = 1,900 W, and after margins the recommendation lands at 1,600 W running and 2,000 W peak — the classic 2,000 W inverter generator on a 120 V 20 A circuit.</p>
+      </div>
+
+      <h2>Worked example: a well pump and the essentials</h2>
+      <div class="example">
+        <div class="ex-head">One pump ruins a small generator's day</div>
+        <p>A 1/2 HP well pump draws 750 W and surges to 2,100 W. Add a fridge (150/1,200), a furnace blower (400/800) and the router and lights (115 W) and the running total is 1,415 W. Sequentially the starting requirement is 1,415 + 1,350 = 2,765 W, and after the margins and the 1.25 surge ratio the recommendation is 2,400 W running and 3,000 W peak.</p>
+        <p>Switch to simultaneous starting and the surge adds up to 1,200 + 2,100 + 800 + 115 = 4,215 W, which pushes the recommendation to 3,600 W running and 4,500 W peak. A soft-start kit on the pump costs far less than the extra 1,200 W of generator, and it is the usual fix for exactly this situation.</p>
+      </div>
+
+      <h2>Worked example: a cabin with Starlink</h2>
+      <div class="example">
+        <div class="ex-head">Small loads, long runtimes</div>
+        <p>A Starlink dish (75 W, 150 W surge), a laptop (65 W), a 12 V fridge through its mains brick (45 W) and an inverter's own idle draw (15 W) come to 200 W running. There is no big motor, so the starting requirement is essentially the same, and the recommendation is a 300 W class unit — smaller than many people buy for a weekend cabin.</p>
+        <p>What actually matters at this size is fuel and noise, not watts. An inverter generator at 25 percent load is quieter and burns a fraction of what a conventional 3,000 W unit burns to make the same 200 W, because the conventional unit has to spin its alternator at full speed regardless of the load. The generator sizing question is over; the efficiency question is not.</p>
+      </div>
+
+      <h2>30 A or 50 A, 120 V or 240 V</h2>
+      <p>The inlet is the plug on the outside of the house, and it caps everything downstream. A 120 V 20 A circuit carries 2,400 W at its breaker rating, but only 1,920 W continuously, because breakers and cords are rated for 80 percent load over long periods. A 120 V 30 A RV-style inlet carries 3,600 W, or 2,880 W continuously. A 240 V 30 A inlet carries 7,200 W, and a 240 V 50 A inlet 12,000 W.</p>
+      <p>Two things follow. First, a generator bigger than its inlet is wasted: the inlet is the bottleneck, and the extra capacity just sits there. Second, anything above about 1,920 W needs 240 V or a dedicated circuit, which is why the calculator warns when a single appliance — a water heater, a dryer, a big induction hob — draws more than one household circuit can deliver. Well pumps, dryers and EV chargers are all 240 V loads for this reason.</p>
+
+      <h2>Inverter or conventional: why the surge rating lies</h2>
+      <p>A conventional generator spins an alternator at a fixed 3,600 rpm and produces a somewhat dirty sine wave. Its surge rating is real but brief, and an electric motor starting on that waveform pulls more current than the same motor on mains power, because the waveform's distortion reduces the torque per amp. An inverter generator rectifies first and rebuilds a clean sine wave, which the motor likes better, but the inverter itself has a hard current limit and will simply shut down rather than grunt through an overload.</p>
+      <p>In practice: a conventional generator needs more surge headroom than its label suggests, so add 25 percent on top of the starting requirement rather than 5. An inverter generator needs less headroom on the waveform but is less forgiving of a genuine overload, so it is worth sizing the running rating just above the load rather than right at it. Either way, a soft-start kit on the biggest motor is the cheapest watt you will ever buy.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>How many watts does a refrigerator need to start?</summary>
+        <div class="faq-body"><p>A modern 18 cu ft fridge draws about 150 W running and 1,000 to 1,200 W for the second or two the compressor starts. Older units and chest freezers are worse: a 15 cu ft freezer can hit 1,400 W on start-up. The running figure is what the generator has to sustain; the surge is what decides whether it can carry the fridge at all.</p></div>
+      </details>
+      <details class="faq"><summary>Can I run a fridge and an AC on one 2,000 W generator?</summary>
+        <div class="faq-body"><p>Yes, if you stagger the starts. The pair draws 850 W running and needs about 1,900 W for the moment the fridge compressor starts. A 2,000 W inverter generator with a 2,400 W peak will do it — but the AC compressor starting while the fridge is also starting will trip it, so let one settle before switching on the other.</p></div>
+      </details>
+      <details class="faq"><summary>Why does my generator trip even though the load is under its rating?</summary>
+        <div class="faq-body"><p>Because the load is not under its rating at the instant of start-up. A 1,500 W heater plus a 700 W fridge running is 2,200 W of continuous load, and the fridge restarting adds 500 W of surge on top of what it was already drawing. Either shed a load before the compressor starts or size on the peak figure rather than the running figure.</p></div>
+      </details>
+      <details class="faq"><summary>What is a soft-start kit, and does it help?</summary>
+        <div class="faq-body"><p>A soft-start (or hard-start capacitor) reduces the initial current an AC compressor or pump draws by ramping the motor up instead of slamming it on. Surge can fall by 30 to 60 percent. On a 3 ton central AC that is the difference between a 5,500 W surge and a 2,500 W one, which is often the difference between a portable generator and a standby unit.</p></div>
+      </details>
+      <details class="faq"><summary>Do I need a transfer switch?</summary>
+        <div class="faq-body"><p>If the generator is feeding house wiring rather than extension cords, yes. A transfer switch or a panel interlock stops the generator backfeeding the grid, which endangers line workers and destroys the generator when the power returns. Backfeeding through a dryer outlet with a suicide cord is the single most dangerous shortcut in home power.</p></div>
+      </details>
+      <details class="faq"><summary>How long will a generator run on a tank?</summary>
+        <div class="faq-body"><p>Roughly 8 to 12 hours on a 3 to 5 gallon tank at half load for a portable unit, and less at full load. A 2,000 W inverter generator sipping 200 W can run 20 hours or more on the same fuel. Fuel, not watts, is what limits a multi-day outage, which is why the small-load example on this page matters more than it looks.</p></div>
+      </details>
+
+      <h2>Before you buy</h2>
+      <p>Measure two appliances before you trust any table, including this one: the fridge, with a plug-in energy meter that records starting watts, and the biggest motor in the house. Labels are optimistic, and a 20-year-old well pump can surge well past its nameplate. Then decide whether you are buying for a two-hour nuisance outage or a three-day storm, because the two answers differ by a factor of three in both price and fuel. Finally, check the connection before the generator: a 12,000 W machine behind a 120 V inlet is a very expensive way to run one circuit.</p>
+      <p class="small muted">This calculator gives planning estimates from typical appliance figures. Starting watts vary with motor age, temperature and the generator's waveform. Confirm the surge figure for critical equipment against its nameplate or a clamp meter, and never connect a generator to house wiring without a transfer switch installed by a qualified electrician.</p>
+
+      <div class="related">
+        <a href="/battery-runtime/"><strong>Battery runtime calculator</strong><small>The same loads, on a battery instead of a generator</small></a>
+        <a href="/towing-payload/"><strong>Towing &amp; payload checker</strong><small>Hauling the generator and the fuel to the site</small></a>
+        <a href="/ev-vs-gas/"><strong>EV vs gas fuel cost</strong><small>What the same energy costs per mile</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-generator.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var G = window.GeneratorCalc;
+  var checked = {};
+  var custom = [];
+
+  /* Fixed-decimal formatting with thousands separators, without relying on
+     Intl being present. */
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts.join('.');
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out = parts[0] + '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+  function watts(n) { return fmt(Math.round(n), 0) + ' W'; }
+
+  /* Build the preset grid straight from the engine's library so the labels and
+     the numbers cannot drift apart. */
+  (function buildPresets() {
+    var host = $('genPresets');
+    var groups = [];
+    var byGroup = {};
+    G.PRESETS.forEach(function (p) {
+      if (!byGroup[p.group]) { byGroup[p.group] = []; groups.push(p.group); }
+      byGroup[p.group].push(p);
+    });
+    var html = '';
+    groups.forEach(function (g) {
+      html += '<h3 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 4px">' + g + '</h3>';
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">';
+      byGroup[g].forEach(function (p) {
+        html += '<label class="check"><input type="checkbox" data-id="' + p.id + '"> <span>' + p.name +
+          ' <span class="muted">' + p.run + ' / ' + p.surge + ' W</span></span></label>';
+      });
+      html += '</div>';
+    });
+    host.innerHTML = html;
+    host.querySelectorAll('input[type=checkbox]').forEach(function (c) {
+      c.addEventListener('change', function () {
+        if (c.checked) checked[c.getAttribute('data-id')] = true;
+        else delete checked[c.getAttribute('data-id')];
+        render();
+      });
+    });
+  })();
+
+  function customHtml() {
+    if (!custom.length) return '';
+    var html = '<table class="data" style="margin-top:10px"><tbody>';
+    custom.forEach(function (row, idx) {
+      html += '<tr><td>' + row.name + '</td><td>' + row.qty + '</td><td>' + row.run + ' W</td><td>' + row.surge + ' W</td>' +
+        '<td><button type="button" class="btn btn-ghost" data-del="' + idx + '" style="padding:2px 8px;font-size:.75rem">Remove</button></td></tr>';
+    });
+    return html + '</tbody></table>';
+  }
+
+  function renderCustom() {
+    $('customRows').innerHTML = customHtml();
+    $('customRows').querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        custom.splice(parseInt(b.getAttribute('data-del'), 10), 1);
+        renderCustom();
+        render();
+      });
+    });
+  }
+
+  function currentLoads() {
+    var loads = [];
+    Object.keys(checked).forEach(function (id) {
+      var p = G.presetOf(id);
+      if (p) loads.push({ name: p.name, run: p.run, surge: p.surge, qty: 1 });
+    });
+    custom.forEach(function (c) { loads.push({ name: c.name, run: c.run, surge: c.surge, qty: c.qty }); });
+    return loads;
+  }
+
+  function mode() {
+    var el = document.querySelector('input[name=genMode]:checked');
+    return el ? el.value : 'sequential';
+  }
+
+  function render() {
+    var r = G.compute({
+      loads: currentLoads(),
+      mode: mode(),
+      marginPct: $('margin').value,
+      surgeMarginPct: $('surgeMargin').value
+    });
+
+    if (r.error) {
+      $('genError').hidden = false;
+      $('genError').textContent = r.error;
+      $('genHero').textContent = '—';
+      $('genSub').textContent = r.error;
+      $('loadTable').querySelector('tbody').innerHTML = '';
+      ['kvRun', 'kvSurge', 'kvPeak', 'kvCircuits'].forEach(function (id) { $(id).textContent = '—'; });
+      return;
+    }
+    $('genError').hidden = true;
+
+    $('genHero').textContent = fmt(r.recommendedRunRounded, 0) + ' W / ' + fmt(r.recommendedSurge, 0) + ' W';
+    $('genSub').textContent = 'running / peak · about ' + r.genClass;
+
+    $('kvRun').innerHTML = fmt(Math.round(r.runTotal), 0) + ' <small>W</small>';
+    $('kvSurge').innerHTML = fmt(Math.round(r.surgeRequirement), 0) + ' <small>W</small>';
+    $('kvPeak').innerHTML = fmt(Math.round(r.peak.extra), 0) + ' <small>W from ' + r.peak.name + '</small>';
+    $('kvCircuits').innerHTML = fmt(r.circuits20a, 1) + ' <small>× 20 A</small>';
+
+    $('rowRun').textContent = watts(r.runTotal);
+    $('rowExtra').textContent = watts(r.peak.extra) + ' (' + r.peak.name + ')';
+    $('rowModeLabel').textContent = r.mode;
+    $('rowSurge').textContent = watts(r.mode === 'sequential' ? r.sequentialSurge : r.simultaneousSurge);
+    $('rowMargin').textContent = '+' + fmt(r.marginPct, 0) + '% → ' + watts(r.requiredRun);
+    $('rowSurgeMargin').textContent = '+' + fmt(r.surgeMarginPct, 0) + '% → ' + watts(r.surgeRequirement);
+    $('rowRec').textContent = watts(r.recommendedRunRounded) + ' / ' + watts(r.recommendedSurge);
+
+    $('outletNote').innerHTML = '<strong>Connection:</strong> ' + r.outlet.label +
+      (r.outlet.usable ? ' — ' + fmt(r.outlet.usable, 0) + ' W continuous.' : '.') +
+      ' A ' + fmt(r.recommendedRunRounded, 0) + ' W running rating fits it with the 80 percent continuous rule applied.';
+
+    $('genNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
+
+    var rows = '';
+    r.loads.forEach(function (l) {
+      rows += '<tr><td>' + l.name + '</td><td>' + l.qty + '</td><td>' + fmt(l.run, 0) + '</td><td>' + fmt(l.surge, 0) + '</td></tr>';
+    });
+    rows += '<tr class="is-active"><td>Total</td><td>' + r.loads.reduce(function (a, b) { return a + b.qty; }, 0) +
+      '</td><td>' + fmt(r.runTotal, 0) + '</td><td>' + fmt(r.surgeAll, 0) + '</td></tr>';
+    $('loadTable').querySelector('tbody').innerHTML = rows;
+  }
+
+  $('addLoad').addEventListener('click', function () {
+    var run = parseFloat($('cRun').value);
+    if (!isFinite(run) || run <= 0) { $('cRun').focus(); return; }
+    var surge = parseFloat($('cSurge').value);
+    if (!isFinite(surge) || surge < run) surge = run;
+    var qty = parseInt($('cQty').value, 10);
+    if (!isFinite(qty) || qty < 1) qty = 1;
+    custom.push({ name: ($('cName').value || 'Custom load').slice(0, 48), run: run, surge: surge, qty: qty });
+    $('cName').value = '';
+    $('cRun').value = '';
+    $('cSurge').value = '';
+    $('cQty').value = '1';
+    renderCustom();
+    render();
+  });
+
+  ['margin', 'surgeMargin'].forEach(function (id) { $(id).addEventListener('input', render); });
+  document.querySelectorAll('input[name=genMode]').forEach(function (el) { el.addEventListener('change', render); });
+
+  /* Start on the load most people are actually sizing for. */
+  ['fridge', 'router', 'lights'].forEach(function (id) {
+    var box = document.querySelector('#genPresets input[data-id="' + id + '"]');
+    if (box) { box.checked = true; checked[id] = true; }
+  });
+
+  renderCustom();
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261127b"></script>
+</body>
+</html>

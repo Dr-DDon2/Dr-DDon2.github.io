@@ -11,11 +11,14 @@ pages = ["index.html", "concrete/index.html", "seller-fee/index.html", "edpi/ind
          "trucking-profit/index.html", "gravel-mulch/index.html", "cobra-vs-aca/index.html",
          "ev-vs-gas/index.html", "stair-roof/index.html", "battery-runtime/index.html",
          "streamer-payout/index.html", "3d-print-cost/index.html", "exif-stripper/index.html",
+         "generator-watts/index.html", "towing-payload/index.html", "aquarium-stocking/index.html",
+         "pool-chemical/index.html",
          "about/index.html", "contact/index.html",
          "privacy-policy/index.html", "404.html"]
 TOOL_PAGES = ("concrete/", "seller-fee/", "edpi/", "trucking-profit/", "gravel-mulch/",
               "cobra-vs-aca/", "ev-vs-gas/", "stair-roof/", "battery-runtime/",
-              "streamer-payout/", "3d-print-cost/", "exif-stripper/")
+              "streamer-payout/", "3d-print-cost/", "exif-stripper/", "generator-watts/",
+              "towing-payload/", "aquarium-stocking/", "pool-chemical/")
 
 fail = []
 
@@ -111,7 +114,9 @@ for f in ["sitemap.xml", "robots.txt", "favicon.svg", ".nojekyll",
           "assets/js/calc-concrete.js", "assets/js/calc-seller.js", "assets/js/calc-sens.js",
           "assets/js/calc-trucking.js", "assets/js/calc-gravel.js", "assets/js/calc-cobra.js",
           "assets/js/calc-ev.js", "assets/js/calc-stair.js", "assets/js/calc-battery.js",
-          "assets/js/calc-streamer.js", "assets/js/calc-print3d.js", "assets/js/exif-scan.js"]:
+          "assets/js/calc-streamer.js", "assets/js/calc-print3d.js", "assets/js/exif-scan.js",
+          "assets/js/calc-generator.js", "assets/js/calc-towing.js", "assets/js/calc-aquarium.js",
+          "assets/js/calc-pool.js"]:
     if not (ROOT / f).exists():
         fail.append(f"missing required file {f}")
 

@@ -20,7 +20,9 @@ for name, var in [("calc-concrete.js", "ConcreteCalc"), ("calc-seller.js", "Sell
                   ("calc-gravel.js", "GravelCalc"), ("calc-cobra.js", "CobraCalc"),
                   ("calc-ev.js", "EvCalc"), ("calc-stair.js", "StairCalc"),
                   ("calc-battery.js", "BatteryCalc"), ("calc-streamer.js", "StreamerCalc"),
-                  ("calc-print3d.js", "Print3DCalc"), ("exif-scan.js", "ExifScan")]:
+                  ("calc-print3d.js", "Print3DCalc"), ("exif-scan.js", "ExifScan"),
+                  ("calc-generator.js", "GeneratorCalc"), ("calc-towing.js", "TowingCalc"),
+                  ("calc-aquarium.js", "AquariumCalc"), ("calc-pool.js", "PoolCalc")]:
     src = (ROOT / "assets/js" / name).read_text(encoding="utf-8")
     parts.append("var module = {exports: {}};\n" + src + f"\nvar {var} = module.exports;\n")
 
@@ -29,7 +31,7 @@ cases = (ROOT / "tests/cases.js").read_text(encoding="utf-8").replace(
 )
 parts.append(cases)
 parts.append("""
-var result = runAll(ConcreteCalc, SellerCalc, SensCalc, TruckingCalc, GravelCalc, CobraCalc, EvCalc, StairCalc, BatteryCalc, StreamerCalc, Print3DCalc, ExifScan);
+var result = runAll(ConcreteCalc, SellerCalc, SensCalc, TruckingCalc, GravelCalc, CobraCalc, EvCalc, StairCalc, BatteryCalc, StreamerCalc, Print3DCalc, ExifScan, GeneratorCalc, TowingCalc, AquariumCalc, PoolCalc);
 JSON.stringify({pass: result.pass, fails: result.fails});
 """)
 

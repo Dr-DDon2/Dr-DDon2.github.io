@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium Stocking, Filter &amp; Water Change Calculator</title>
+<meta name="description" content="Free aquarium calculator: tank volume and surface area, stocking level from adult fish sizes, the filter GPH you need and the weekly water change — with 37 freshwater species and mix warnings.">
+<link rel="canonical" href="https://dr-ddon2.github.io/aquarium-stocking/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aquarium Stocking, Filter &amp; Water Change Calculator">
+<meta property="og:description" content="How many fish does this tank hold? Stocking percentage from adult size, filter turnover and weekly water change, with compatibility warnings.">
+<meta property="og:url" content="https://dr-ddon2.github.io/aquarium-stocking/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Aquarium Stocking, Filter & Water Change Calculator","url":"https://dr-ddon2.github.io/aquarium-stocking/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate aquarium stocking level from tank surface area and adult fish sizes, plus filter turnover and weekly water change."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many fish can a 20 gallon tank hold?","acceptedAnswer":{"@type":"Answer","text":"About 30 inches of slim-bodied adult fish by the surface-area guideline, which is roughly 15 neon tetras or a dozen guppies. Large or deep-bodied fish use far more of that allowance per inch, so a single 6 inch angelfish counts like three tetras."}},
+{"@type":"Question","name":"Is one inch per gallon a good rule?","acceptedAnswer":{"@type":"Answer","text":"It is a starting point, not a rule. It ignores surface area, body mass and waste output, so it overstocks a tall narrow tank and understocks a long shallow one. The surface-area version used here — one inch of slim fish per 12 square inches of surface — is the older and safer guideline."}},
+{"@type":"Question","name":"What filter do I need for a 55 gallon tank?","acceptedAnswer":{"@type":"Answer","text":"Turnover of 4 to 6 times the tank volume per hour, so about 220 to 330 gallons per hour of rated filter flow. Rated flow is measured empty, so pick the upper end once media is in and the head height is counted."}},
+{"@type":"Question","name":"How often should I change aquarium water?","acceptedAnswer":{"@type":"Answer","text":"Weekly, 10 to 25 percent for a lightly stocked tank and up to 30 to 40 percent for a fully stocked one. The number that matters is nitrate: change enough water that it stays under 20 to 40 ppm."}},
+{"@type":"Question","name":"Can a betta live with guppies?","acceptedAnswer":{"@type":"Answer","text":"Sometimes, in a tank of 20 gallons or more with plants and sight breaks, but a betta will often attack a guppy's fins and stress it to death. Treat it as a risk rather than a plan, and never put a betta in a small tank with other fish."}},
+{"@type":"Question","name":"Does tank surface area matter more than volume?","acceptedAnswer":{"@type":"Answer","text":"For oxygen exchange it does. The water surface is where oxygen enters and carbon dioxide leaves, so a long shallow tank holds more fish than a tall narrow one of the same volume. That is why the guideline is written in square inches of surface rather than gallons."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/" aria-current="page">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Aquarium stocking calculator</nav>
+      <h1>Aquarium Stocking, Filter &amp; Water Change Calculator</h1>
+      <p>Stocking a tank is not a count of fish, it is a measure of how much waste the water and the filter can process. Enter the tank, the filter and the species you want, and this page returns a stocking percentage worked from adult sizes and surface area, the filter turnover those fish need, and the weekly water change that keeps nitrate in range — plus the mix warnings that a shop will not tell you.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="aq-input-h">
+        <h2 id="aq-input-h">The tank</h2>
+        <div class="field">
+          <label>How do you want to describe it?</label>
+          <div class="segmented">
+            <label><input type="radio" name="tankMode" value="preset" checked><span>Standard size</span></label>
+            <label><input type="radio" name="tankMode" value="dims"><span>Dimensions</span></label>
+            <label><input type="radio" name="tankMode" value="volume"><span>Volume only</span></label>
+          </div>
+        </div>
+
+        <div id="presetBox">
+          <div class="field">
+            <label for="tankId">Tank</label>
+            <select id="tankId"></select>
+            <p class="hint">Outside dimensions as sold. Actual water volume is about 10 percent less once glass, substrate and rock are in.</p>
+          </div>
+        </div>
+
+        <div id="dimsBox" hidden>
+          <div class="row-3">
+            <div class="field">
+              <label for="dimL">Length</label>
+              <input id="dimL" type="number" inputmode="decimal" min="1" step="0.5" value="30">
+            </div>
+            <div class="field">
+              <label for="dimW">Width</label>
+              <input id="dimW" type="number" inputmode="decimal" min="1" step="0.5" value="12">
+            </div>
+            <div class="field">
+              <label for="dimH">Height</label>
+              <input id="dimH" type="number" inputmode="decimal" min="1" step="0.5" value="12">
+            </div>
+          </div>
+          <div class="field">
+            <label for="dimUnit">Unit</label>
+            <select id="dimUnit">
+              <option value="in" selected>Inches</option>
+              <option value="cm">Centimetres</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="volumeBox" hidden>
+          <div class="row">
+            <div class="field">
+              <label for="volGal">Volume</label>
+              <div class="input-group">
+                <input id="volGal" type="number" inputmode="decimal" min="0.5" step="1" value="20">
+                <select id="volUnit">
+                  <option value="gal" selected>gal</option>
+                  <option value="l">L</option>
+                </select>
+              </div>
+              <p class="hint">Surface area is estimated as a cube when only the volume is given.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">The filter</h2>
+        <div class="field">
+          <label for="filterGph">Rated filter flow</label>
+          <div class="input-group">
+            <input id="filterGph" type="number" inputmode="decimal" min="0" step="10" value="100">
+            <select id="filterUnit">
+              <option value="gph" selected>GPH</option>
+              <option value="lph">LPH</option>
+            </select>
+          </div>
+          <p class="hint">The number on the box, which is measured with an empty canister. Media and head height cut it by a third.</p>
+        </div>
+
+        <h2 style="margin-top:22px">The fish</h2>
+        <div class="row">
+          <div class="field">
+            <label for="speciesPick">Add a species</label>
+            <select id="speciesPick"></select>
+          </div>
+          <div class="field">
+            <label for="speciesQty">How many</label>
+            <div class="row" style="grid-template-columns:1fr auto;gap:8px">
+              <input id="speciesQty" type="number" inputmode="numeric" min="1" step="1" value="6">
+              <button class="btn btn-primary" id="addSpecies" type="button" style="white-space:nowrap">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="basket"></div>
+
+        <div class="advanced">
+          <summary>Add a fish that is not in the list</summary>
+          <div class="adv-body">
+            <div class="row">
+              <div class="field">
+                <label for="cSpeciesName">Name</label>
+                <input id="cSpeciesName" type="text" placeholder="Golden barb">
+              </div>
+              <div class="field">
+                <label for="cSpeciesSize">Adult size (in)</label>
+                <input id="cSpeciesSize" type="number" inputmode="decimal" min="0.5" step="0.5" value="2.5">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="cSpeciesBody">Build</label>
+                <select id="cSpeciesBody">
+                  <option value="slim">Slim (tetra, danio)</option>
+                  <option value="medium" selected>Medium (barb, cory)</option>
+                  <option value="deep">Deep-bodied (angel, discus)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cSpeciesMin">Min tank (gal)</label>
+                <input id="cSpeciesMin" type="number" inputmode="decimal" min="1" step="1" value="20">
+              </div>
+            </div>
+            <button class="btn btn-ghost" id="addCustomSpecies" type="button">Add custom fish</button>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Adult size, not the size in the bag.</strong> A 1.5 inch juvenile angel becomes a 6 inch fish with a deep body, and a common pleco becomes 18 inches of waste. The calculator always counts the adult, which is why a tank that looks half empty today can be overstocked in a year.
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="aq-result-h">
+        <span class="label" id="aq-result-h">Stocking level</span>
+        <div class="big-number" id="aqHero">—</div>
+        <div class="big-sub" id="aqSub">Add a fish to begin</div>
+
+        <div class="band-bar">
+          <div class="band-track">
+            <span style="background:#bbf7d0"></span>
+            <span style="background:#86efac"></span>
+            <span style="background:#fde68a"></span>
+            <span style="background:#fdba74"></span>
+            <span style="background:#fca5a5"></span>
+          </div>
+          <div class="band-marker" id="stockMarker" style="left:0"></div>
+          <div class="band-labels"><span>Roomy</span><span>Good</span><span>Full</span><span>Over</span><span>Far over</span></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Water volume</div><div class="k-value" id="kvGal">— <small>gal</small></div></div>
+          <div class="kpi"><div class="k-label">Surface area</div><div class="k-value" id="kvSurface">— <small>in²</small></div></div>
+          <div class="kpi"><div class="k-label">Turnover</div><div class="k-value" id="kvTurnover">— <small>×/h</small></div></div>
+          <div class="kpi" id="kpiFilter"><div class="k-label">Filter needed</div><div class="k-value" id="kvReqGph">— <small>GPH</small></div></div>
+        </div>
+
+        <div class="note" id="stockNote"><strong>What this means:</strong> —</div>
+        <div class="note" id="waterNote"><strong>Weekly water change:</strong> —</div>
+        <div class="note" id="warnNote" hidden style="border-left-color:var(--bad)"><strong>Warnings:</strong><br><span id="warnList"></span></div>
+
+        <h2 style="margin-top:22px">Your stock list</h2>
+        <div style="overflow-x:auto">
+          <table class="data" id="stockTable">
+            <thead><tr><th>Species</th><th>Qty</th><th>Adult</th><th>Bioload</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="note" id="aqError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator answers</h2>
+      <p>Every aquarium starts with the same question — how many fish will this tank hold — and the hobby answers it with a rule that is mostly wrong. One inch of fish per gallon ignores the shape of the tank, the size of the fish and the amount of waste it produces. Two tanks can hold the same number of gallons and have very different capacities, because what limits a fish population is not the volume of water but the oxygen going in at the surface and the ammonia coming out of the filter.</p>
+      <p>This page works from the surface-area guideline, which is the older and more conservative of the two: one inch of slim-bodied adult fish per 12 square inches of water surface, adjusted for how well the filter turns the tank over. It then sums the adult size of everything on your list, weighted by body build and how messy the species is, and reports the result as a percentage — so 60 percent means there is room to grow and 120 percent means the water changes have become the filter.</p>
+
+      <h2>Why the surface matters more than the gallon count</h2>
+      <p>The water surface is where gas exchange happens. Oxygen dissolves in at the top, carbon dioxide leaves from the same place, and a tank with a small surface relative to its volume — a tall narrow column — cannot support as many fish as a long shallow tank of identical volume. That is why a 20 gallon long, at 30 by 12 inches, holds more than a 20 gallon high at 24 by 12, even though the water volume and the filter are the same.</p>
+      <p>The surface-area rule assigns one inch of slim fish to every 12 square inches of surface: 360 square inches of water holds about 30 inches of fish. For deep-bodied species the calculator applies a factor, because a 6 inch angelfish displaces and pollutes like three or four tetras rather than one. Marine tanks use roughly 30 square inches per inch of fish, which is why this page stops at freshwater.</p>
+
+      <h2>The formulas</h2>
+      <div class="formula">gallons        = L × W × H ÷ 231          (inches)
+surface area   = L × W                    (square inches)
+turnover       = rated GPH ÷ gallons
+filter credit  = clamp(turnover ÷ 4, 0.75, 1.25)
+
+capacity       = (surface area ÷ 12) × filter credit     [inches of slim fish]
+bioload unit   = adult size × build factor × waste factor
+stocking %     = Σ bioload units ÷ capacity × 100
+
+weekly change  = clamp(10 + stocking % × 0.25 + messy bonus, 10, 50)</div>
+      <p>The build factor is 1.0 for slim fish, 1.3 for medium-bodied and 1.7 for deep-bodied, and the waste factor runs from 0.9 for a small otocinclus to 2.2 for a common goldfish. Those two multipliers do most of the work: a 12 inch common pleco counts as 18 × 1.7 × 1.8, which is 55 inches of slim fish on its own, not 12.</p>
+      <p>The filter credit is deliberately narrow. Running twice the recommended turnover earns a 25 percent bonus, not a doubling, because filtration cannot fix a tank that is genuinely too small and a pond pump in a 10 gallon tank will simply blow the fish around. Running under the target takes the same 25 percent away, which is a reminder rather than a punishment.</p>
+
+      <h2>Worked example: a 20 gallon long community tank</h2>
+      <div class="example">
+        <div class="ex-head">Six neons, plenty of room</div>
+        <p>A 20 gallon long is 30 by 12 by 12 inches outside, so 4,320 cubic inches, or 18.7 gallons of water. Surface area is 360 square inches, which gives a capacity of 30 inches of slim fish. With a 100 GPH filter the turnover is 5.3 times an hour, so the filter credit is the maximum 1.25 and the capacity becomes 37.5 inches.</p>
+        <p>Six neon tetras at 1.5 inches each are 9 units of bioload — 24 percent of capacity. The band reads “roomy”, the required flow is 75 GPH and the filter supplies 100, and the weekly water change suggested is 16 percent. Add six bronze corydoras, which count 4.3 units each because of the medium build and the waste, and the same tank reads 93 percent: the classic fully-stocked 20 long, and the point at which the weekly change becomes non-negotiable.</p>
+      </div>
+
+      <h2>Worked example: the 55 gallon with two angelfish</h2>
+      <div class="example">
+        <div class="ex-head">A big-bodied fish is not a small one</div>
+        <p>A 55 gallon is 48 by 13 by 21 inches, or 57 gallons to the rim, with 624 square inches of surface. Capacity is 52 inches of slim fish, or 65 with a 300 GPH filter at 5.3 turnovers. Two angelfish at 6 inches count 6 × 1.7 × 1.2 = 12.2 units each, so 24.5 between them — 38 percent of capacity before a single tetra goes in.</p>
+        <p>Add a school of 12 rummy-nose tetras at 2 inches each and the total reaches 48.5 units, or 75 percent. That is a well-stocked tank rather than an overstocked one, and the filter requirement jumps with it: 57 gallons at six turnovers is 340 GPH, not the 300 the box promised. This is the usual shape of a community tank moving from “fine” to “work”: not too many fish, but enough large ones that the filter and the water change now decide everything.</p>
+      </div>
+
+      <h2>Worked example: a 10 gallon betta tank</h2>
+      <div class="example">
+        <div class="ex-head">The tank that is easier than people think</div>
+        <p>A 10 gallon is 20 by 10 by 12 inches — 200 square inches of surface, capacity 16.7 inches of slim fish, or 20.8 with a 60 GPH filter at nearly six turnovers. A single betta at 3 inches with a medium build counts 3.9 units, so the tank sits at 19 percent and the suggested weekly change is 15 percent.</p>
+        <p>The warning that matters here is not the percentage. Put a betta in with six guppies and the calculator flags aggression, because a betta sees a guppy's flowing tail as a rival. The same tank with six ember tetras and a few shrimp would pass, and that is the difference between a tank that works and one that eats its inhabitants.</p>
+      </div>
+
+      <h2>Filtration: what the GPH number actually means</h2>
+      <p>Turnover — the number of times an hour the filter moves the whole tank volume — is the useful measure, not flow on its own. Four times an hour is the target for a lightly stocked community tank, six times for a tank at capacity or one holding messy fish, and eight or more for goldfish, large plecos and African cichlids.</p>
+      <p>Rated flow is optimistic. A canister rated at 300 GPH with media in it and a metre of head height is delivering closer to 200, which is why the calculator suggests choosing the upper end of the range rather than the number on the box. Biological filtration is what converts ammonia to nitrite to nitrate, and it happens on the surface of the media, so the media volume matters as much as the flow: a fast filter with a thimble of ceramic rings is a water pump, not a filter.</p>
+
+      <h2>The compatibility checks the shop will not run</h2>
+      <p>The stocking percentage is only half the answer. The other half is whether the fish can live together at all, and the calculator checks four things. Minimum tank size catches the oscar in a 20 gallon and the discus in a 30. Schooling size catches the single neon tetra that will hide and die of stress. Temperature catches the discus at 84°F in with white cloud minnows that want 68. Aggression catches the betta with guppies, and the rainbow shark with anything slow.</p>
+      <p>None of those checks is a substitute for reading about the species, but each of them is a mistake that is made every day by people who bought fish in the same afternoon as the tank. The warnings are also the reason the percentage should never be treated as a target: 100 percent of a surface-area allowance is a tank that needs weekly maintenance forever.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>How many fish can a 20 gallon tank hold?</summary>
+        <div class="faq-body"><p>About 30 inches of slim-bodied adult fish, which is 15 neon tetras, a dozen guppies, or a group of eight harlequin rasboras plus six corydoras. Deep-bodied fish use the allowance faster: one 6 inch angelfish is worth three or four tetras. The number is a ceiling for a well-filtered tank, not a target for a new one.</p></div>
+      </details>
+      <details class="faq"><summary>Is the inch-per-gallon rule wrong?</summary>
+        <div class="faq-body"><p>It is a simplification that works only for small slim fish in a standard-shaped tank. It ignores surface area, body mass and waste, so it puts 20 inches of goldfish in a 20 gallon — a tank that will be toxic within a week. The surface-area guideline used here is the same idea with the tank's shape and the fish's build accounted for.</p></div>
+      </details>
+      <details class="faq"><summary>My filter is rated well above the target — can I stock more?</summary>
+        <div class="faq-body"><p>A little. The calculator gives up to a 25 percent capacity bonus for strong filtration, because oxygen and ammonia processing are not the only limits. Space, territory and the sheer volume of water needed to dilute hormones are not things a bigger filter fixes, and a tank where the fish cannot turn around is overstocked regardless of the nitrate reading.</p></div>
+      </details>
+      <details class="faq"><summary>How do I know when to do a bigger water change?</summary>
+        <div class="faq-body"><p>Test nitrate. If it climbs above 20 to 40 ppm before the week is out, the change is too small or too infrequent. The percentage here is a starting point: change 25 percent, test in three days, and adjust. Under-filtered or overstocked tanks need two smaller changes a week rather than one large one.</p></div>
+      </details>
+      <details class="faq"><summary>Can I add all the fish at once?</summary>
+        <div class="faq-body"><p>No. A new tank has almost no nitrifying bacteria, so adding a full stock list at once produces an ammonia spike that kills fish and stalls the cycle. Add a few hardy fish, feed lightly, test daily for the first month, and build up over six to eight weeks. The stocking percentage describes the end state, not the first week.</p></div>
+      </details>
+      <details class="faq"><summary>Does tank height count toward stocking?</summary>
+        <div class="faq-body"><p>Only for swimming space, not for gas exchange. A tall tank gives angelfish and discus the vertical room they need, but its capacity is still set by the surface. That is why a 29 gallon, which is 30 by 12 by 18, holds what a 20 long holds — the extra height is a shape choice, not extra fish.</p></div>
+      </details>
+
+      <h2>Before you buy the fish</h2>
+      <p>Cycle the tank first: ammonia source, test kit, four to six weeks, and no fish until ammonia and nitrite both read zero. Then stock to about 60 percent of the number this page gives you and let the tank tell you whether it can take more. Buy the filter for the tank you want next rather than the one you have, keep the receipt for the fish you should not have bought, and quarantine anything new for two weeks — the cheapest aquarium equipment is a second small tank you only use for that.</p>
+      <p class="small muted">This calculator uses the surface-area stocking guideline with documented body-build and waste factors. It is a planning aid, not a guarantee of water quality. Test ammonia, nitrite and nitrate, and follow the species' own requirements for temperature, pH and group size.</p>
+
+      <div class="related">
+        <a href="/pool-chemical/"><strong>Pool chlorine &amp; pH</strong><small>The same water chemistry, forty thousand gallons at a time</small></a>
+        <a href="/battery-runtime/"><strong>Battery runtime</strong><small>Running a heater and filter through an outage</small></a>
+        <a href="/gravel-mulch/"><strong>Gravel &amp; substrate estimator</strong><small>How much gravel a tank floor takes</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-aquarium.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var A = window.AquariumCalc;
+  var basket = [];
+
+  /* Fixed-decimal formatting with thousands separators, without relying on
+     Intl being present. */
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts.join('.');
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out = parts[0] + '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+
+  /* Tank and species dropdowns come from the engine's own tables. */
+  (function fillSelects() {
+    $('tankId').innerHTML = A.TANKS.map(function (t) {
+      return '<option value="' + t.id + '"' + (t.id === '20l' ? ' selected' : '') + '>' + t.name +
+        ' · ' + t.l + '×' + t.w + '×' + t.h + ' in</option>';
+    }).join('');
+
+    var groups = [];
+    var byGroup = {};
+    A.SPECIES.forEach(function (s) {
+      if (!byGroup[s.group]) { byGroup[s.group] = []; groups.push(s.group); }
+      byGroup[s.group].push(s);
+    });
+    $('speciesPick').innerHTML = groups.map(function (g) {
+      return '<optgroup label="' + g + '">' + byGroup[g].map(function (s) {
+        return '<option value="' + s.id + '">' + s.name + ' — ' + s.size + ' in, ' + s.minGal + ' gal+</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+  })();
+
+  function tankMode() {
+    var el = document.querySelector('input[name=tankMode]:checked');
+    return el ? el.value : 'preset';
+  }
+
+  function basketHtml() {
+    if (!basket.length) return '<p class="hint" style="margin:12px 0 0">Nothing added yet. Pick a species above and press Add.</p>';
+    var html = '<table class="data" style="margin-top:10px"><tbody>';
+    basket.forEach(function (row, idx) {
+      html += '<tr><td>' + row.label + '</td><td>' +
+        '<input type="number" min="1" step="1" value="' + row.qty + '" data-qty="' + idx + '" aria-label="Quantity" style="width:64px;padding:4px 6px">' +
+        '</td><td><button type="button" class="btn btn-ghost" data-del="' + idx + '" style="padding:2px 8px;font-size:.75rem">Remove</button></td></tr>';
+    });
+    return html + '</tbody></table>';
+  }
+
+  function renderBasket() {
+    var host = $('basket');
+    host.innerHTML = basketHtml();
+    host.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        basket.splice(parseInt(b.getAttribute('data-del'), 10), 1);
+        renderBasket();
+        render();
+      });
+    });
+    host.querySelectorAll('[data-qty]').forEach(function (input) {
+      input.addEventListener('input', function () {
+        var idx = parseInt(input.getAttribute('data-qty'), 10);
+        var v = parseInt(input.value, 10);
+        basket[idx].qty = isFinite(v) && v > 0 ? v : 1;
+        render();
+      });
+    });
+  }
+
+  function render() {
+    var mode = tankMode();
+    var volUnit = $('volUnit').value;
+    var r = A.compute({
+      tankMode: mode,
+      tankId: $('tankId').value,
+      dims: { l: $('dimL').value, w: $('dimW').value, h: $('dimH').value },
+      dimUnit: $('dimUnit').value,
+      gallons: volUnit === 'gal' ? $('volGal').value : '',
+      liters: volUnit === 'l' ? $('volGal').value : '',
+      filterGph: $('filterGph').value,
+      filterUnit: $('filterUnit').value,
+      species: basket.map(function (b) {
+        return b.custom
+          ? { custom: true, name: b.label, size: b.size, body: b.body, minGal: b.minGal, qty: b.qty }
+          : { id: b.id, qty: b.qty };
+      })
+    });
+
+    if (r.error) {
+      $('aqError').hidden = false;
+      $('aqError').textContent = r.error;
+      $('aqHero').textContent = '—';
+      $('aqSub').textContent = r.error;
+      $('stockTable').querySelector('tbody').innerHTML = '';
+      return;
+    }
+    $('aqError').hidden = true;
+
+    var hasFish = r.rows.length > 0;
+    $('aqHero').textContent = hasFish ? fmt(r.stockingPct, 0) + '%' : '—';
+    $('aqSub').textContent = hasFish
+      ? r.band.label + ' · ' + fmt(r.inches, 0) + ' inches of adult fish in ' + fmt(r.gallons, 1) + ' gallons'
+      : 'Add a fish to begin';
+
+    var pct = Math.max(0, Math.min(120, r.stockingPct));
+    $('stockMarker').style.left = pct + '%';
+
+    $('kvGal').innerHTML = fmt(r.gallons, 1) + ' <small>gal</small>';
+    $('kvSurface').innerHTML = fmt(r.surfaceIn2, 0) + ' <small>in²</small>';
+    $('kvTurnover').innerHTML = fmt(r.turnover, 1) + ' <small>×/h</small>';
+    $('kvReqGph').innerHTML = fmt(r.requiredGph, 0) + ' <small>GPH</small>';
+    $('kpiFilter').className = 'kpi ' + (r.filtrationStatus === 'under' ? 'bad' : (r.filtrationStatus === 'ok' ? 'good' : ''));
+
+    $('stockNote').innerHTML = '<strong>What this means:</strong> ' + r.band.note +
+      ' Capacity is ' + fmt(r.capacityInches, 0) + ' inches of slim fish at a filter credit of ' +
+      fmt(r.filterFactor * 100, 0) + ' percent, and your list adds up to ' + fmt(r.demand, 1) + ' bioload units.';
+
+    $('waterNote').innerHTML = '<strong>Weekly water change:</strong> about ' + r.waterChangePct + ' percent — ' +
+      fmt(r.waterChangeGal, 1) + ' gallons of the ' + fmt(r.gallons, 1) + ' in the tank. Test nitrate and adjust: this is the amount that keeps it under 20 to 40 ppm at this stock level.';
+
+    if (r.warnings.length) {
+      $('warnNote').hidden = false;
+      $('warnList').innerHTML = r.warnings.map(function (w) { return '· ' + w.text; }).join('<br>');
+    } else {
+      $('warnNote').hidden = true;
+    }
+
+    var rows = '';
+    r.rows.forEach(function (row) {
+      rows += '<tr><td>' + row.name + '</td><td>' + row.qty + '</td><td>' + fmt(row.size, 1) + ' in</td><td>' + fmt(row.total, 1) + '</td></tr>';
+    });
+    if (!rows) rows = '<tr><td colspan="4" class="muted">No fish yet.</td></tr>';
+    $('stockTable').querySelector('tbody').innerHTML = rows;
+  }
+
+  document.querySelectorAll('input[name=tankMode]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var m = tankMode();
+      $('presetBox').hidden = m !== 'preset';
+      $('dimsBox').hidden = m !== 'dims';
+      $('volumeBox').hidden = m !== 'volume';
+      render();
+    });
+  });
+
+  ['tankId', 'dimL', 'dimW', 'dimH', 'dimUnit', 'volGal', 'volUnit', 'filterGph', 'filterUnit'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('addSpecies').addEventListener('click', function () {
+    var id = $('speciesPick').value;
+    var sp = A.speciesOf(id);
+    if (!sp) return;
+    var qty = parseInt($('speciesQty').value, 10);
+    if (!isFinite(qty) || qty < 1) qty = 1;
+    var existing = basket.filter(function (b) { return b.id === id; })[0];
+    if (existing) existing.qty += qty;
+    else basket.push({ id: id, label: sp.name, qty: qty });
+    renderBasket();
+    render();
+  });
+
+  $('addCustomSpecies').addEventListener('click', function () {
+    var name = ($('cSpeciesName').value || 'Custom fish').slice(0, 40);
+    var size = parseFloat($('cSpeciesSize').value);
+    var minGal = parseFloat($('cSpeciesMin').value);
+    basket.push({
+      custom: true,
+      label: name,
+      size: isFinite(size) && size > 0 ? size : 2,
+      body: $('cSpeciesBody').value,
+      minGal: isFinite(minGal) && minGal > 0 ? minGal : 10,
+      qty: 1
+    });
+    $('cSpeciesName').value = '';
+    renderBasket();
+    render();
+  });
+
+  /* A sensible first tank: the 20 long with a school of neons and six corys. */
+  basket.push({ id: 'neon', label: 'Neon tetra', qty: 6 });
+  basket.push({ id: 'cory', label: 'Corydoras (bronze)', qty: 6 });
+
+  renderBasket();
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261127b"></script>
+</body>
+</html>
