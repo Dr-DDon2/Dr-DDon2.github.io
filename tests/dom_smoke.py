@@ -150,7 +150,7 @@ def page_scripts(html):
     libs, out = [], []
     for attrs_s, body in SCRIPT_RE.findall(html):
         a = attrs("<script " + attrs_s + ">")
-        src = a.get("src", "")
+        src = a.get("src", "").split("?")[0]
         if src.startswith("/assets/js/calc-") or src.startswith("/assets/js/exif-"):
             f = ROOT / src.lstrip("/")
             libs.append(f.read_text(encoding="utf-8"))
