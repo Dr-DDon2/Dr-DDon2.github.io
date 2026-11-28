@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<title>12V &amp; 24V DC Wire Gauge Calculator — AWG, Voltage Drop &amp; Fuse Size</title>
+<meta name="description" content="Free 12V and 24V DC wire size calculator for vans, RVs, boats and solar: enter amps and cable run to get the AWG and mm² gauge, actual voltage drop, volts at the load, power lost and the fuse that protects it.">
+<link rel="canonical" href="https://dr-ddon2.github.io/dc-wire-gauge/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="12V &amp; 24V DC Wire Gauge Calculator — AWG, Voltage Drop &amp; Fuse Size">
+<meta property="og:description" content="Size a low-voltage DC cable by voltage drop and ampacity, then get the fuse that matches it.">
+<meta property="og:url" content="https://dr-ddon2.github.io/dc-wire-gauge/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"12V & 24V DC Wire Gauge Calculator","url":"https://dr-ddon2.github.io/dc-wire-gauge/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate DC cable size in AWG and mm² from current, run length and allowed voltage drop, with the actual drop, volts at the load, power loss and fuse size."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What gauge wire do I need for 12V 20 amps?","acceptedAnswer":{"@type":"Answer","text":"It depends on the length. At 20 A over a 10 ft one-way run with 3 percent drop allowed, 8 AWG holds the drop to about 0.31 V. Over 20 ft the same load needs 6 AWG, and over 35 ft it needs 4 AWG. Current sets the heat limit, but on 12 V the length is what decides the size."}},
+{"@type":"Question","name":"How much voltage drop is acceptable on a 12V circuit?","acceptedAnswer":{"@type":"Answer","text":"3 percent (0.36 V at 12 V) for general loads, 1 to 2 percent (0.12 to 0.24 V) for charging circuits and electronics that read voltage, and up to 10 percent only for a motor or a winch that runs for seconds. Above about 0.5 V of drop a lead-acid battery sees a charge voltage it cannot use."}},
+{"@type":"Question","name":"Does the negative cable count in the run length?","acceptedAnswer":{"@type":"Answer","text":"Yes. Current flows out and back, so the circuit is twice the one-way length. A 10 ft run of positive cable with a chassis return is about 20 ft of conductor, and the calculator doubles the length for you. A chassis return through steel is usually better than a thin body panel, but it is not free."}},
+{"@type":"Question","name":"What fuse size goes with 8 AWG?","acceptedAnswer":{"@type":"Answer","text":"8 AWG copper at 75 degrees C carries 50 A in a raceway, so a fuse of up to 50 A protects the cable. Size the fuse at 125 percent of the load and never above the cable rating: a 30 A load takes a 40 A fuse, and a 40 A fuse is the largest that 8 AWG should see."}},
+{"@type":"Question","name":"Is 12 AWG enough for a 12V fridge?","acceptedAnswer":{"@type":"Answer","text":"For a compressor fridge drawing 5 A at 8 ft, 12 AWG drops 0.16 V (1.3 percent), which is fine. Run the same fridge 20 ft and the drop doubles to 0.32 V, still under 3 percent, but the fridge will cut out early on a low battery. 10 AWG over 20 ft brings it to 0.19 V."}},
+{"@type":"Question","name":"Should I use thicker cable for a solar panel to controller run?","acceptedAnswer":{"@type":"Answer","text":"Yes, tighter than the rest of the van. A charge controller reads the panel voltage to find the maximum power point, so 1 to 2 percent drop keeps it working properly. A 40 A controller 8 ft from the panels needs 6 AWG for 1 percent, not the 10 AWG the 3 percent rule would allow."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/" aria-current="page">DC wire gauge</a>
+          <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/">Epoxy resin mix</a>
+          <a href="/sprayer-mix/">Sprayer tank mix</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>DC wire gauge calculator</nav>
+      <h1>12V &amp; 24V DC Wire Gauge Calculator</h1>
+      <p>A 12 V system makes every metre of cable matter: 3 percent of 12 V is only 0.36 V, so a run that would be trivial at mains voltage needs heavy wire. This page sizes a DC circuit by both limits that apply — the voltage drop at the load and the heat the conductor can take — then returns the gauge in AWG and mm², the volts the load actually sees, the watts lost in the cable, and the fuse that protects it.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="dc-input-h">
+        <h2 id="dc-input-h">The circuit</h2>
+        <div class="field">
+          <label for="voltage">System voltage</label>
+          <select id="voltage">
+            <option value="12" selected>12 V (van, RV, boat, most solar)</option>
+            <option value="24">24 V (truck, larger solar, boat)</option>
+            <option value="48">48 V (48 V solar, rack battery)</option>
+            <option value="6">6 V (vintage, small)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Load</label>
+          <div class="segmented">
+            <label><input type="radio" name="loadMode" value="amps" checked><span>Amps</span></label>
+            <label><input type="radio" name="loadMode" value="watts"><span>Watts</span></label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field" id="ampsField">
+            <label for="current">Current draw</label>
+            <div class="input-group">
+              <input id="current" type="number" inputmode="decimal" min="0" step="0.5" value="10">
+              <select aria-label="Unit" disabled><option>A</option></select>
+            </div>
+          </div>
+          <div class="field" id="wattsField" hidden>
+            <label for="watts">Load</label>
+            <div class="input-group">
+              <input id="watts" type="number" inputmode="decimal" min="0" step="10" value="120">
+              <select aria-label="Unit" disabled><option>W</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="powerFactor">Power factor</label>
+            <input id="powerFactor" type="number" inputmode="decimal" min="0.1" max="1" step="0.05" value="1">
+            <p class="hint">1 for heaters and lights, 0.8 for motors and inverters.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="length">One-way cable run</label>
+            <div class="input-group">
+              <input id="length" type="number" inputmode="decimal" min="0" step="0.5" value="15">
+              <select id="lengthUnit">
+                <option value="ft" selected>ft</option>
+                <option value="m">m</option>
+              </select>
+            </div>
+            <p class="hint">From the battery or fuse to the load, not the round trip. Measure the real route.</p>
+          </div>
+          <div class="field">
+            <label for="conductor">Conductor</label>
+            <select id="conductor">
+              <option value="cu" selected>Copper</option>
+              <option value="al">Aluminium</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Allowed voltage drop</label>
+          <div class="segmented">
+            <label><input type="radio" name="drop" value="1"><span>1%</span></label>
+            <label><input type="radio" name="drop" value="2"><span>2%</span></label>
+            <label><input type="radio" name="drop" value="3" checked><span>3%</span></label>
+            <label><input type="radio" name="drop" value="5"><span>5%</span></label>
+            <label><input type="radio" name="drop" value="10"><span>10%</span></label>
+          </div>
+          <p class="hint" id="dropHint">3 percent is the usual target for lighting and accessories. Use 1 to 2 percent for charging circuits and anything that reads voltage.</p>
+        </div>
+
+        <div class="note">
+          <strong>Two limits, one answer.</strong> The gauge has to be thick enough that the drop stays under your target <em>and</em> thick enough to carry the current without overheating. This page applies both and tells you which one decided.
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="dc-result-h">
+        <span class="label" id="dc-result-h">Recommended cable</span>
+        <div class="big-number" id="dcHero">—</div>
+        <div class="big-sub" id="dcSub">Enter your circuit to begin</div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Voltage at the load</div><div class="k-value" id="kvVolts">— <small>V</small></div></div>
+          <div class="kpi"><div class="k-label">Voltage drop</div><div class="k-value" id="kvDrop">— <small>V</small></div></div>
+          <div class="kpi"><div class="k-label">Power lost in the cable</div><div class="k-value" id="kvLoss">— <small>W</small></div></div>
+          <div class="kpi"><div class="k-label">Fuse</div><div class="k-value" id="kvFuse">— <small>A</small></div></div>
+        </div>
+
+        <h2 style="margin-top:22px">Every size on your run</h2>
+        <div style="overflow-x:auto">
+          <table class="data" id="awgTable">
+            <thead><tr><th>Size</th><th>mm²</th><th>Drop</th><th>%</th><th>At load</th><th>Ampacity</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="note" id="dcFuseNote"></div>
+        <div class="note" id="dcNotes"></div>
+        <div class="note" id="dcError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator answers</h2>
+      <p>Low-voltage DC wiring is the same physics as house wiring with the safety margin reversed. In a house, 3 percent of 120 V is 3.6 V of slack and nobody notices; in a van, 3 percent of 12 V is 0.36 V, and a fridge that needs 11.8 V to start notices immediately. Two numbers decide the cable: how much current the load draws, and how far the current has to travel to get there.</p>
+      <p>This page takes both, applies the drop limit you choose, checks the result against the ampacity of the conductor, and reports the actual voltage the load will see. The result is a cable size you can buy, in AWG and in mm², plus the fuse that goes with it — because a cable and a fuse are one decision in a low-voltage system, not two.</p>
+
+      <h2>Why 12 V needs cable that looks absurd</h2>
+      <p>Power is volts times amps, so the same 600 W is 50 A at 12 V and 12.5 A at 48 V. Loss in a cable is current squared times resistance, so dropping to 12 V multiplies the loss by sixteen for the same wire and the same power. That is the whole reason a 2,000 W inverter wants 2/0 cable while its 120 V output runs happily on 12 AWG.</p>
+      <p>The practical consequence is that on 12 V, the length of the run often decides the gauge and the current only decides the minimum. A 5 A fridge at 8 ft is fine on 12 AWG. The same fridge at 25 ft needs 10 AWG, not because 5 A is a lot of current but because 50 ft of round-trip conductor at 5 A already costs 0.2 V per 10 AWG and the drop grows in a straight line with length.</p>
+
+      <h2>The arithmetic</h2>
+      <div class="formula">voltage drop     V = 2 × L × I × ρ ÷ A
+required area   A = 2 × L × I × ρ ÷ V_allowed
+
+  L  one-way length, feet
+  I  current, amps
+  A  cross-section, circular mils
+  ρ  12.9 for copper, 21.2 for aluminium
+     (ohm per circular mil per foot, NEC Table 8 at 75 °C)
+  the 2 is the return conductor</div>
+      <p>Circular mils are the unit American cable is actually specified in: a mil is a thousandth of an inch, and a circular mil is the area of a circle one mil across. 10 AWG is 10,380 circular mils; 4/0 is 211,600. Working in circular mils keeps the resistance constant simple, which is why the NEC tables are built that way. For metric readers, 1 mm² is 1,973 circular mils, and the page reports both.</p>
+      <p>Two details in that formula matter more than they look. The factor of two is the return path: current leaves the battery on the positive cable and comes back on the negative, so a 10 ft run is 20 ft of conductor. A chassis return turns the steel into part of the circuit, which works, but a body panel is not a cable and its resistance is unpredictable — the calculator assumes wire the whole way, which is the safe assumption. And the resistivity is quoted at 75 °C: a cable in a sunny engine bay is hotter than the air, resistance rises with temperature, and a cold-day calculation understates the drop you will see in August.</p>
+
+      <h2>Drop and ampacity are different questions</h2>
+      <p>The voltage drop is about whether the load works. The ampacity is about whether the cable survives. NEC 310.16 gives 8 AWG copper 50 A, 6 AWG 65 A, 4 AWG 85 A, with up to three current-carrying conductors in a raceway at 75 °C. Those numbers come from heat: the cable has to shed the watts it loses without cooking its insulation.</p>
+      <p>On a long 12 V run the drop almost always wins first, which is why a 10 A load at 30 ft wants 8 AWG — a cable rated for five times that current. But on a short, heavy run the reverse happens. An inverter 3 ft from the battery drawing 150 A wants 2/0 for its ampacity while the drop over 6 ft would be satisfied by far less. That is why this page checks both and names the limit that decided, and why a calculator that only does voltage drop will sell you undersized cable on an inverter circuit.</p>
+
+      <h2>Worked example: the fridge and the inverter</h2>
+      <div class="example">
+        <div class="ex-head">Two circuits in the same van</div>
+        <p>A 12 V compressor fridge draws 5 A and sits 12 ft from the battery. With 3 percent allowed (0.36 V), the required area is 2 × 12 × 5 × 12.9 ÷ 0.36 = 4,300 circular mils, so 12 AWG (6,530). The actual drop is 5 × (12.9 × 24 ÷ 6,530) = 0.237 V, or 1.98 percent, and the fridge sees 11.76 V. Good. The same fridge on 10 AWG would see 11.86 V, which matters on a cold morning when the battery is already at 12.1 V.</p>
+        <p>A 1,000 W inverter at the same distance is a different problem: 83 A at 12 V. Required area for the same 3 percent is 2 × 12 × 83 × 12.9 ÷ 0.36 = 71,000 circular mils, which is 2 AWG. Ampacity then steps it up: 83 A needs 4 AWG minimum for heat, but the drop wants 2 AWG, so 2 AWG it is — and a 125 A fuse at the battery, because 83 × 1.25 = 104 A rounds up to the next standard size, and 2 AWG carries 115 A.</p>
+      </div>
+
+      <h2>Worked example: solar panels to the controller</h2>
+      <div class="example">
+        <div class="ex-head">Where 3 percent is not good enough</div>
+        <p>A 400 W array at 12 V nominal delivers about 33 A on a good day, and the controller sits 8 ft away. At 3 percent the calculation gives 2 × 8 × 33 × 12.9 ÷ 0.36 = 18,900 circular mils, so 8 AWG. But an MPPT controller tracks the maximum power point by reading the panel voltage, and every volt lost in the cable is a volt it never sees.</p>
+        <p>At 1 percent (0.12 V) the same run needs 56,800 circular mils — 4 AWG — and the array gives up 1 percent instead of 3. On a 400 W array that is about 12 W, or roughly 60 Wh on a five-hour day. Wire is cheap once you are already up a ladder; 4 AWG at 8 ft is the right call, and the calculator's 1 percent button is there for exactly this.</p>
+      </div>
+
+      <h2>Fuses, and why the fuse is part of the cable decision</h2>
+      <p>A fuse protects the cable, not the appliance. Put it at the battery end of the positive cable, sized at 125 percent of the load's continuous current and never larger than the cable's ampacity — otherwise the cable melts before the fuse blows, which is the one failure mode this whole exercise exists to prevent. A short circuit at the far end of a 12 ft 8 AWG run is a dead short across 12 V through 0.023 Ω of copper; the current is limited only by the battery's own internal resistance, which is why the fuse has to be there and be close to the battery.</p>
+      <p>Fuse sizes come in steps, and 1.25 times an odd current rarely lands on one. A 30 A load takes a 40 A fuse; a 60 A load takes an 80 A. If the next standard size up exceeds the cable ampacity, the cable is too small for the load, not the fuse too big for the cable. The calculator flags that case rather than quietly rounding down.</p>
+
+      <h2>Common mistakes on 12 V wiring</h2>
+      <ul>
+        <li><strong>Measuring the straight line instead of the route.</strong> Cable goes around wheel arches, through bulkheads and behind panelling. A 6 ft straight line is often 12 ft of cable, and the drop doubles with it.</li>
+        <li><strong>Forgetting the return.</strong> A factor-of-two error in the length is a factor-of-two error in the drop. The calculator doubles the one-way figure for you; enter the one-way figure only.</li>
+        <li><strong>Sizing for the average current instead of the peak.</strong> A fridge draws 5 A running and 12 A for a second at start-up. The drop that matters is the one at the peak, because that is when a low-voltage cut-out trips.</li>
+        <li><strong>Ignoring temperature.</strong> Ampacity in an engine bay, a bundled loom or a roof-mounted cable is lower than the free-air table. Derate 20 to 30 percent, or run the cable where it stays cool.</li>
+        <li><strong>Mixing aluminium into a copper circuit.</strong> Aluminium needs about 60 percent more area for the same drop, and the joint between the two metals corrodes. On a vehicle, tinned copper is the answer.</li>
+        <li><strong>Using the 10 percent button because the cable is cheaper.</strong> A 10 percent drop takes a nominal 12 V battery to 10.8 V at the load. That is a battery that reads empty on a voltmeter, and equipment that has already stopped working.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>What gauge wire for 12V 10 amps?</summary>
+        <div class="faq-body"><p>At 3 percent drop: 14 AWG up to 8 ft, 12 AWG to 14 ft, 10 AWG to 22 ft, 8 AWG to 35 ft. The current is the same in each case — only the length changes. For a longer run than about 40 ft, move to 24 V or put the load closer to the battery.</p></div>
+      </details>
+      <details class="faq"><summary>Is 10 AWG or 12 AWG thicker?</summary>
+        <div class="faq-body"><p>10 AWG. The AWG number runs backwards: smaller number, thicker wire. 10 AWG is 5.26 mm² and 10,380 circular mils; 12 AWG is 3.31 mm² and 6,530 circular mils. That is why a chart that says “use 8 AWG” is asking for more copper than one that says 12 AWG.</p></div>
+      </details>
+      <details class="faq"><summary>Can I use house wiring for a 12V circuit?</summary>
+        <div class="faq-body"><p>Not usually. Solid THHN or Romex is stiff, it is not rated for vibration, and its fine strands are what make a cable survive a van. Use stranded, ideally tinned, copper with a flexible insulation, and crimp with a proper tool rather than twisting and taping.</p></div>
+      </details>
+      <details class="faq"><summary>Does a 24V system halve the cable size?</summary>
+        <div class="faq-body"><p>Roughly. Doubling the voltage halves the current for the same power, and the drop is current times resistance, so the allowable circular mils halve too. A circuit that needed 4 AWG at 12 V is comfortable on 8 AWG at 24 V, which is exactly why trucks and larger boats run 24 V.</p></div>
+      </details>
+      <details class="faq"><summary>Can the negative cable be smaller than the positive?</summary>
+        <div class="faq-body"><p>No. The same current flows in both, so both need the same size. The one exception is a chassis return, where the vehicle body carries the current instead of a cable — that works on a steel monocoque, but the connection points have to be clean, tight and rated for the current, and a unibody car is not a guaranteed conductor.</p></div>
+      </details>
+      <details class="faq"><summary>Why does the calculator refuse to give a size for some inputs?</summary>
+        <div class="faq-body"><p>When even 4/0 cannot hold the drop, no cable you can buy fixes the circuit. The answer is a shorter run, a higher system voltage or a load that draws less. The page says so instead of printing a size for wire that does not exist.</p></div>
+      </details>
+
+      <h2>Before you cut cable</h2>
+      <p>Measure the route with a tape and add 10 percent for the bends you missed. Crimp lugs with the right die, heat-shrink the joint, and torque the terminal to the battery manufacturer's figure — a loose 4/0 terminal is worse than a tight 8 AWG one. Then check the drop with a meter under load: put the probes on the battery and on the load, and the difference is what this page predicted.</p>
+      <p class="small muted">Ampacities are NEC 310.16 at 75 °C for not more than three current-carrying conductors, with no derating for ambient temperature or bundling. A marine or automotive installation may follow ABYC E-11 or ISO 13297 instead, and those tables differ. This page is a design aid, not a substitute for the code or a licensed electrician.</p>
+
+      <div class="related">
+        <a href="/battery-runtime/"><strong>Battery runtime</strong><small>How long the pack behind that cable lasts</small></a>
+        <a href="/ev-vs-gas/"><strong>EV vs gas</strong><small>What the same kWh does on the road</small></a>
+        <a href="/generator-watts/"><strong>Generator wattage</strong><small>Sizing the supply at the other end</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-dcwire.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var D = window.DcWireCalc;
+
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts[0];
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out += '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+  function loadMode() {
+    var el = document.querySelector('input[name=loadMode]:checked');
+    return el ? el.value : 'amps';
+  }
+  function dropPct() {
+    var el = document.querySelector('input[name=drop]:checked');
+    return el ? Number(el.value) : 3;
+  }
+
+  function render() {
+    var mode = loadMode();
+    $('ampsField').hidden = mode !== 'amps';
+    $('wattsField').hidden = mode !== 'watts';
+
+    var r = D.compute({
+      voltage: $('voltage').value,
+      loadMode: mode,
+      current: $('current').value,
+      watts: $('watts').value,
+      powerFactor: $('powerFactor').value,
+      length: $('length').value,
+      lengthUnit: $('lengthUnit').value,
+      conductor: $('conductor').value,
+      maxDropPct: dropPct()
+    });
+
+    if (r.error) {
+      $('dcError').hidden = false;
+      $('dcError').textContent = r.error;
+      $('dcHero').textContent = '—';
+      $('dcSub').textContent = r.error;
+      $('awgTable').querySelector('tbody').innerHTML = '';
+      $('dcNotes').textContent = '';
+      $('dcFuseNote').textContent = '';
+      return;
+    }
+    $('dcError').hidden = true;
+
+    $('dcHero').textContent = r.awg + ' AWG';
+    $('dcSub').textContent = (r.conductor === 'al' ? 'Aluminium' : 'Copper') + ', ' +
+      fmt(r.mm2, r.mm2 < 10 ? 2 : 0) + ' mm² — ' + fmt(r.dropV, 2) + ' V drop (' + fmt(r.dropPct, 1) +
+      '%) over ' + fmt(r.roundTripFt, 0) + ' ft round trip at ' + fmt(r.amps, 1) + ' A';
+
+    $('kvVolts').innerHTML = fmt(r.voltsAtLoad, 2) + ' <small>V</small>';
+    $('kvDrop').innerHTML = fmt(r.dropV, 2) + ' <small>V</small>';
+    $('kvLoss').innerHTML = fmt(r.lossW, 1) + ' <small>W</small>';
+    $('kvFuse').innerHTML = fmt(r.fuse, r.fuse % 1 ? 1 : 0) + ' <small>A</small>';
+
+    var rows = r.table.map(function (s) {
+      var cls = s.isChosen ? ' class="is-active"' : '';
+      var dropCell = s.passesDrop ? 'ok-cell' : 'bad-cell';
+      return '<tr' + cls + '><td>' + s.awg + ' AWG</td><td>' + fmt(s.mm2, s.mm2 < 10 ? 2 : 0) + '</td>' +
+        '<td class="' + dropCell + '">' + fmt(s.dropV, 2) + ' V</td><td>' + fmt(s.dropPct, 1) + '%</td>' +
+        '<td>' + fmt(s.voltsAtLoad, 2) + ' V</td><td>' + (s.ampacity === null ? '—' : s.ampacity + ' A') + '</td></tr>';
+    }).join('');
+    $('awgTable').querySelector('tbody').innerHTML = rows;
+
+    $('dcFuseNote').innerHTML = '<strong>Fuse:</strong> ' + fmt(r.fuse, r.fuse % 1 ? 1 : 0) + ' A at the battery end (' +
+      fmt(r.amps, 1) + ' A × 1.25 = ' + fmt(r.fuseNeeded, 1) + ' A, rounded up to the next standard size). ' +
+      (r.ampacity ? 'That cable carries ' + r.ampacity + ' A, ' + (r.fuseOk ? 'so the fuse protects it.' : 'which is less than the fuse — go up a size.') : '');
+
+    $('dcNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
+  }
+
+  ['current', 'watts', 'powerFactor', 'length', 'lengthUnit', 'voltage', 'conductor'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('input[name=loadMode], input[name=drop]').forEach(function (el) {
+    el.addEventListener('change', render);
+  });
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261127b"></script>
+</body>
+</html>

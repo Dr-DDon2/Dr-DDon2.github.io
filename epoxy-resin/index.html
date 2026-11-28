@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<title>Epoxy Resin Calculator — Volume, Hardener Ratio &amp; Cost per Pour</title>
+<meta name="description" content="Free epoxy calculator: table, mould or flood-coat volume in fl oz, ml, litres and gallons, split into Part A and Part B for a 1:1, 2:1, 3:1 or custom ratio by volume or by weight, with grams on the scale and kits to buy.">
+<link rel="canonical" href="https://dr-ddon2.github.io/epoxy-resin/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Epoxy Resin Calculator — Volume, Hardener Ratio &amp; Cost per Pour">
+<meta property="og:description" content="How much epoxy a tabletop, mould or flood coat needs, split into resin and hardener exactly the way the label states the ratio.">
+<meta property="og:url" content="https://dr-ddon2.github.io/epoxy-resin/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Epoxy Resin Volume and Mix Ratio Calculator","url":"https://dr-ddon2.github.io/epoxy-resin/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate epoxy volume for a tabletop, mould or coating, split it into Part A and Part B by volume or by weight, and work out how many kits to buy."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much epoxy do I need for a 24 by 12 inch tabletop?","acceptedAnswer":{"@type":"Answer","text":"At 1/8 in deep, 24 by 12 in is 36 cubic inches, which is 590 ml or 20 fl oz before any allowance. Add 10 percent for the cup and the edges and it is 21.9 fl oz, which is 10.97 fl oz of resin and 10.97 of hardener at 1:1 by volume."}},
+{"@type":"Question","name":"Is 1:1 epoxy by volume the same as 1:1 by weight?","acceptedAnswer":{"@type":"Answer","text":"No, and the difference is large. If the resin is 1.10 g/ml and the hardener 0.98 g/ml, equal volumes weigh 1.10 and 0.98 — so a 1:1 volume mix is about 100:89 by weight. Weighing equal parts of both gives about 12 percent too much hardener for a 1:1 volume product."}},
+{"@type":"Question","name":"How many ml is 1 fl oz of epoxy?","acceptedAnswer":{"@type":"Answer","text":"29.574 ml. A 16 fl oz kit is 473 ml, and a gallon of mixed epoxy is 3,785 ml or about 231 cubic inches. Epoxy is usually sold in fl oz in the US and in ml or litres everywhere else, and the two never line up neatly."}},
+{"@type":"Question","name":"Can I pour epoxy thicker than 1/4 inch at once?","acceptedAnswer":{"@type":"Answer","text":"Only with a deep-pour resin. Coating and tabletop resins cure exothermically and a thick layer overheats, cracks and yellows; most cap a single pour at 1/8 to 1/2 in. Deep-pour casting resins are formulated for 1 to 2 in layers, and the label on the kit states the limit."}},
+{"@type":"Question","name":"Why is my epoxy still tacky after two days?","acceptedAnswer":{"@type":"Answer","text":"Almost always an off-ratio mix, cold room or unmixed resin at the bottom of the cup. Too little hardener leaves unreacted resin; too much leaves unreacted hardener. Both stay tacky. Warm the room to 70 to 75 F and measure the parts separately rather than eyeballing the cup."}},
+{"@type":"Question","name":"How much extra epoxy should I mix?","acceptedAnswer":{"@type":"Answer","text":"10 percent for a flood coat on a flat surface, 15 to 20 percent for a mould or anything with edges, and more for porous wood, which drinks the first coat. Leftover mixed resin cannot be stored, so the allowance is cheaper than a second pour that does not match."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/">DC wire gauge</a>
+          <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/" aria-current="page">Epoxy resin mix</a>
+          <a href="/sprayer-mix/">Sprayer tank mix</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Epoxy resin calculator</nav>
+      <h1>Epoxy Resin Volume &amp; Hardener Mix Calculator</h1>
+      <p>Epoxy fails in one of two ways: too little of it, so the flood coat starves and the wood shows through, or the wrong ratio, so the batch stays tacky for a week. Both come from guessing volume and guessing the split. This page turns the piece into cubic inches, millilitres and fluid ounces, then divides the batch into Part A and Part B the way your label states the ratio — by volume or by weight, because those are not the same numbers.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="epoxy-input-h">
+        <h2 id="epoxy-input-h">The pour</h2>
+        <div class="field">
+          <label>Shape</label>
+          <div class="segmented">
+            <label><input type="radio" name="shape" value="rect" checked><span>Rectangle</span></label>
+            <label><input type="radio" name="shape" value="round"><span>Round</span></label>
+            <label><input type="radio" name="shape" value="area"><span>Known area</span></label>
+          </div>
+        </div>
+
+        <div id="rectBox">
+          <div class="row">
+            <div class="field">
+              <label for="length">Length</label>
+              <input id="length" type="number" inputmode="decimal" min="0" step="0.5" value="24">
+            </div>
+            <div class="field">
+              <label for="width">Width</label>
+              <input id="width" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+            </div>
+          </div>
+        </div>
+
+        <div id="roundBox" hidden>
+          <div class="field">
+            <label for="diameter">Diameter</label>
+            <input id="diameter" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+          </div>
+        </div>
+
+        <div id="areaInputBox" hidden>
+          <div class="field">
+            <label for="areaValue">Surface area</label>
+            <div class="input-group">
+              <input id="areaValue" type="number" inputmode="decimal" min="0" step="1" value="288">
+              <select id="areaUnit">
+                <option value="sqin" selected>sq in</option>
+                <option value="sqft">sq ft</option>
+                <option value="sqcm">cm²</option>
+                <option value="sqm">m²</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="dimUnit">Dimension unit</label>
+            <select id="dimUnit">
+              <option value="in" selected>Inches</option>
+              <option value="ft">Feet</option>
+              <option value="cm">Centimetres</option>
+              <option value="m">Metres</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="depth">Pour depth</label>
+            <div class="input-group">
+              <input id="depth" type="number" inputmode="decimal" min="0" step="0.0625" value="0.125">
+              <select id="depthUnit">
+                <option value="in" selected>in</option>
+                <option value="mm">mm</option>
+                <option value="cm">cm</option>
+              </select>
+            </div>
+            <p class="hint">1/8 in = 0.125. A flood coat is 1/16 to 1/8 in; a casting mould is usually 1/4 in or more.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="wastePct">Extra for the cup, drips and edges</label>
+          <div class="input-group">
+            <input id="wastePct" type="number" inputmode="decimal" min="0" max="100" step="5" value="10">
+            <select aria-label="Unit" disabled><option>%</option></select>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">The mix ratio</h2>
+        <div class="field">
+          <label for="ratioPreset">Ratio on the label</label>
+          <select id="ratioPreset">
+            <option value="1:1" selected>1 : 1 — art and tabletop resin</option>
+            <option value="2:1">2 : 1 — deep pour casting</option>
+            <option value="3:1">3 : 1 — deep pour, thicker</option>
+            <option value="4:1">4 : 1</option>
+            <option value="5:1">5 : 1 — laminating and marine</option>
+            <option value="custom">Custom (for example 100 : 45)</option>
+          </select>
+        </div>
+        <div class="row" id="customRatioBox" hidden>
+          <div class="field">
+            <label for="ratioA">Part A (resin)</label>
+            <input id="ratioA" type="number" inputmode="decimal" min="0" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="ratioB">Part B (hardener)</label>
+            <input id="ratioB" type="number" inputmode="decimal" min="0" step="1" value="45">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>How does the label state it?</label>
+          <div class="segmented">
+            <label><input type="radio" name="basis" value="volume" checked><span>By volume</span></label>
+            <label><input type="radio" name="basis" value="weight"><span>By weight</span></label>
+          </div>
+        </div>
+
+        <details class="advanced">
+          <summary>Densities (needed to switch between cups and a scale)</summary>
+          <div class="adv-body">
+            <div class="row">
+              <div class="field">
+                <label for="densityA">Part A density</label>
+                <div class="input-group">
+                  <input id="densityA" type="number" inputmode="decimal" min="0.5" max="2" step="0.01" value="1.10">
+                  <select aria-label="Unit" disabled><option>g/ml</option></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="densityB">Part B density</label>
+                <div class="input-group">
+                  <input id="densityB" type="number" inputmode="decimal" min="0.5" max="2" step="0.01" value="0.98">
+                  <select aria-label="Unit" disabled><option>g/ml</option></select>
+                </div>
+              </div>
+            </div>
+            <p class="hint">From the technical data sheet: “specific gravity” and “density in g/ml” are the same number. If the sheet gives lb/gal, divide by 8.345.</p>
+          </div>
+        </details>
+
+        <h2 style="margin-top:22px">Buying it</h2>
+        <div class="row">
+          <div class="field">
+            <label for="kitVolume">Kit size</label>
+            <div class="input-group">
+              <input id="kitVolume" type="number" inputmode="decimal" min="0" step="0.1" value="1">
+              <select id="kitUnit">
+                <option value="gal" selected>gal</option>
+                <option value="qt">qt</option>
+                <option value="l">L</option>
+                <option value="floz">fl oz</option>
+                <option value="ml">ml</option>
+              </select>
+            </div>
+            <p class="hint">Kits are quoted as the total of both parts, not per part.</p>
+          </div>
+          <div class="field">
+            <label for="kitPrice">Price per kit</label>
+            <div class="input-group">
+              <input id="kitPrice" type="number" inputmode="decimal" min="0" step="1" value="0">
+              <select aria-label="Unit" disabled><option>$</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Measure the parts separately.</strong> Pour Part A to its mark, then Part B into a second cup to its mark, then combine. Pouring hardener into resin until the level looks right is how a batch ends up at 1:1.4 and sticky.
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="epoxy-result-h">
+        <span class="label" id="epoxy-result-h">Total to mix</span>
+        <div class="big-number" id="epoxyHero">—</div>
+        <div class="big-sub" id="epoxySub">Enter the piece to begin</div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Part A (resin)</div><div class="k-value" id="kvA">— <small>fl oz</small></div></div>
+          <div class="kpi"><div class="k-label">Part B (hardener)</div><div class="k-value" id="kvB">— <small>fl oz</small></div></div>
+          <div class="kpi"><div class="k-label">Batch weight</div><div class="k-value" id="kvGrams">— <small>g</small></div></div>
+          <div class="kpi"><div class="k-label">Kits to buy</div><div class="k-value" id="kvKits">— <small>kits</small></div></div>
+        </div>
+
+        <h2 style="margin-top:22px">The batch in every unit</h2>
+        <div class="breakdown" id="epoxyRows"></div>
+
+        <h2 style="margin-top:22px">On the scale, part by part</h2>
+        <div style="overflow-x:auto">
+          <table class="data" id="epoxyTable">
+            <thead><tr><th>Component</th><th>Volume</th><th>Weight</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="note" id="epoxyNotes"></div>
+        <div class="note" id="epoxyError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator answers</h2>
+      <p>A resin pour is a volume problem with a ratio problem hiding inside it. The volume part is school geometry: length times width times depth, plus the allowance for what stays in the cup. The ratio part is where most failed pours come from, because the number on the label is stated either by volume or by weight and the two are not interchangeable.</p>
+      <p>This page computes the volume from the piece you are pouring, converts it into every unit the shop sells in — cubic inches, millilitres, fluid ounces, cups, litres, gallons — then splits it into Part A and Part B according to your label, and shows the same batch in grams so a scale user and a cup user both get the right answer. If you buy kits, it tells you how many.</p>
+
+      <h2>Volume: the geometry, then the allowance</h2>
+      <div class="formula">rectangle      volume = L × W × depth
+round          volume = π × D² ÷ 4 × depth
+unit bridge    1 cu in = 16.387 ml
+               1 fl oz = 29.574 ml
+               1 US gal = 3,785 ml = 231 cu in
+               1 ml = 1 cm³ = 1 gram of water
+
+batch = volume × (1 + allowance)</div>
+      <p>The one number worth remembering is that a cubic inch is 16.4 ml, and a fluid ounce is 29.6 ml. So a 24 by 12 in tabletop at 1/8 in is 36 cubic inches, which is 590 ml, which is 20 fl oz — and that is exactly the quantity most tabletop kits are sold in, which is not a coincidence.</p>
+      <p>The allowance is not padding. Mixed epoxy left in the mixing cup, coating the stirring stick, and flowing over the edge of a mould never reaches the piece. Ten percent covers a flat flood coat; 15 to 20 percent is right for a mould with walls and corners. Porous wood is its own case: a first seal coat soaks in and the flood coat on top needs a different calculation, which is why the second pour is usually measured after the first has cured.</p>
+
+      <h2>Ratio: the part everyone gets wrong</h2>
+      <p>Epoxy is two chemicals that react, and the ratio is the stoichiometry of that reaction — the exact amount of hardener that will pair with all of the resin. Too little and unreacted resin stays tacky; too much and the excess hardener plasticises the cured piece and it never gets hard. Neither is fixable after the pour, which is why the label's ratio is the one number you do not round.</p>
+      <p>The complication is that “1:1” can mean equal volumes or equal weights, and for epoxy those are different mixes. Resin is typically 1.05 to 1.20 g/ml and hardener is often 0.95 to 1.05 g/ml. At 1:1 by volume with 1.10 and 0.98, one fluid ounce of each weighs 1.10 × 29.6 = 32.6 g and 0.98 × 29.6 = 29.0 g — a weight ratio of about 100:89. Weigh equal parts of both and the batch is about 12 percent heavy on hardener. That is enough to keep a tabletop soft.</p>
+      <p>Going the other way is just as common. A casting resin labelled 100:45 by weight, measured in cups, is 100 ÷ 1.10 to 45 ÷ 0.95 parts by volume — roughly 91 to 47 — which is a different blend again. The calculator shows both directions in its notes so you can see how far apart they are for your numbers.</p>
+
+      <h2>Worked example: a river table</h2>
+      <div class="example">
+        <div class="ex-head">A 36 by 18 in walnut slab with a 10 in river</div>
+        <p>The river is 36 in long, 10 in wide and 2 in deep: 720 cubic inches, or 11,800 ml, or 399 fl oz, or 3.1 gallons. That is a deep pour, so it needs a casting resin at 2:1 by volume, poured in two 1 in layers to keep the exotherm down.</p>
+        <p>Per 1 in layer: 5,900 ml of mixed epoxy, which is 3,933 ml of Part A and 1,967 ml of Part B. In weight, with 1.10 and 0.98 g/ml, that is 4,326 g and 1,928 g. The kit plan matters here: 1 gallon kits of a 2:1 deep pour are sold as the total of both parts, so a 2 in river needs three of them, not six.</p>
+      </div>
+
+      <h2>Worked example: coasters and a small mould</h2>
+      <div class="example">
+        <div class="ex-head">Where the cup residue is the error</div>
+        <p>Six 4 in round coasters at 3/8 in deep: each is π × 2² × 0.375 = 4.71 cubic inches, so six are 28.3 cubic inches, 463 ml, 15.7 fl oz. Add 15 percent for the cup and the six pours and it is 18 fl oz, which at 1:1 by volume is 9 and 9.</p>
+        <p>Split six ways that is 3 fl oz per coaster, and 3 fl oz is a measuring cup with a 0.25 fl oz mark — comfortably accurate. The failure here is not the maths but the mixing: a 3 fl oz batch in a quart cup is a film on the bottom that the stick never reaches. Mix the full 18 fl oz in one cup and pour from it, or the resin in the corner stays unmixed and cures soft.</p>
+      </div>
+
+      <h2>Worked example: a floor or bar-top coating</h2>
+      <div class="example">
+        <div class="ex-head">Square feet, not square inches</div>
+        <p>A 200 sq ft bar top at 1/16 in: 200 sq ft is 28,800 sq in, times 0.0625 in is 1,800 cubic inches, so 29.5 litres or 7.8 gallons. That is a coating, not a casting, and coatings are usually specified by coverage per gallon rather than by depth — most are 100 to 160 sq ft per gallon at 10 mils.</p>
+        <p>The calculation here checks that: 29.5 litres over 18.6 m² is 1.6 mm, or 63 mils, which is a heavy build coat. If the product's chart says 120 sq ft per gallon, one coat of 200 sq ft is 1.7 gallons and the 7.8 gallon answer above is a much thicker pour than the product allows. Follow the coverage chart for a coating; use this page for a casting.</p>
+      </div>
+
+      <h2>The failures that look like maths but are not</h2>
+      <ul>
+        <li><strong>A cold room.</strong> Epoxy below about 65 °F cures slowly and unevenly; below 50 °F it may not cure at all. Warm the resin and the room, not the hardener alone.</li>
+        <li><strong>Unmixed resin at the bottom of the cup.</strong> The hardener is usually thinner and floats; the resin sits in the corner. Scrape the sides and the bottom twice, with a flat stick, for the full time on the label.</li>
+        <li><strong>A batch too big for the pot life.</strong> A 2 gallon pour in one container can exotherm and set in minutes. Split into smaller cups and pour in sequence.</li>
+        <li><strong>Pouring too deep.</strong> Coating resin above 1/4 to 1/2 in per layer overheats in the middle, cracks and yellows. Deep-pour resins are a different formulation, not a bigger bottle of the same thing.</li>
+        <li><strong>Measuring hardener by eye.</strong> At 1:1 the tolerance is about ±5 percent of the hardener. In a 4 fl oz batch that is 0.2 fl oz, which is a quarter of a tablespoon — visible in a cup, invisible by eye.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>How much epoxy for a 1 gallon kit?</summary>
+        <div class="faq-body"><p>A 1 gallon kit makes 1 gallon of mixed epoxy — 3,785 ml or 128 fl oz — because the kit is sold as the total of both parts. That is enough for about 300 sq in at 1/2 in, or 1,200 sq in at 1/8 in, before any allowance.</p></div>
+      </details>
+      <details class="faq"><summary>What is 1:1 epoxy in grams?</summary>
+        <div class="faq-body"><p>Only the label knows. If it says 1:1 by volume with densities of 1.10 and 0.98, 100 g of resin goes with 89 g of hardener. If it says 1:1 by weight, it is 100 g and 100 g. This is the single most expensive mistake in resin work, and the density fields on this page show you both answers for your product.</p></div>
+      </details>
+      <details class="faq"><summary>Can I add more hardener to make it cure faster?</summary>
+        <div class="faq-body"><p>No. More hardener does not speed the reaction — it leaves unreacted hardener in the cured plastic, which makes it soft, cloudy or tacky. Cure speed comes from room temperature and from the product's own pot life. If you need longer working time, use a slow hardener, not less of the fast one.</p></div>
+      </details>
+      <details class="faq"><summary>How do I stop bubbles in a pour?</summary>
+        <div class="faq-body"><p>Warm resin is thinner and releases bubbles faster; pour in a thin stream from height; and pass a heat gun or torch quickly over the surface after pouring. Deep pours trap bubbles that only a pressure pot or a vacuum chamber removes, which is why deep-pour resins are formulated to de-gas slowly.</p></div>
+      </details>
+      <details class="faq"><summary>Does the pigment count as part of the mix?</summary>
+        <div class="faq-body"><p>Usually not, and it should stay under about 5 to 10 percent of the batch by weight. Pigment paste that exceeds a few percent can throw off the stoichiometry and soften the cure. Measure pigment into Part A before adding Part B, so the ratio stays exact.</p></div>
+      </details>
+      <details class="faq"><summary>What if I mix more than I need?</summary>
+        <div class="faq-body"><p>Pour the spare into a shallow mould — a coaster, a pendant, a small blank — rather than leaving it in the cup. A deep cup of leftover epoxy can overheat and smoke. Mixed epoxy in an open cup has the shortest pot life of any configuration.</p></div>
+      </details>
+
+      <h2>Before you pour</h2>
+      <p>Write the numbers on the mould: total volume, Part A, Part B, and the time you started. A pour that goes wrong at hour three is much easier to diagnose with those four numbers in front of you. Lay down a drop sheet wider than you think — epoxy finds the edge of every tarp — and have the heat gun, the gloves and the levelling sticks already out before the first cup is mixed.</p>
+      <p class="small muted">Quantities are geometry plus the allowance you choose. Mix ratios, densities, maximum pour depth and pot life come from the product you buy; where the label and this page disagree, the label wins. Epoxy is a skin sensitiser — gloves and eye protection, and read the safety data sheet before the first pour.</p>
+
+      <div class="related">
+        <a href="/tile-grout/"><strong>Tile, thinset &amp; grout</strong><small>The other two-part mix in a renovation</small></a>
+        <a href="/3d-print-cost/"><strong>3D print cost</strong><small>What a printed mould or master really costs</small></a>
+        <a href="/concrete/"><strong>Concrete slab &amp; bags</strong><small>Volume into bags, with the waste allowance</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-epoxy.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var E = window.EpoxyCalc;
+
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts[0];
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out += '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+  function shape() {
+    var el = document.querySelector('input[name=shape]:checked');
+    return el ? el.value : 'rect';
+  }
+  function basis() {
+    var el = document.querySelector('input[name=basis]:checked');
+    return el ? el.value : 'volume';
+  }
+  function ratioParts() {
+    var preset = $('ratioPreset').value;
+    if (preset === 'custom') {
+      return { a: Number($('ratioA').value) || 0, b: Number($('ratioB').value) || 0 };
+    }
+    var parts = preset.split(':');
+    return { a: Number(parts[0]), b: Number(parts[1]) };
+  }
+
+  function render() {
+    var s = shape();
+    $('rectBox').hidden = s !== 'rect';
+    $('roundBox').hidden = s !== 'round';
+    $('areaInputBox').hidden = s !== 'area';
+    $('customRatioBox').hidden = $('ratioPreset').value !== 'custom';
+
+    var parts = ratioParts();
+    var r = E.compute({
+      shape: s,
+      dimUnit: $('dimUnit').value,
+      length: $('length').value,
+      width: $('width').value,
+      diameter: $('diameter').value,
+      area: $('areaValue').value,
+      areaUnit: $('areaUnit').value,
+      depth: $('depth').value,
+      depthUnit: $('depthUnit').value,
+      wastePct: $('wastePct').value,
+      ratioA: parts.a,
+      ratioB: parts.b,
+      basis: basis(),
+      densityA: $('densityA').value,
+      densityB: $('densityB').value,
+      kitVolume: $('kitVolume').value,
+      kitUnit: $('kitUnit').value,
+      kitPrice: $('kitPrice').value
+    });
+
+    if (r.error) {
+      $('epoxyError').hidden = false;
+      $('epoxyError').textContent = r.error;
+      $('epoxyHero').textContent = '—';
+      $('epoxySub').textContent = r.error;
+      $('epoxyRows').innerHTML = '';
+      $('epoxyTable').querySelector('tbody').innerHTML = '';
+      $('epoxyNotes').textContent = '';
+      return;
+    }
+    $('epoxyError').hidden = true;
+
+    $('epoxyHero').textContent = fmt(r.totalFlOz, 1) + ' fl oz';
+    $('epoxySub').textContent = fmt(r.totalMl, 0) + ' ml (' + fmt(r.totalL, 2) + ' L) — ' +
+      fmt(r.partA.flOz, 2) + ' + ' + fmt(r.partB.flOz, 2) + ' fl oz at ' + r.ratioA + ':' + r.ratioB +
+      ' by ' + r.basis + ', including ' + r.wastePct + '% extra';
+
+    $('kvA').innerHTML = fmt(r.partA.flOz, 2) + ' <small>fl oz</small>';
+    $('kvB').innerHTML = fmt(r.partB.flOz, 2) + ' <small>fl oz</small>';
+    $('kvGrams').innerHTML = fmt(r.totalGrams, 0) + ' <small>g</small>';
+    $('kvKits').innerHTML = r.kits > 0 ? r.kits + ' <small>kits</small>' : '—';
+
+    var rows = '';
+    rows += '<div class="breakdown-row"><span>Surface and depth</span><span class="v">' + fmt(r.areaSqIn, 0) + ' sq in × ' + fmt(r.depthIn, 3) + ' in</span></div>';
+    rows += '<div class="breakdown-row"><span>Volume before the allowance</span><span class="v">' + fmt(r.bareMl, 0) + ' ml</span></div>';
+    rows += '<div class="breakdown-row"><span>Total mixed epoxy</span><span class="v">' + fmt(r.totalMl, 0) + ' ml</span></div>';
+    rows += '<div class="breakdown-row"><span>In fluid ounces</span><span class="v">' + fmt(r.totalFlOz, 2) + ' fl oz</span></div>';
+    rows += '<div class="breakdown-row"><span>In cups (8 fl oz each)</span><span class="v">' + fmt(r.totalFlOz / 8, 2) + ' cups</span></div>';
+    rows += '<div class="breakdown-row"><span>In litres and gallons</span><span class="v">' + fmt(r.totalL, 2) + ' L · ' + fmt(r.totalGal, 3) + ' gal</span></div>';
+    rows += '<div class="breakdown-row"><span>In cubic inches</span><span class="v">' + fmt(r.totalCuIn, 1) + ' cu in</span></div>';
+    rows += '<div class="breakdown-row"><span>Batch weight</span><span class="v">' + fmt(r.totalGrams, 0) + ' g · ' + fmt(r.totalLb, 2) + ' lb</span></div>';
+    if (r.kits > 0) {
+      rows += '<div class="breakdown-row total"><span>' + r.kits + ' kit' + (r.kits > 1 ? 's' : '') + ' of ' + fmt(r.kitMl, 0) + ' ml</span><span class="v">' +
+        (r.kitPrice > 0 ? '$' + fmt(r.kitCost, 2) : '—') + '</span></div>';
+    }
+    $('epoxyRows').innerHTML = rows;
+
+    var tbody = '';
+    tbody += '<tr class="is-active"><td>Part A (resin)</td><td>' + fmt(r.partA.ml, 0) + ' ml · ' + fmt(r.partA.flOz, 2) + ' fl oz</td><td>' + fmt(r.partA.grams, 0) + ' g</td></tr>';
+    tbody += '<tr class="is-active"><td>Part B (hardener)</td><td>' + fmt(r.partB.ml, 0) + ' ml · ' + fmt(r.partB.flOz, 2) + ' fl oz</td><td>' + fmt(r.partB.grams, 0) + ' g</td></tr>';
+    tbody += '<tr><td>Total</td><td>' + fmt(r.totalMl, 0) + ' ml · ' + fmt(r.totalFlOz, 2) + ' fl oz</td><td>' + fmt(r.totalGrams, 0) + ' g</td></tr>';
+    $('epoxyTable').querySelector('tbody').innerHTML = tbody;
+
+    $('epoxyNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
+  }
+
+  document.querySelectorAll('input[name=shape], input[name=basis]').forEach(function (el) {
+    el.addEventListener('change', render);
+  });
+  ['length', 'width', 'diameter', 'areaValue', 'areaUnit', 'dimUnit', 'depth', 'depthUnit', 'wastePct',
+    'ratioPreset', 'ratioA', 'ratioB', 'densityA', 'densityB', 'kitVolume', 'kitUnit', 'kitPrice'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261127b"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+/* 12 V / 24 V / 48 V DC wire gauge, voltage drop and fuse sizing for vans,
+   RVs, boats, trailers and solar. Pure functions; usable in the browser
+   (window.DcWireCalc) and in Node. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.DcWireCalc = api;
+})(typeof window !== 'undefined' ? window : null, function () {
+  'use strict';
+
+  function num(v, dflt) {
+    if (v === null || v === undefined || v === '') return dflt === undefined ? 0 : dflt;
+    var n = Number(String(v).replace(/[,\s$%]/g, ''));
+    return isFinite(n) ? n : (dflt === undefined ? 0 : dflt);
+  }
+  function clampMin0(n) { return n < 0 ? 0 : n; }
+  function round(n, d) {
+    var p = Math.pow(10, d === undefined ? 2 : d);
+    return Math.round((n + Number.EPSILON) * p) / p;
+  }
+
+  var FT_PER_M = 3.280839895;
+
+  /* Resistivity in ohm per circular mil per foot, from NEC Chapter 9 Table 8
+     (uncoated conductors at 75 °C). At 20 °C copper is about 10.4, so these
+     numbers are the conservative end — the drop you will actually see on a
+     warm day. */
+  var RHO = { cu: 12.9, al: 21.2 };
+
+  /* Standard AWG sizes from 14 AWG up to 4/0, with circular mils, the metric
+     equivalent cross-section and the NEC 310.16 ampacity for not more than
+     three current-carrying conductors in a raceway or cable at 75 °C.
+     14 AWG is the smallest size NEC lists for a power circuit; smaller wire is
+     only appropriate for signal wiring. */
+  var SIZES = [
+    { awg: '14', cm: 4110, mm2: 2.08, ampCu: 15, ampAl: null },
+    { awg: '12', cm: 6530, mm2: 3.31, ampCu: 20, ampAl: null },
+    { awg: '10', cm: 10380, mm2: 5.26, ampCu: 30, ampAl: null },
+    { awg: '8', cm: 16510, mm2: 8.37, ampCu: 50, ampAl: 40 },
+    { awg: '6', cm: 26240, mm2: 13.3, ampCu: 65, ampAl: 50 },
+    { awg: '4', cm: 41740, mm2: 21.2, ampCu: 85, ampAl: 65 },
+    { awg: '3', cm: 52620, mm2: 26.7, ampCu: 100, ampAl: 75 },
+    { awg: '2', cm: 66360, mm2: 33.6, ampCu: 115, ampAl: 90 },
+    { awg: '1', cm: 83690, mm2: 42.4, ampCu: 130, ampAl: 100 },
+    { awg: '1/0', cm: 105600, mm2: 53.5, ampCu: 150, ampAl: 120 },
+    { awg: '2/0', cm: 133100, mm2: 67.4, ampCu: 175, ampAl: 135 },
+    { awg: '3/0', cm: 167800, mm2: 85.0, ampCu: 200, ampAl: 155 },
+    { awg: '4/0', cm: 211600, mm2: 107, ampCu: 230, ampAl: 180 }
+  ];
+
+  var FUSES = [1, 2, 3, 4, 5, 6, 7.5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90,
+    100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500];
+
+  function ampacityOf(size, conductor) {
+    if (conductor === 'al') return size.ampAl;
+    return size.ampCu;
+  }
+
+  function nextFuse(amps) {
+    for (var i = 0; i < FUSES.length; i++) {
+      if (FUSES[i] >= amps - 1e-9) return FUSES[i];
+    }
+    return FUSES[FUSES.length - 1];
+  }
+
+  /* Smallest standard size whose ampacity carries the load, or null when the
+     conductor type is not made small enough to matter. */
+  function sizeForAmpacity(amps, conductor) {
+    for (var i = 0; i < SIZES.length; i++) {
+      var a = ampacityOf(SIZES[i], conductor);
+      if (a !== null && a !== undefined && a >= amps) return SIZES[i];
+    }
+    return null;
+  }
+
+  /**
+   * compute(input)
+   *   voltage        system voltage (12, 24, 48 ...)
+   *   loadMode       'amps' | 'watts'
+   *   current        amps when loadMode is 'amps'
+   *   watts          watts when loadMode is 'watts'
+   *   powerFactor    only used with watts and a motor load (default 1)
+   *   length         one-way run length
+   *   lengthUnit     'ft' | 'm'
+   *   conductor      'cu' | 'al'
+   *   maxDropPct     allowed voltage drop, percent (1, 2, 3, 5, 10)
+   */
+  function compute(input) {
+    var i = input || {};
+    var voltage = num(i.voltage, 12);
+    var conductor = i.conductor === 'al' ? 'al' : 'cu';
+    var lengthUnit = i.lengthUnit === 'm' ? 'm' : 'ft';
+    var length = clampMin0(num(i.length));
+    var maxDropPct = clampMin0(num(i.maxDropPct, 3));
+    var loadMode = i.loadMode === 'watts' ? 'watts' : 'amps';
+    var pf = num(i.powerFactor, 1);
+    if (!(pf > 0) || pf > 1) pf = 1;
+
+    if (!(voltage > 0)) return { error: 'Enter the system voltage — 12 V, 24 V or 48 V for most vans, boats and solar systems.' };
+    if (!(length > 0)) return { error: 'Enter the one-way cable run in feet or metres. Measure the real route, not the straight line.' };
+    if (!(maxDropPct > 0) || maxDropPct > 50) return { error: 'The allowed voltage drop has to be between 0.1 and 50 percent. 3 percent is the usual target.' };
+
+    var amps;
+    if (loadMode === 'watts') {
+      var watts = clampMin0(num(i.watts));
+      if (!(watts > 0)) return { error: 'Enter the load in watts, or switch to amps and enter the current.' };
+      amps = watts / (voltage * pf);
+    } else {
+      amps = clampMin0(num(i.current));
+      if (!(amps > 0)) return { error: 'Enter the load current in amps — the number on the breaker, fuse or nameplate.' };
+    }
+
+    var lengthFt = lengthUnit === 'm' ? length * FT_PER_M : length;
+    var roundTripFt = lengthFt * 2;
+    var rho = RHO[conductor];
+    var maxDropV = voltage * maxDropPct / 100;
+
+    /* A = 2 rho I L / E, with L one-way: circular mils required for the drop. */
+    var cmRequired = rho * amps * roundTripFt / maxDropV;
+
+    var dropPicked = null;
+    for (var s = 0; s < SIZES.length; s++) {
+      if (SIZES[s].cm >= cmRequired) { dropPicked = SIZES[s]; break; }
+    }
+    var ampPicked = sizeForAmpacity(amps, conductor);
+
+    /* The answer is the larger of the two limits. When the drop asks for more
+       than 4/0 the run is simply too long for a low-voltage system. */
+    var chosen = dropPicked;
+    var limitedBy = 'voltage drop';
+    if (!chosen) {
+      chosen = SIZES[SIZES.length - 1];
+      limitedBy = 'run length';
+    }
+    if (ampPicked && SIZES.indexOf(ampPicked) > SIZES.indexOf(chosen)) {
+      chosen = ampPicked;
+      limitedBy = 'ampacity';
+    }
+
+    var ampacity = ampacityOf(chosen, conductor);
+    var resistance = rho * roundTripFt / chosen.cm;      /* ohms over the run */
+    var dropV = amps * resistance;
+    var dropPct = dropV / voltage * 100;
+    var voltsAtLoad = voltage - dropV;
+    var lossW = amps * amps * resistance;
+    var fuseNeeded = amps * 1.25;
+    var fuse = nextFuse(fuseNeeded);
+    var fuseOk = ampacity === null || ampacity === undefined ? null : fuse <= ampacity;
+
+    var table = SIZES.map(function (size) {
+      var r = rho * roundTripFt / size.cm;
+      var d = amps * r;
+      var amp = ampacityOf(size, conductor);
+      return {
+        awg: size.awg,
+        mm2: size.mm2,
+        ampacity: amp,
+        dropV: d,
+        dropPct: d / voltage * 100,
+        voltsAtLoad: voltage - d,
+        lossW: amps * amps * r,
+        passesDrop: d <= maxDropV + 1e-9,
+        passesAmp: amp === null || amp === undefined ? false : amp >= amps,
+        isChosen: size.awg === chosen.awg
+      };
+    });
+
+    var notes = [];
+    if (limitedBy === 'ampacity') {
+      notes.push('Voltage drop alone would accept ' + (dropPicked ? dropPicked.awg + ' AWG' : 'more than 4/0') +
+        ', but ' + amps.toFixed(1) + ' A needs at least ' + chosen.awg + ' AWG for heat. The heavier wire wins.');
+    }
+    if (!dropPicked) {
+      notes.push('Even 4/0 cannot hold the drop under ' + maxDropPct + ' percent over ' + round(lengthFt, 1) +
+        ' ft at ' + amps.toFixed(1) + ' A. Shorten the run, raise the system voltage to 24 V or 48 V, or move the load closer to the battery.');
+    }
+    if (conductor === 'al') {
+      notes.push('Aluminium needs roughly 60 percent more cross-section than copper for the same drop, and it needs terminals rated for aluminium. On a boat or a van, tinned copper is the usual choice.');
+    }
+    if (fuseOk === false) {
+      notes.push('A ' + fuse + ' A fuse is larger than this cable can carry (' + ampacity + ' A). Use ' + chosen.awg + ' AWG or a smaller fuse.');
+    }
+    if (maxDropPct >= 10) {
+      notes.push('A 10 percent drop takes a 12 V battery to 10.8 V at the load, which is a flat battery. Keep lighting and electronics under 3 percent and run motors on their own circuit.');
+    }
+    if (amps > voltage * 0.5 && voltage <= 12) {
+      notes.push('Above about ' + round(voltage * 0.5, 0) + ' A on a 12 V system, cable and fuse sizes grow fast. That is the argument for a 24 V or 48 V pack once loads pass a kilowatt or two.');
+    }
+    notes.push('Fuse at the battery end of the positive cable, sized at 125 percent of the load and never above the cable ampacity. Ampacity here is NEC 310.16 at 75 °C with up to three conductors; an engine bay, a bundle of cables or a hot roof runs hotter, so derate.');
+
+    return {
+      voltage: voltage,
+      amps: amps,
+      watts: amps * voltage * pf,
+      powerFactor: pf,
+      lengthFt: lengthFt,
+      roundTripFt: roundTripFt,
+      conductor: conductor,
+      maxDropPct: maxDropPct,
+      maxDropV: maxDropV,
+      cmRequired: cmRequired,
+      awg: chosen.awg,
+      awgIndex: SIZES.indexOf(chosen),
+      mm2: chosen.mm2,
+      limitedBy: limitedBy,
+      dropPickedAwg: dropPicked ? dropPicked.awg : null,
+      ampPickedAwg: ampPicked ? ampPicked.awg : null,
+      ampacity: ampacity,
+      resistance: resistance,
+      dropV: dropV,
+      dropPct: dropPct,
+      voltsAtLoad: voltsAtLoad,
+      lossW: lossW,
+      lossPct: lossW / (voltage * amps) * 100,
+      fuseNeeded: fuseNeeded,
+      fuse: fuse,
+      fuseOk: fuseOk,
+      table: table,
+      notes: notes,
+      round: round
+    };
+  }
+
+  return { compute: compute, SIZES: SIZES, RHO: RHO, FUSES: FUSES, round: round };
+});

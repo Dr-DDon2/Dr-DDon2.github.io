@@ -3,7 +3,7 @@
 'use strict';
 
 function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan,
-                Generator, Towing, Aquarium, Pool) {
+                Generator, Towing, Aquarium, Pool, DcWire, Epoxy, Tile, Sprayer) {
   var pass = 0;
   var fails = [];
 
@@ -996,6 +996,257 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
     ta: { current: 100, target: 100 }
   });
   near('P10 soda ash for 0.4 pH', p10.ph.up.sodaOz, 12, 0.05);
+
+  /* ---------------- 17. 12V/24V DC wire gauge ---------------- */
+  var w1 = DcWire.compute({
+    voltage: 12, loadMode: 'amps', current: 10, length: 15, lengthUnit: 'ft',
+    conductor: 'cu', maxDropPct: 3
+  });
+  near('W1 round-trip feet', w1.roundTripFt, 30, 0.001);
+  near('W1 circular mils required', w1.cmRequired, 10750, 0.5);
+  eq('W1 gauge', w1.awg, '8');
+  near('W1 drop volts', w1.dropV, 0.234404, 0.0001);
+  near('W1 drop percent', w1.dropPct, 1.95337, 0.001);
+  near('W1 volts at load', w1.voltsAtLoad, 11.7656, 0.0005);
+  near('W1 power lost', w1.lossW, 2.34404, 0.001);
+  eq('W1 limited by', w1.limitedBy, 'voltage drop');
+  near('W1 fuse needed', w1.fuseNeeded, 12.5, 0.001);
+  eq('W1 fuse', w1.fuse, 15);
+  eq('W1 fuse protects the cable', w1.fuseOk, true);
+  eq('W1 ampacity', w1.ampacity, 50);
+  near('W1 mm2', w1.mm2, 8.37, 0.001);
+  eq('W1 table has every size', w1.table.length, 13);
+  eq('W1 table marks the chosen size', w1.table.filter(function (s) { return s.isChosen; })[0].awg, '8');
+  eq('W1 10 AWG shown as failing the drop', w1.table.filter(function (s) { return s.awg === '10'; })[0].passesDrop, false);
+
+  var w2 = DcWire.compute({
+    voltage: 24, loadMode: 'watts', watts: 600, powerFactor: 1, length: 30, lengthUnit: 'ft',
+    conductor: 'cu', maxDropPct: 2
+  });
+  near('W2 amps from watts', w2.amps, 25, 0.001);
+  near('W2 allowed drop volts', w2.maxDropV, 0.48, 0.0001);
+  eq('W2 gauge', w2.awg, '4');
+  near('W2 drop volts', w2.dropV, 0.46356, 0.0005);
+
+  var w3 = DcWire.compute({
+    voltage: 12, loadMode: 'amps', current: 150, length: 3, lengthUnit: 'ft',
+    conductor: 'cu', maxDropPct: 3
+  });
+  eq('W3 ampacity sets the size', w3.limitedBy, 'ampacity');
+  eq('W3 gauge', w3.awg, '1/0');
+  eq('W3 drop-only size was smaller', w3.dropPickedAwg, '4');
+  near('W3 drop volts', w3.dropV, 0.109943, 0.0005);
+  eq('W3 fuse too big for the cable is flagged', w3.fuseOk, false);
+
+  var w4 = DcWire.compute({
+    voltage: 12, loadMode: 'amps', current: 10, length: 5, lengthUnit: 'm',
+    conductor: 'cu', maxDropPct: 3
+  });
+  near('W4 metres to feet', w4.lengthFt, 16.4042, 0.001);
+  eq('W4 gauge', w4.awg, '8');
+
+  var w5 = DcWire.compute({
+    voltage: 12, loadMode: 'amps', current: 20, length: 10, lengthUnit: 'ft',
+    conductor: 'al', maxDropPct: 3
+  });
+  eq('W5 aluminium needs a bigger size', w5.awg, '6');
+  eq('W5 aluminium ampacity', w5.ampacity, 50);
+
+  var w6 = DcWire.compute({
+    voltage: 12, loadMode: 'amps', current: 10, length: 15, lengthUnit: 'ft',
+    conductor: 'cu', maxDropPct: 1
+  });
+  eq('W6 tighter drop asks for more copper', w6.awg, '4');
+
+  ok('W7 rejects a zero run', !!DcWire.compute({ voltage: 12, current: 5, length: 0, maxDropPct: 3 }).error);
+  ok('W8 rejects a zero load', !!DcWire.compute({ voltage: 12, current: 0, length: 10, maxDropPct: 3 }).error);
+  ok('W9 rejects a zero voltage', !!DcWire.compute({ voltage: 0, current: 5, length: 10, maxDropPct: 3 }).error);
+  ok('W10 rejects a silly drop limit', !!DcWire.compute({ voltage: 12, current: 5, length: 10, maxDropPct: 80 }).error);
+  ok('W11 rejects zero watts', !!DcWire.compute({ voltage: 12, loadMode: 'watts', watts: 0, length: 10, maxDropPct: 3 }).error);
+
+  var w12 = DcWire.compute({
+    voltage: 12, loadMode: 'amps', current: 200, length: 40, lengthUnit: 'ft',
+    conductor: 'cu', maxDropPct: 1
+  });
+  eq('W12 impossible run is called out', w12.limitedBy, 'run length');
+  ok('W12 impossible run still reports the largest cable', w12.awg === '4/0' && w12.dropPct > 1);
+
+  /* ---------------- 18. Epoxy resin volume and mix ---------------- */
+  var e1 = Epoxy.compute({
+    shape: 'rect', dimUnit: 'in', length: 24, width: 12, depth: 0.125, depthUnit: 'in',
+    wastePct: 10, ratioA: 1, ratioB: 1, basis: 'volume', kitVolume: 1, kitUnit: 'gal', kitPrice: 60
+  });
+  near('E1 area sq in', e1.areaSqIn, 288, 0.001);
+  near('E1 bare millilitres', e1.bareMl, 589.934, 0.01);
+  near('E1 total millilitres', e1.totalMl, 648.928, 0.01);
+  near('E1 total fluid ounces', e1.totalFlOz, 21.9429, 0.0005);
+  near('E1 part A fluid ounces', e1.partA.flOz, 10.9714, 0.0005);
+  near('E1 part A millilitres', e1.partA.ml, 324.464, 0.01);
+  near('E1 part A grams', e1.partA.grams, 356.91, 0.05);
+  near('E1 total grams', e1.totalGrams, 674.88, 0.1);
+  near('E1 gallons', e1.totalGal, 0.17143, 0.00001);
+  near('E1 weight ratio for a volume 1:1', e1.weightRatio, 1.12245, 0.0001);
+  eq('E1 one kit covers it', e1.kits, 1);
+  near('E1 kit cost', e1.kitCost, 60, 0.001);
+
+  var e2 = Epoxy.compute({
+    shape: 'round', dimUnit: 'in', diameter: 12, depth: 0.375, depthUnit: 'in',
+    wastePct: 15, ratioA: 2, ratioB: 1, basis: 'volume'
+  });
+  near('E2 total millilitres', e2.totalMl, 799.27, 0.5);
+  near('E2 part A millilitres', e2.partA.ml, 532.85, 0.5);
+  near('E2 part B millilitres', e2.partB.ml, 266.42, 0.5);
+  near('E2 part A fluid ounces', e2.partA.flOz, 18.018, 0.01);
+
+  var e3 = Epoxy.compute({
+    shape: 'rect', dimUnit: 'in', length: 10, width: 10, depth: 0.25, depthUnit: 'in',
+    wastePct: 0, ratioA: 100, ratioB: 45, basis: 'weight', densityA: 1.10, densityB: 0.98
+  });
+  near('E3 volume still exact', e3.totalMl, 409.676, 0.05);
+  near('E3 blended density', e3.blendedDensity, 1.06276, 0.0005);
+  near('E3 total weight', e3.totalGrams, 435.42, 0.1);
+  near('E3 part A grams', e3.partA.grams, 300.29, 0.1);
+  near('E3 part B grams', e3.partB.grams, 135.13, 0.1);
+  near('E3 part A volume from its density', e3.partA.ml, 272.99, 0.1);
+  near('E3 part B volume from its density', e3.partB.ml, 137.89, 0.1);
+
+  var e4 = Epoxy.compute({
+    shape: 'area', area: 200, areaUnit: 'sqft', depth: 0.0625, depthUnit: 'in',
+    wastePct: 0, ratioA: 1, ratioB: 1, basis: 'volume'
+  });
+  near('E4 litres for 200 sq ft', e4.totalL, 29.4967, 0.01);
+  near('E4 gallons', e4.totalGal, 7.7922, 0.005);
+
+  var e5 = Epoxy.compute({
+    shape: 'rect', dimUnit: 'in', length: 24, width: 12, depth: 0.125, depthUnit: 'in',
+    wastePct: 10, ratioA: 1, ratioB: 1, basis: 'volume', kitVolume: 100, kitUnit: 'ml', kitPrice: 5
+  });
+  eq('E5 small kits round up', e5.kits, 7);
+  near('E5 small kit cost', e5.kitCost, 35, 0.001);
+
+  var e6 = Epoxy.compute({
+    shape: 'rect', dimUnit: 'cm', length: 30, width: 20, depth: 5, depthUnit: 'mm',
+    wastePct: 0, ratioA: 1, ratioB: 1, basis: 'volume', densityA: 1, densityB: 1
+  });
+  near('E6 cm and mm to millilitres', e6.totalMl, 300, 0.001);
+  near('E6 equal densities give a 1:1 weight ratio', e6.weightRatio, 1, 0.0001);
+
+  ok('E7 rejects zero depth', !!Epoxy.compute({ shape: 'rect', length: 10, width: 10, depth: 0, depthUnit: 'in', ratioA: 1, ratioB: 1 }).error);
+  ok('E8 rejects a zero ratio part', !!Epoxy.compute({ shape: 'rect', length: 10, width: 10, depth: 0.1, depthUnit: 'in', ratioA: 0, ratioB: 1 }).error);
+  ok('E9 rejects a zero length', !!Epoxy.compute({ shape: 'rect', length: 0, width: 10, depth: 0.1, depthUnit: 'in', ratioA: 1, ratioB: 1 }).error);
+
+  /* ---------------- 19. Tile, thinset and grout ---------------- */
+  var t1 = Tile.compute({
+    mode: 'dims', dimUnit: 'ft', length: 10, width: 12, layout: 'straight',
+    tileW: 12, tileH: 12, tileUnit: 'in', tilesPerBox: 15, boxPrice: 30,
+    joint: 0.125, jointUnit: 'in', thickness: 0.375, thickUnit: 'in',
+    notch: 'q14', thinsetBagLb: 50, thinsetPrice: 18, groutBagLb: 10, groutPrice: 15
+  });
+  near('T1 area', t1.areaSqFt, 120, 0.001);
+  near('T1 waste is 10 percent', t1.buySqFt, 132, 0.001);
+  eq('T1 tiles', t1.tiles, 132);
+  eq('T1 boxes', t1.boxes, 9);
+  near('T1 box coverage', t1.boxCoverageSqFt, 15, 0.001);
+  near('T1 tiles per sq ft', t1.tilesPerSqFt, 1, 0.0001);
+  near('T1 thinset pounds', t1.thinsetLb, 109.56, 0.01);
+  eq('T1 thinset bags', t1.thinsetBags, 3);
+  near('T1 grout pounds per sq ft', t1.groutLbPerSqFt, 0.0651042, 0.00001);
+  near('T1 grout pounds', t1.groutLb, 8.59375, 0.001);
+  eq('T1 grout bags', t1.groutBags, 1);
+  near('T1 tile cost', t1.tileCost, 270, 0.001);
+  near('T1 total cost', t1.totalCost, 339, 0.001);
+
+  var t2 = Tile.compute({
+    mode: 'area', area: 100, areaUnit: 'm2', layout: 'diagonal',
+    tileW: 60, tileH: 60, tileUnit: 'cm', tilesPerBox: 4,
+    joint: 2, jointUnit: 'mm', thickness: 9, thickUnit: 'mm', notch: 'q38'
+  });
+  near('T2 area in sq ft', t2.areaSqFt, 1076.39, 0.05);
+  near('T2 diagonal waste is 15 percent', t2.wastePct, 15, 0.001);
+  eq('T2 tiles', t2.tiles, 320);
+  eq('T2 boxes', t2.boxes, 80);
+  near('T2 joint in mm', t2.jointMm, 2, 0.001);
+  near('T2 grout per sq ft', t2.groutLbPerSqFt, 0.019685, 0.0001);
+  near('T2 grout in kg per sq m', t2.groutLbPerSqFt * 10.7639 * 0.45359237, 0.0961, 0.001);
+
+  var t3 = Tile.compute({
+    mode: 'dims', dimUnit: 'ft', length: 5, width: 4, layout: 'custom', wastePct: 20,
+    tileW: 2, tileH: 2, tileUnit: 'in', tilesPerBox: 36,
+    joint: 0.125, jointUnit: 'in', thickness: 0.375, thickUnit: 'in', notch: 'custom', thinsetLbPerSqFt: 1.2
+  });
+  near('T3 custom waste', t3.wastePct, 20, 0.001);
+  near('T3 custom thinset coverage', t3.lbPerSqFt, 1.2, 0.001);
+  near('T3 mosaic grout per sq ft', t3.groutLbPerSqFt, 0.390625, 0.0001);
+  near('T3 mosaic grout is 6x the 12 inch figure', t3.groutLbPerSqFt / 0.0651042, 6, 0.05);
+
+  var t4 = Tile.compute({
+    mode: 'dims', dimUnit: 'ft', length: 10, width: 10, layout: 'straight',
+    tileW: 12, tileH: 24, tileUnit: 'in', tilesPerBox: 8, joint: 0.25, jointUnit: 'in',
+    thickness: 0.375, thickUnit: 'in', notch: 'q12'
+  });
+  near('T4 large format tiles', t4.tiles, 55, 0.001);
+  eq('T4 boxes', t4.boxes, 7);
+  near('T4 half-inch notch coverage', t4.lbPerSqFt, 1.43, 0.001);
+
+  var t5 = Tile.compute({
+    mode: 'dims', dimUnit: 'ft', length: 10, width: 10, tileW: 12, tileH: 12, tileUnit: 'in',
+    tilesPerBox: 10, joint: 0, jointUnit: 'in', thickness: 0.375, thickUnit: 'in', notch: 'q14'
+  });
+  eq('T5 no joint means no grout', t5.groutLb, 0);
+  eq('T5 no grout bags', t5.groutBags, 0);
+
+  ok('T6 rejects a zero area', !!Tile.compute({ mode: 'dims', length: 0, width: 5, tileW: 12, tileH: 12 }).error);
+  ok('T7 rejects a zero tile', !!Tile.compute({ mode: 'dims', length: 5, width: 5, tileW: 0, tileH: 12 }).error);
+  ok('T8 rejects an impossible joint', !!Tile.compute({ mode: 'dims', length: 5, width: 5, tileW: 12, tileH: 12, joint: 2, jointUnit: 'in' }).error);
+
+  /* ---------------- 20. Sprayer tank mix ---------------- */
+  var s1 = Sprayer.compute({
+    tankSize: 4, tankUnit: 'gal', mode: 'per1000', rate: 1.5, galPer1000: 1.5,
+    area: 10000, areaUnit: 'sqft'
+  });
+  near('S1 ounces per gallon', s1.ozPerGal, 1, 0.0001);
+  near('S1 concentrate per tank', s1.concentrateOz, 4, 0.0001);
+  near('S1 water per tank', s1.waterGal, 3.96875, 0.0001);
+  near('S1 coverage per tank', s1.coverageSqFt, 2666.667, 0.01);
+  eq('S1 tanks needed', s1.tanksNeeded, 4);
+  near('S1 gallons of mix for the job', s1.gallonsNeeded, 15, 0.001);
+  near('S1 total product', s1.totalConcentrateOz, 15, 0.001);
+  near('S1 last tank is part-full', s1.lastTankGal, 3, 0.001);
+  near('S1 last tank product', s1.lastTankConcentrateOz, 3, 0.001);
+  near('S1 spare mix if every tank is filled', s1.leftoverGal, 1, 0.001);
+
+  var s2 = Sprayer.compute({
+    tankSize: 25, tankUnit: 'gal', mode: 'perAcre', rate: 32, gpa: 20,
+    area: 0.25, areaUnit: 'ac'
+  });
+  near('S2 ounces per gallon', s2.ozPerGal, 1.6, 0.0001);
+  near('S2 concentrate per tank', s2.concentrateOz, 40, 0.0001);
+  near('S2 acres per tank', s2.coverageAcres, 1.25, 0.0001);
+  near('S2 area in sq ft', s2.areaSqFt, 10890, 0.001);
+  eq('S2 one tank covers the job', s2.tanksNeeded, 1);
+  near('S2 gallons needed', s2.gallonsNeeded, 5, 0.001);
+  near('S2 total product', s2.totalConcentrateOz, 8, 0.001);
+
+  var s3 = Sprayer.compute({ tankSize: 2, tankUnit: 'gal', mode: 'ratio', ratioX: 32 });
+  near('S3 1:32 ounces per gallon', s3.ozPerGal, 3.87879, 0.0001);
+  near('S3 concentrate in 2 gallons', s3.concentrateOz, 7.75758, 0.0001);
+  eq('S3 no area, no tank count', s3.tanksNeeded, null);
+
+  var s4 = Sprayer.compute({ tankSize: 5, tankUnit: 'l', mode: 'mlPerL', rate: 5 });
+  near('S4 millilitres per litre', s4.mlPerL, 5, 0.0001);
+  near('S4 concentrate in ml', s4.concentrateMl, 25, 0.01);
+  near('S4 tank in gallons', s4.tankGal, 1.32086, 0.0001);
+
+  var s5 = Sprayer.compute({
+    tankSize: 4, tankUnit: 'gal', mode: 'per1000', rate: 2, galPer1000: 1, area: 1, areaUnit: 'ha'
+  });
+  near('S5 hectares to sq ft', s5.areaSqFt, 107639.1, 0.5);
+  ok('S5 several tanks for a hectare', s5.tanksNeeded > 1);
+
+  ok('S6 rejects a zero rate', !!Sprayer.compute({ tankSize: 4, mode: 'perAcre', rate: 0, gpa: 20 }).error);
+  ok('S7 rejects a zero tank', !!Sprayer.compute({ tankSize: 0, mode: 'perAcre', rate: 32, gpa: 20 }).error);
+  ok('S8 rejects a zero GPA', !!Sprayer.compute({ tankSize: 4, mode: 'perAcre', rate: 32, gpa: 0 }).error);
+  ok('S9 rejects a mix that is mostly product', !!Sprayer.compute({ tankSize: 4, mode: 'perGallon', rate: 300 }).error);
 
   return { pass: pass, fails: fails };
 }

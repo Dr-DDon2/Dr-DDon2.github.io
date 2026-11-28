@@ -18,10 +18,14 @@ const Generator = require(path.join(ROOT, 'assets/js/calc-generator.js'));
 const Towing = require(path.join(ROOT, 'assets/js/calc-towing.js'));
 const Aquarium = require(path.join(ROOT, 'assets/js/calc-aquarium.js'));
 const Pool = require(path.join(ROOT, 'assets/js/calc-pool.js'));
+const DcWire = require(path.join(ROOT, 'assets/js/calc-dcwire.js'));
+const Epoxy = require(path.join(ROOT, 'assets/js/calc-epoxy.js'));
+const Tile = require(path.join(ROOT, 'assets/js/calc-tile.js'));
+const Sprayer = require(path.join(ROOT, 'assets/js/calc-sprayer.js'));
 const { runAll } = require('./cases.js');
 
 const r = runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan,
-  Generator, Towing, Aquarium, Pool);
+  Generator, Towing, Aquarium, Pool, DcWire, Epoxy, Tile, Sprayer);
 console.log(`PASS ${r.pass}  FAIL ${r.fails.length}`);
 if (r.fails.length) {
   r.fails.forEach(f => console.log('  x ' + f));

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<title>Tile Calculator — Tiles, Boxes, Thinset &amp; Grout for Any Floor or Wall</title>
+<meta name="description" content="Free tile calculator: area into tiles and full boxes with the right waste for straight, diagonal or herringbone layouts, plus thinset bags from your trowel notch and grout pounds from tile size, joint width and thickness.">
+<link rel="canonical" href="https://dr-ddon2.github.io/tile-grout/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tile Calculator — Tiles, Boxes, Thinset &amp; Grout">
+<meta property="og:description" content="Tile count, boxes, thinset bags and grout pounds for a floor or wall, from the tile size, joint and trowel you are actually using.">
+<meta property="og:url" content="https://dr-ddon2.github.io/tile-grout/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tile, Thinset & Grout Calculator","url":"https://dr-ddon2.github.io/tile-grout/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate tiles, boxes, thinset bags and grout from room size, tile size, joint width, tile thickness, waste allowance and trowel notch."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many tiles do I need for 100 square feet?","acceptedAnswer":{"@type":"Answer","text":"It depends on the tile. A 12 by 12 in tile covers 1 sq ft, so 100 sq ft needs 100 tiles plus 10 percent waste, which is 110. A 12 by 24 in tile covers 2 sq ft, so 50 tiles become 55. A 4 by 12 in subway covers 0.33 sq ft, so 300 tiles become 330."}},
+{"@type":"Question","name":"How much thinset do I need per square foot?","acceptedAnswer":{"@type":"Answer","text":"About 0.83 lb per sq ft with a 1/4 by 1/4 in trowel, 1.0 lb with a 1/4 by 3/8 in trowel and 1.43 lb with a 1/2 by 1/2 in trowel. Those are the coverage figures behind the 60, 50 and 35 sq ft per 50 lb bag printed on most modified thinset bags."}},
+{"@type":"Question","name":"How much grout do I need for 12 by 12 tile?","acceptedAnswer":{"@type":"Answer","text":"With a 1/8 in joint and a 3/8 in thick tile, about 0.065 lb per sq ft, so a 25 lb bag grouts roughly 350 sq ft. The same tile with a 1/4 in joint takes four times as much, about 0.13 lb per sq ft, because the joint volume grows with the joint width."}},
+{"@type":"Question","name":"How much extra tile should I buy?","acceptedAnswer":{"@type":"Answer","text":"10 percent for a straight lay, 15 percent for a diagonal and 20 percent for a herringbone. Add another 5 percent for a room with many corners, a plumbing wall or a lot of cuts, and buy the whole job from one batch because dye lots differ."}},
+{"@type":"Question","name":"How many bags of thinset for 100 square feet?","acceptedAnswer":{"@type":"Answer","text":"With a 1/4 by 1/4 in trowel, 100 sq ft needs about 83 lb, which is two 50 lb bags. With a 1/2 by 1/2 in trowel for large-format tile it needs about 143 lb, or three bags. Round up: an open bag keeps for months in a sealed bucket."}},
+{"@type":"Question","name":"Do I need to add waste to thinset and grout as well as tile?","acceptedAnswer":{"@type":"Answer","text":"Yes, about 10 percent. Thinset sticks to the bucket, the trowel and the mixing paddle, and grout is lost in the sponge and the joints you sponge too hard. The tile waste is a different number and should not be reused to estimate the powders."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/">DC wire gauge</a>
+          <a href="/tile-grout/" aria-current="page">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/">Epoxy resin mix</a>
+          <a href="/sprayer-mix/">Sprayer tank mix</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Tile calculator</nav>
+      <h1>Tile, Thinset &amp; Grout Calculator</h1>
+      <p>Three purchases decide whether a tiling job runs out of material on a Sunday afternoon: the tile, the thinset under it and the grout between it. Each is calculated differently — tile from area and pattern, thinset from the trowel notch, grout from the joint volume — so a single “coverage per bag” guess gets one of them wrong. This page does all three from the tile and joint you are actually using.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="tile-input-h">
+        <h2 id="tile-input-h">The surface</h2>
+        <div class="field">
+          <label>How do you want to give the area?</label>
+          <div class="segmented">
+            <label><input type="radio" name="areaMode" value="dims" checked><span>Measure it</span></label>
+            <label><input type="radio" name="areaMode" value="area"><span>I know the area</span></label>
+          </div>
+        </div>
+
+        <div id="dimsBox">
+          <div class="row">
+            <div class="field">
+              <label for="length">Length</label>
+              <input id="length" type="number" inputmode="decimal" min="0" step="0.5" value="10">
+            </div>
+            <div class="field">
+              <label for="width">Width</label>
+              <input id="width" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+            </div>
+          </div>
+          <div class="field">
+            <label for="dimUnit">Unit</label>
+            <select id="dimUnit">
+              <option value="ft" selected>Feet</option>
+              <option value="in">Inches</option>
+              <option value="m">Metres</option>
+              <option value="cm">Centimetres</option>
+            </select>
+            <p class="hint">Subtract the tub, the vanity or any area that stays untile: enter it separately and subtract, or measure the tiled strip only.</p>
+          </div>
+        </div>
+
+        <div id="areaBox" hidden>
+          <div class="field">
+            <label for="area">Area to tile</label>
+            <div class="input-group">
+              <input id="area" type="number" inputmode="decimal" min="0" step="1" value="120">
+              <select id="areaUnit">
+                <option value="sqft" selected>sq ft</option>
+                <option value="m2">m²</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="layout">Layout</label>
+            <select id="layout">
+              <option value="straight" selected>Straight lay (10% waste)</option>
+              <option value="offset">Brick / offset (10%)</option>
+              <option value="diagonal">Diagonal (15%)</option>
+              <option value="herringbone">Herringbone (20%)</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wastePct">Waste</label>
+            <div class="input-group">
+              <input id="wastePct" type="number" inputmode="decimal" min="0" max="60" step="1" value="10" disabled>
+              <select aria-label="Unit" disabled><option>%</option></select>
+            </div>
+            <p class="hint">Used only with a custom layout.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">The tile</h2>
+        <div class="row">
+          <div class="field">
+            <label for="tileW">Tile width</label>
+            <input id="tileW" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+          </div>
+          <div class="field">
+            <label for="tileH">Tile height</label>
+            <input id="tileH" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="tileUnit">Tile unit</label>
+            <select id="tileUnit">
+              <option value="in" selected>Inches</option>
+              <option value="cm">Centimetres</option>
+              <option value="mm">Millimetres</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="perBox">Tiles per box</label>
+            <input id="perBox" type="number" inputmode="numeric" min="1" step="1" value="15">
+          </div>
+        </div>
+        <div class="field">
+          <label for="boxPrice">Price per box</label>
+          <div class="input-group">
+            <input id="boxPrice" type="number" inputmode="decimal" min="0" step="1" value="0">
+            <select aria-label="Unit" disabled><option>$</option></select>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px">Joint and bed</h2>
+        <div class="row">
+          <div class="field">
+            <label for="joint">Joint width</label>
+            <div class="input-group">
+              <input id="joint" type="number" inputmode="decimal" min="0" step="0.5" value="3">
+              <select id="jointUnit">
+                <option value="mm" selected>mm</option>
+                <option value="in">in</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="thickness">Tile thickness</label>
+            <div class="input-group">
+              <input id="thickness" type="number" inputmode="decimal" min="0" step="0.5" value="9.5">
+              <select id="thickUnit">
+                <option value="mm" selected>mm</option>
+                <option value="in">in</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notch">Trowel notch</label>
+          <select id="notch">
+            <option value="v316">5/16 in V-notch — small tile and mosaic</option>
+            <option value="q14" selected>1/4 × 1/4 in square — tile up to 8 in</option>
+            <option value="q38">1/4 × 3/8 in square — tile 8 to 16 in</option>
+            <option value="q12">1/2 × 1/2 in square — large format</option>
+            <option value="custom">Custom coverage</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field" id="notchCustomField" hidden>
+            <label for="thinsetLbPerSqFt">Bag coverage</label>
+            <div class="input-group">
+              <input id="thinsetLbPerSqFt" type="number" inputmode="decimal" min="0" step="0.05" value="1">
+              <select aria-label="Unit" disabled><option>lb/sq ft</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="thinsetBagLb">Thinset bag</label>
+            <div class="input-group">
+              <input id="thinsetBagLb" type="number" inputmode="decimal" min="1" step="5" value="50">
+              <select aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="thinsetPrice">Price per bag</label>
+            <div class="input-group">
+              <input id="thinsetPrice" type="number" inputmode="decimal" min="0" step="1" value="0">
+              <select aria-label="Unit" disabled><option>$</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="groutBagLb">Grout bag</label>
+            <div class="input-group">
+              <input id="groutBagLb" type="number" inputmode="decimal" min="1" step="5" value="10">
+              <select aria-label="Unit" disabled><option>lb</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="groutPrice">Price per bag</label>
+            <div class="input-group">
+              <input id="groutPrice" type="number" inputmode="decimal" min="0" step="1" value="0">
+              <select aria-label="Unit" disabled><option>$</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="surplusPct">Extra on the powders</label>
+          <div class="input-group">
+            <input id="surplusPct" type="number" inputmode="decimal" min="0" max="50" step="1" value="10">
+            <select aria-label="Unit" disabled><option>%</option></select>
+          </div>
+          <p class="hint">Covers what sticks to the bucket, the trowel and the sponge.</p>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="tile-result-h">
+        <span class="label" id="tile-result-h">Tile to buy</span>
+        <div class="big-number" id="tileHero">—</div>
+        <div class="big-sub" id="tileSub">Enter your surface to begin</div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Tiles needed</div><div class="k-value" id="kvTiles">— <small>pcs</small></div></div>
+          <div class="kpi"><div class="k-label">Thinset</div><div class="k-value" id="kvThinset">— <small>bags</small></div></div>
+          <div class="kpi"><div class="k-label">Grout</div><div class="k-value" id="kvGrout">— <small>bags</small></div></div>
+          <div class="kpi"><div class="k-label">Total cost</div><div class="k-value" id="kvCost">— <small>$</small></div></div>
+        </div>
+
+        <h2 style="margin-top:22px">Shopping list</h2>
+        <div class="breakdown" id="tileRows"></div>
+
+        <h2 style="margin-top:22px">Grout by joint width</h2>
+        <div style="overflow-x:auto">
+          <table class="data" id="groutTable">
+            <thead><tr><th>Joint</th><th>lb / sq ft</th><th>For this area</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="note" id="tileNotes"></div>
+        <div class="note" id="tileError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator answers</h2>
+      <p>Tiling is one of the few trades where you can calculate the whole job from a tape measure and four numbers on the box, and almost nobody does. The hardware store's chart says a 50 lb bag of thinset covers 50 sq ft, which is true for one trowel size and one tile format and quietly wrong for every other. The tile count is usually right to within a box; the powders are where the estimate either leaves you driving back at 7 a.m. or with two bags of mortar curing in the garage.</p>
+      <p>This page works from the surface you are covering and the tile you have chosen. It counts tiles with the waste your layout actually consumes, rounds to whole boxes because tile is not sold by the piece, then calculates thinset from the notch on your trowel and grout from the joint volume your tile size and joint width create. Both powders are reported in pounds and kilograms, with the bag count for the bag you can buy.</p>
+
+      <h2>Tile count: area, tile size and the pattern</h2>
+      <p>The tile itself is the simple part. One tile covers its width times its height, so the count is area divided by tile area. A 12 by 12 in tile covers 1 sq ft; a 12 by 24 covers 2; a 4 by 12 subway covers a third. A 120 sq ft floor therefore needs 120 tiles, or 60, or 360 — the tile size does all the work.</p>
+      <p>Waste is the part people underestimate. A straight lay with square corners wastes 10 percent in cuts, breakage and the tile you drop. A diagonal lay puts a triangle of waste at every edge and every opening, which is why it takes 15 percent. Herringbone is worse again at 20 percent, because the pattern needs a cut at every border and right angles do not align with the tile. A small bathroom with a toilet, a vanity and a door opening can need another 5 percent on top of any of those, purely because the cuts are crowded into a small area.</p>
+      <p>Then round up to boxes and make sure every box came from one batch. Dye lots differ enough that a box bought a week later is visibly a different shade in daylight, and no amount of grout hides it.</p>
+
+      <h2>Thinset: the trowel decides, not the tile</h2>
+      <div class="formula">thinset (lb) = area (sq ft) × coverage (lb per sq ft) × (1 + surplus)
+
+coverage behind a 50 lb bag:
+  5/16 in V-notch      0.63 lb/sq ft   ≈ 80 sq ft
+  1/4 × 1/4 in square  0.83 lb/sq ft   ≈ 60 sq ft
+  1/4 × 3/8 in square  1.00 lb/sq ft   ≈ 50 sq ft
+  1/2 × 1/2 in square  1.43 lb/sq ft   ≈ 35 sq ft</div>
+      <p>The trowel leaves ridges of mortar, and the tile flattens them into a bed roughly half as thick as the notch is deep. A taller notch leaves more mortar, so the coverage falls. That is the whole mechanism, and it is why the same floor needs twice as much thinset with a 1/2 in trowel as with a 1/4 in one.</p>
+      <p>The notch also has to match the tile. A 1/4 by 1/4 in notch is right up to about 8 in tile. From 8 to 16 in, use 1/4 by 3/8 in. Large-format tile — 16 in and up, and anything 12 by 24 — needs 1/2 by 1/2 in plus back-buttering, because a flat tile on a wavy floor only touches at the high spots and the voids behind it are where cracks start. Every bag prints its own coverage for each notch; if the number on your bag disagrees with the table, type the bag's number into the custom field.</p>
+
+      <h2>Grout: the only figure worth deriving</h2>
+      <div class="formula">grout (lb) = area × 144 ÷ (tile W × tile H) × (W + H) × joint × thickness
+             ÷ 1728 × 100
+
+  W and H in inches, joint and thickness in inches
+  144 ÷ (W × H)  tiles per square foot
+  (W + H) × joint × thickness  joint volume each tile owns
+  1728           cubic inches per cubic foot
+  100            pounds of dry grout per cubic foot</div>
+      <p>Each tile owns half of every joint it touches. Around its perimeter that comes to its width plus its height times the joint width, and the joint is as deep as the tile is thick. Multiply by the number of tiles per square foot and you have the volume of grout in a square foot of floor — then convert cubic inches to pounds at a density of about 100 lb per cubic foot.</p>
+      <p>That derivation explains the two things that surprise people. First, small tile uses far more grout: a 2 in mosaic has 36 times as many joints per square foot as a 12 in tile and needs roughly six times the grout per square foot because the joints are also shorter. Second, joint width matters twice over: doubling the joint doubles the grout, so a rustic floor with 1/4 in joints needs four times what the same tile with 1/8 in joints does. A 25 lb bag of sanded grout covers roughly 350 sq ft of 12 by 12 tile at 1/8 in, and barely 90 sq ft of 2 by 2 mosaic at 3/16 in.</p>
+
+      <h2>Worked example: a bathroom floor</h2>
+      <div class="example">
+        <div class="ex-head">120 sq ft of 12 by 12 porcelain</div>
+        <p>A 10 by 12 ft bathroom floor, 12 by 12 in porcelain, 9.5 mm thick, 3 mm joints, straight lay. Area 120 sq ft, waste 10 percent, so 132 tiles. At 15 tiles per box that is 8.8 boxes, which rounds to 9 boxes — 135 tiles, 135 sq ft of cover, and a spare tile for the next repair.</p>
+        <p>Thinset at 1/4 by 3/8 in notch is 120 × 1.0 × 1.1 = 132 lb, or three 50 lb bags. Grout: 3 mm is 0.118 in, so 144 ÷ 144 × 24 × 0.118 × 0.374 ÷ 1728 × 100 = 0.059 lb per sq ft, which is 7.8 lb for the floor including the surplus — one 10 lb bag. Total powder: 150 lb of thinset and 10 lb of grout, against 300 lb of tile.</p>
+      </div>
+
+      <h2>Worked example: a subway backsplash</h2>
+      <div class="example">
+        <div class="ex-head">Where the powder outweighs the maths</div>
+        <p>A 4 by 12 in subway backsplash, 18 in high and 12 ft long: 18 sq ft. Waste 10 percent gives 19.8 sq ft, and each tile is a third of a square foot, so 60 tiles — three boxes of 20 if that is how they come.</p>
+        <p>Thinset with a 5/16 in V-notch is 18 × 0.63 × 1.1 = 12.5 lb, a quarter of a 50 lb bag, which is why a tile setter buys the small bag for a backsplash. Grout at 1/16 in joints and 1/4 in thickness: 144 ÷ 48 × 16 × 0.0625 × 0.25 ÷ 1728 × 100 = 0.043 lb per sq ft, so under a pound for the whole wall. One 10 lb bag grouts the kitchen, the laundry and the hall.</p>
+      </div>
+
+      <h2>Worked example: large-format floor</h2>
+      <div class="example">
+        <div class="ex-head">600 sq ft of 24 by 24</div>
+        <p>A 600 sq ft open-plan floor in 24 by 24 in tile, 10 mm thick, 2 mm joints. Each tile covers 4 sq ft, so 600 sq ft is 150 tiles, plus 10 percent is 165 — 11 boxes of 15 if it comes that way. With a 1/2 by 1/2 in notch, thinset is 600 × 1.43 × 1.1 = 944 lb, which is nineteen 50 lb bags. Grout: 144 ÷ 576 × 48 × 0.079 × 0.394 ÷ 1728 × 100 = 0.0125 lb per sq ft, so 8.3 lb for the entire floor.</p>
+        <p>The contrast is the point. Large tile means a lot of mortar and almost no grout; small tile is the reverse. A calculator that estimates both from area alone gets one of them badly wrong.</p>
+      </div>
+
+      <h2>What the calculator does not know</h2>
+      <p>It does not know that your floor is out of level by half an inch, that you are tiling over a membrane that changes the bond, or that the tile is 3/8 in thick with a lug that sets its own joint. It assumes flat coverage, which is what a 1/2 in notch and back-buttering try to guarantee and what a 1/4 in notch on a wavy floor does not.</p>
+      <p>It also cannot choose your grout for you. Sanded grout for joints of 1/8 in and wider, unsanded for 1/16 to 1/8 in, epoxy where the floor sees chemicals or a commercial kitchen. And it assumes modified thinset over a cementitious substrate; over a waterproof membrane, a plywood subfloor or a heated mat, the manufacturer's own product and coverage take precedence.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>How many boxes of tile for 100 square feet?</summary>
+        <div class="faq-body"><p>Area plus waste, divided by the box coverage. A box of 12 by 12 in tile with 15 tiles covers 15 sq ft, so 100 sq ft plus 10 percent is 110 sq ft, and that is 7.3 boxes — buy 8. A box of 12 by 24 tile with 8 tiles covers 16 sq ft, so 8 boxes is one box spare. Always check the box's stated coverage rather than trusting the tile count.</p></div>
+      </details>
+      <details class="faq"><summary>Is it cheaper to buy extra tile or risk running short?</summary>
+        <div class="faq-body"><p>Extra, always. A second order from a different batch can be a visible shade off, and a discontinued tile cannot be matched at all. Keep the spare box sealed in the garage: it is the only source of a matching tile if a pipe leaks in three years.</p></div>
+      </details>
+      <details class="faq"><summary>Can I use the same thinset for floor and wall?</summary>
+        <div class="faq-body"><p>Usually yes with a modified thinset, but a wall needs less. A 1/4 by 1/4 in notch on a flat wall holds a 12 by 12 in tile; the floor wants 1/4 by 3/8 in or more. Wall tile over drywall in a dry area can use mastic, which is faster but not waterproof and not for floors.</p></div>
+      </details>
+      <details class="faq"><summary>Why does my grout coverage not match the bag?</summary>
+        <div class="faq-body"><p>Because the bag's chart assumes one tile size and one joint. The number depends on the joint width, the joint depth and the tile size together, and the bag's table cannot cover every combination. Use the joint-volume calculation here, then compare it with the bag: if they disagree by more than 20 percent, the bag's density or your joint width is different from what the chart assumed.</p></div>
+      </details>
+      <details class="faq"><summary>How deep should the thinset be under a tile?</summary>
+        <div class="faq-body"><p>About 3/32 to 1/8 in of actual bed after the tile is pressed down, and at least 80 percent coverage on a floor in a dry area, 95 percent in a wet area. The notch sets the wet thickness; the pressure and back-buttering decide the final bed. A 1/2 in notch that is never back-buttered leaves voids, which is the failure mode behind most hollow-sounding tile.</p></div>
+      </details>
+      <details class="faq"><summary>Do I need to measure the room in inches?</summary>
+        <div class="faq-body"><p>No — give the room in feet and the tile in inches, or everything in metres and centimetres. The calculator converts both to square feet internally, because thinset bag coverage is printed in square feet in the US and grout density is the same in both systems.</p></div>
+      </details>
+
+      <h2>Before you order</h2>
+      <p>Measure the room at its widest point in both directions and multiply — a room that is 10 ft at one end and 10 ft 4 in at the other is a 10 ft 4 in room for ordering purposes. Note the skirting and the door threshold, because tile that runs under a skirting is a different quantity from tile that stops at it. And write down the dye lot from the box before it goes in the bin: it is the only number that matters if you need more.</p>
+      <p class="small muted">Tile and powder quantities are estimates from standard coverage figures. Product coverage varies by manufacturer, substrate and technique; the printed block on the bag or bucket always wins. Follow the product's own instructions for mixing, cure time and safety.</p>
+
+      <div class="related">
+        <a href="/concrete/"><strong>Concrete slab &amp; bags</strong><small>The same bag arithmetic, one trade over</small></a>
+        <a href="/gravel-mulch/"><strong>Gravel &amp; landscape material</strong><small>Area and depth into yards and tons</small></a>
+        <a href="/epoxy-resin/"><strong>Epoxy resin mix</strong><small>For a river table between the tile and the timber</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-tile.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var T = window.TileCalc;
+
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts[0];
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out += '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+  function areaMode() {
+    var el = document.querySelector('input[name=areaMode]:checked');
+    return el ? el.value : 'dims';
+  }
+
+  function render() {
+    var mode = areaMode();
+    $('dimsBox').hidden = mode !== 'dims';
+    $('areaBox').hidden = mode !== 'area';
+    $('notchCustomField').hidden = $('notch').value !== 'custom';
+    $('wastePct').disabled = $('layout').value !== 'custom';
+
+    var r = T.compute({
+      mode: mode,
+      length: $('length').value,
+      width: $('width').value,
+      dimUnit: $('dimUnit').value,
+      area: $('area').value,
+      areaUnit: $('areaUnit').value,
+      layout: $('layout').value,
+      wastePct: $('wastePct').value,
+      tileW: $('tileW').value,
+      tileH: $('tileH').value,
+      tileUnit: $('tileUnit').value,
+      tilesPerBox: $('perBox').value,
+      boxPrice: $('boxPrice').value,
+      joint: $('joint').value,
+      jointUnit: $('jointUnit').value,
+      thickness: $('thickness').value,
+      thickUnit: $('thickUnit').value,
+      notch: $('notch').value,
+      thinsetLbPerSqFt: $('thinsetLbPerSqFt').value,
+      thinsetBagLb: $('thinsetBagLb').value,
+      thinsetPrice: $('thinsetPrice').value,
+      groutBagLb: $('groutBagLb').value,
+      groutPrice: $('groutPrice').value,
+      surplusPct: $('surplusPct').value
+    });
+
+    if (r.error) {
+      $('tileError').hidden = false;
+      $('tileError').textContent = r.error;
+      $('tileHero').textContent = '—';
+      $('tileSub').textContent = r.error;
+      $('tileRows').innerHTML = '';
+      $('groutTable').querySelector('tbody').innerHTML = '';
+      $('tileNotes').textContent = '';
+      return;
+    }
+    $('tileError').hidden = true;
+
+    $('tileHero').textContent = r.boxes + (r.boxes === 1 ? ' box' : ' boxes');
+    $('tileSub').textContent = r.tiles + ' tiles of ' + fmt(r.tileW, 2) + ' × ' + fmt(r.tileH, 2) +
+      ' in for ' + fmt(r.areaSqFt, 0) + ' sq ft (' + r.layoutLabel.toLowerCase() + ', ' + r.wastePct + '% waste)';
+
+    $('kvTiles').innerHTML = r.tiles + ' <small>pcs</small>';
+    $('kvThinset').innerHTML = r.thinsetBags + ' <small>× ' + fmt(r.thinsetBagLb, 0) + ' lb</small>';
+    $('kvGrout').innerHTML = r.groutBags + ' <small>× ' + fmt(r.groutBagLb, 0) + ' lb</small>';
+    $('kvCost').innerHTML = r.totalCost > 0 ? '$' + fmt(r.totalCost, 0) : '—';
+
+    var rows = '';
+    rows += '<div class="breakdown-row"><span>Tile: ' + r.boxes + ' boxes × ' + r.perBox + ' (' + fmt(r.boxCoverageSqFt, 1) + ' sq ft each)</span><span class="v">' +
+      (r.boxPrice > 0 ? '$' + fmt(r.tileCost, 2) : r.tiles + ' tiles') + '</span></div>';
+    rows += '<div class="breakdown-row"><span>Thinset: ' + fmt(r.thinsetLb, 1) + ' lb (' + fmt(r.thinsetKg, 1) + ' kg)</span><span class="v">' +
+      r.thinsetBags + ' bags' + (r.thinsetPrice > 0 ? ' · $' + fmt(r.thinsetCost, 2) : '') + '</span></div>';
+    rows += '<div class="breakdown-row"><span>Grout: ' + fmt(r.groutLb, 2) + ' lb (' + fmt(r.groutKg, 2) + ' kg)</span><span class="v">' +
+      r.groutBags + ' bags' + (r.groutPrice > 0 ? ' · $' + fmt(r.groutCost, 2) : '') + '</span></div>';
+    rows += '<div class="breakdown-row total"><span>Area to buy</span><span class="v">' + fmt(r.buySqFt, 1) + ' sq ft (' + fmt(r.areaM2, 1) + ' m²)</span></div>';
+    $('tileRows').innerHTML = rows;
+
+    var joints = [0.0625, 0.09375, 0.125, 0.1875, 0.25];
+    var gtbody = joints.map(function (j) {
+      var vol = (144 / r.tileSqIn) * ((r.tileW + r.tileH) * j * r.thickIn);
+      var lbft = vol / 1728 * T.GROUT_LB_PER_CUFT;
+      var total = lbft * r.areaSqFt * (1 + r.surplusPct / 100);
+      var active = Math.abs(j - r.jointIn) < 0.005 ? ' class="is-active"' : '';
+      var label = Math.round(j * 16) + '/16 in (' + fmt(j * 25.4, 1) + ' mm)';
+      return '<tr' + active + '><td>' + label + '</td><td>' + fmt(lbft, 3) + '</td><td>' + fmt(total, 1) + ' lb</td></tr>';
+    }).join('');
+    $('groutTable').querySelector('tbody').innerHTML = gtbody;
+
+    $('tileNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
+  }
+
+  document.querySelectorAll('input[name=areaMode]').forEach(function (el) {
+    el.addEventListener('change', render);
+  });
+  ['length', 'width', 'dimUnit', 'area', 'areaUnit', 'layout', 'wastePct', 'tileW', 'tileH', 'tileUnit',
+    'perBox', 'boxPrice', 'joint', 'jointUnit', 'thickness', 'thickUnit', 'notch', 'thinsetLbPerSqFt',
+    'thinsetBagLb', 'thinsetPrice', 'groutBagLb', 'groutPrice', 'surplusPct'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261127b"></script>
+</body>
+</html>

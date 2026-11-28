@@ -103,6 +103,30 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://dr-ddon2.github.io/dc-wire-gauge/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dr-ddon2.github.io/tile-grout/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dr-ddon2.github.io/epoxy-resin/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dr-ddon2.github.io/sprayer-mix/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://dr-ddon2.github.io/about/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>

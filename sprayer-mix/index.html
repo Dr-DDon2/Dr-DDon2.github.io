@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<title>Sprayer Tank Mix Calculator — Herbicide &amp; 2,4-D Ounces per Gallon</title>
+<meta name="description" content="Free sprayer mix calculator: turn a label rate in oz per acre, oz per 1,000 sq ft, oz per gallon or 1:X into ounces per tank, water to add, area per tank and tanks needed for the job.">
+<link rel="canonical" href="https://dr-ddon2.github.io/sprayer-mix/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sprayer Tank Mix Calculator — Herbicide &amp; 2,4-D Ounces per Gallon">
+<meta property="og:description" content="Label rate into ounces per tank, water to add, area covered and how many tanks the job takes.">
+<meta property="og:url" content="https://dr-ddon2.github.io/sprayer-mix/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sprayer Tank Mix Calculator","url":"https://dr-ddon2.github.io/sprayer-mix/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert a herbicide or pesticide label rate into ounces or millilitres per tank, water to add, area covered per tank and tanks needed for the area."}
+</script>
+<script type="application/ld+json">
+{"@type":"FAQPage","@context":"https://schema.org","mainEntity":[
+{"@type":"Question","name":"How much 2,4-D per gallon of water?","acceptedAnswer":{"@type":"Answer","text":"2,4-D is dosed by area, not by gallon. A lawn label typically calls for 1 to 1.5 fl oz of amine per 1,000 sq ft, so if your sprayer puts out 1.5 gal per 1,000 sq ft the mix is 0.67 to 1 fl oz per gallon. At 1 gal per 1,000 sq ft the same rate is 1 to 1.5 fl oz per gallon."}},
+{"@type":"Question","name":"How do I calibrate a backpack sprayer?","acceptedAnswer":{"@type":"Answer","text":"The 1/128 acre method: mark a 340 sq ft plot (17 by 20 ft), fill the tank to a known level, spray the plot at your normal walking pace and measure how much you used. The number of fluid ounces you used is your gallons per acre. Repeat twice and average."}},
+{"@type":"Question","name":"What does gallons per acre mean?","acceptedAnswer":{"@type":"Answer","text":"GPA is the volume of mixed spray your equipment puts on one acre, and it is set by your nozzle, pressure and walking speed — not by the label. The label rate says how much product per acre; dividing by your GPA turns it into ounces per gallon of mix."}},
+{"@type":"Question","name":"Can I mix a stronger batch and spray faster?","acceptedAnswer":{"@type":"Answer","text":"No. A selective herbicide works inside a narrow rate window per square foot. Doubling the concentration and halving the passes does not average out: overlapping passes and slow corners then get double the dose, which is how lawns get twisted and burned."}},
+{"@type":"Question","name":"How many ounces are in a gallon of spray mix?","acceptedAnswer":{"@type":"Answer","text":"128 fluid ounces. A 4 gallon backpack holds 512 fl oz of mix, so a 1 oz/gal mix takes 4 fl oz of product and 508 fl oz of water. For a 1:X dilution the product is 128 divided by (1 + X) ounces per gallon."}},
+{"@type":"Question","name":"Should I add a surfactant to the tank?","acceptedAnswer":{"@type":"Answer","text":"Only if the label calls for one. Many formulations already include a surfactant, and adding more can burn foliage. When the label does call for it, add it last, after the tank is filled and the herbicide is mixed."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/">DC wire gauge</a>
+          <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/">Epoxy resin mix</a>
+          <a href="/sprayer-mix/" aria-current="page">Sprayer tank mix</a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Sprayer tank mix calculator</nav>
+      <h1>Sprayer Tank Mix &amp; Herbicide Dilution Calculator</h1>
+      <p>Herbicide labels do not give a mixing ratio, they give a rate per acre or per 1,000 sq ft — and turning that into ounces per tank needs one number the label never prints: how much water your sprayer puts down. This page does that conversion in either direction, from label rate and sprayer output to ounces per tank, water to add, area covered and tanks needed for the job.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="spray-input-h">
+        <h2 id="spray-input-h">Your sprayer and the label</h2>
+        <div class="row">
+          <div class="field">
+            <label for="tankSize">Tank size</label>
+            <div class="input-group">
+              <input id="tankSize" type="number" inputmode="decimal" min="0" step="0.5" value="4">
+              <select id="tankUnit">
+                <option value="gal" selected>gal</option>
+                <option value="l">litres</option>
+              </select>
+            </div>
+            <p class="hint">A backpack is usually 4 gal, a pull-behind 15 to 25 gal, an ATV spot sprayer 25 to 40.</p>
+          </div>
+          <div class="field">
+            <label for="rateMode">The label gives…</label>
+            <select id="rateMode">
+              <option value="perAcre" selected>fl oz per acre</option>
+              <option value="per1000">fl oz per 1,000 sq ft</option>
+              <option value="perGallon">fl oz per gallon of mix</option>
+              <option value="ratio">a 1 : X dilution</option>
+              <option value="mlPerL">ml per litre</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="rateBox">
+          <div class="field">
+            <label for="rate" id="rateLabel">Label rate</label>
+            <div class="input-group">
+              <input id="rate" type="number" inputmode="decimal" min="0" step="0.25" value="32">
+              <select aria-label="Unit" disabled><option id="rateUnit">fl oz/acre</option></select>
+            </div>
+            <p class="hint" id="rateHint">Read the rate for your site and target weed, not the highest number on the label.</p>
+          </div>
+        </div>
+
+        <div class="field" id="gpaField">
+          <label for="gpa">Your sprayer's output (GPA)</label>
+          <div class="input-group">
+            <input id="gpa" type="number" inputmode="decimal" min="0" step="1" value="20">
+            <select aria-label="Unit" disabled><option>gal/acre</option></select>
+          </div>
+          <p class="hint">Gallons of mix per acre. A calibrated backpack or boom sprayer is usually 15 to 40; the 1/128 acre method measures it in two minutes.</p>
+        </div>
+
+        <div class="field" id="gal1000Field" hidden>
+          <label for="galPer1000">Gallons per 1,000 sq ft</label>
+          <div class="input-group">
+            <input id="galPer1000" type="number" inputmode="decimal" min="0" step="0.25" value="1.5">
+            <select aria-label="Unit" disabled><option>gal/1000</option></select>
+          </div>
+          <p class="hint">Backpack lawn spraying is usually 1 to 2 gal per 1,000 sq ft. This is your walking pace and nozzle, not the label.</p>
+        </div>
+
+        <div class="field" id="ratioField" hidden>
+          <label for="ratioX">Dilution</label>
+          <div class="input-group">
+            <input id="ratioX" type="number" inputmode="decimal" min="0" step="1" value="32">
+            <select aria-label="Unit" disabled><option>1 : X</option></select>
+          </div>
+          <p class="hint">1 : 32 means one part product to 32 parts water, which is 3.88 fl oz per gallon of mix.</p>
+        </div>
+
+        <h2 style="margin-top:22px">The job</h2>
+        <div class="row">
+          <div class="field">
+            <label for="area">Area to treat</label>
+            <input id="area" type="number" inputmode="decimal" min="0" step="0.1" value="0.25">
+          </div>
+          <div class="field">
+            <label for="areaUnit">Area unit</label>
+            <select id="areaUnit">
+              <option value="ac" selected>acres</option>
+              <option value="sqft">sq ft</option>
+              <option value="ha">hectares</option>
+              <option value="m2">m²</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">Optional. Leave the area at zero to get the mix only. One acre is 43,560 sq ft; a quarter acre is 10,890 sq ft, or a square about 104 ft on a side.</p>
+
+        <div class="note">
+          <strong>The two numbers that decide everything.</strong> The label rate sets how much active ingredient lands per area; your sprayer's output sets how much water carries it. Everything else — ounces per gallon, ounces per tank, tanks per job — follows from those two. A calculator that skips the output cannot answer the question.
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="spray-result-h">
+        <span class="label" id="spray-result-h">Product per tank</span>
+        <div class="big-number" id="sprayHero">—</div>
+        <div class="big-sub" id="spraySub">Enter your sprayer and label rate</div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Rate per gallon</div><div class="k-value" id="kvPerGal">— <small>fl oz</small></div></div>
+          <div class="kpi"><div class="k-label">Water to add</div><div class="k-value" id="kvWater">— <small>gal</small></div></div>
+          <div class="kpi"><div class="k-label">One tank covers</div><div class="k-value" id="kvCoverage">— <small>sq ft</small></div></div>
+          <div class="kpi"><div class="k-label">Tanks for the job</div><div class="k-value" id="kvTanks">— <small>tanks</small></div></div>
+        </div>
+
+        <h2 style="margin-top:22px">Mixing table by tank size</h2>
+        <div style="overflow-x:auto">
+          <table class="data" id="tankTable">
+            <thead><tr><th>Tank</th><th>Product</th><th>Water</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="note" id="sprayJobNote"></div>
+        <div class="note" id="sprayNotes"></div>
+        <div class="note" id="sprayError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator answers</h2>
+      <p>The most-asked question about herbicide is “how much per gallon?”, and for most products the honest answer is that the label does not know. A herbicide label states a rate per acre or per 1,000 sq ft because that is the amount of active ingredient the crop or the lawn is allowed to receive. Water is just the carrier. How much carrier you use is a property of your nozzle, your pressure and your walking speed — which is why two neighbours with the same jug mix different tanks.</p>
+      <p>This page takes the label rate in whichever form it is written and your sprayer's output, and returns the concentration in the tank, the ounces to pour, the water to add, what one tank covers and how many tanks the job takes. It also works the other way for a dilution label: 1:32 into fluid ounces per gallon.</p>
+
+      <h2>The relationship, in one line</h2>
+      <div class="formula">oz per gallon of mix = label rate per acre ÷ gallons per acre (GPA)
+oz per tank           = oz per gallon × tank gallons
+acres per tank        = tank gallons ÷ GPA
+
+from a per-area rate in smaller units:
+oz per acre  = oz per 1,000 sq ft × 43.56
+oz per gallon = oz per 1,000 sq ft ÷ gallons per 1,000 sq ft
+
+from a dilution:
+oz per gallon = 128 ÷ (1 + X)      for a 1 : X mix
+
+from metric:
+ml per litre   1 ml/L = 0.128 fl oz/gal
+128 fl oz      = 1 US gallon</div>
+      <p>That is the whole calculation, and its one consequence is worth staring at: <strong>the same label rate gives a stronger tank when your sprayer puts out less water.</strong> At 20 GPA a 32 fl oz/acre rate is 1.6 fl oz per gallon. At 10 GPA the same rate is 3.2 fl oz per gallon. Both deliver 32 fl oz to the acre. The concentrate doubles, the carrier halves, and the area covered per tank halves with it.</p>
+      <p>This is why “1.5 oz per gallon” is not a rate anyone can verify. A mix of 1.5 oz/gal covers an acre if your sprayer runs at 21 GPA. Run it at 42 and you have put half the labelled amount on the field and will wonder why the weeds came back.</p>
+
+      <h2>Gallons per acre, measured in two minutes</h2>
+      <p>The 1/128 acre method is the standard trick. One acre is 43,560 sq ft, and 43,560 ÷ 128 is 340 sq ft — a plot 17 by 20 ft. Fill the sprayer to a mark you can read, spray the plot at your normal walking pace with the pressure and nozzle you will use on the real job, then measure what you used. The fluid ounces consumed <em>are</em> your gallons per acre, because 1 fl oz against 1/128 acre is 1 gal against 1 acre. Do it twice and average; if the two runs differ by more than 10 percent, your pace is the problem.</p>
+      <p>For a lawn sprayer the smaller version is easier: mark 1,000 sq ft — about 25 by 40 ft — spray it, and measure the gallons. That number goes straight into the “gallons per 1,000 sq ft” field.</p>
+
+      <h2>Worked example: glyphosate on a fencerow</h2>
+      <div class="example">
+        <div class="ex-head">A per-acre rate into a 25 gallon tank</div>
+        <p>A 41 percent glyphosate label calls for 32 fl oz per acre for annual weeds. The boom sprayer is calibrated at 20 GPA and the tank holds 25 gal. Ounces per gallon = 32 ÷ 20 = 1.6. Per tank = 1.6 × 25 = 40 fl oz, in about 24.7 gal of water. That tank covers 25 ÷ 20 = 1.25 acres.</p>
+        <p>Half a mile of fencerow at 6 ft wide is 0.36 acre. The job takes 0.36 ÷ 1.25 = 0.29 of a tank, which is 7.2 gal of mix and 11.5 fl oz of product — mix that part-full rather than filling 25 gal and pouring 18 gal out at the end.</p>
+      </div>
+
+      <h2>Worked example: 2,4-D on a lawn</h2>
+      <div class="example">
+        <div class="ex-head">The most-mixed-wrong product in the shed</div>
+        <p>2,4-D amine for broadleaf weeds in turf is typically 1 to 1.5 fl oz per 1,000 sq ft, applied in 1 to 3 gal of water. With a 4 gal backpack putting out 1.5 gal per 1,000 sq ft, the mix is 1 ÷ 1.5 = 0.67 to 1 fl oz per gallon. A 4 gal tank then holds 2.7 to 4 fl oz of product and covers 2,667 sq ft.</p>
+        <p>A quarter-acre lawn is 10,890 sq ft, which is 4.1 tanks: four full tanks and one of 0.1 — realistically four full tanks plus a part tank of 0.36 gal, which takes 0.24 to 0.36 fl oz. That last 0.1 fl oz is where a syringe or a marked measuring cup matters; pouring “a splash” into a litre of water is how a lawn ends up with a stripe.</p>
+      </div>
+
+      <h2>Worked example: a dilution label on a hard surface</h2>
+      <div class="example">
+        <div class="ex-head">When the label does give a ratio</div>
+        <p>Some products — most cleaners, some pre-emergent mixes and many non-selective products for hard surfaces — are labelled as 1:32. Ounces per gallon of mix = 128 ÷ 33 = 3.88. A 2 gal pump sprayer takes 7.76 fl oz of product, or about 1 cup, in 1.94 gal of water.</p>
+        <p>With a dilution label there is no area to calculate, because the label has already fixed the concentration. Coverage is whatever your sprayer delivers at that concentration, so wet the surface to the point of runoff and stop — the extra liquid is the same concentration, it just runs off and into the drain.</p>
+      </div>
+
+      <h2>What goes wrong in the tank</h2>
+      <ul>
+        <li><strong>Overlapping passes.</strong> A selective herbicide at label rate is safe because the grass metabolises it; at double the rate it is not. A 50 percent overlap down the middle of a lawn doubles the dose on that strip and leaves a visible band for a month.</li>
+        <li><strong>Mixing order.</strong> Water half full, dry formulations first, then liquid concentrates, then fill, then surfactant. Adding wettable powder to a full tank leaves lumps that clog the nozzle for the whole job.</li>
+        <li><strong>Stale mix.</strong> Most mixes lose activity within a day and some separate overnight. Mix what the job needs and use it the same day.</li>
+        <li><strong>The same tank for the next product.</strong> Triple-rinse between products, and never use a herbicide tank for a fungicide or a foliar feed without it — a few ounces of residue will damage the next crop.</li>
+        <li><strong>Drift at the wrong hour.</strong> Below about 3 mph of wind with a coarse nozzle, or don't spray. A herbicide applied in a breeze is a herbicide applied to your neighbour's tomatoes.</li>
+        <li><strong>No buffer for the edge.</strong> The last half tank always runs out before the last strip. Plan one spare tank for the corners rather than mixing everything at exactly the calculated quantity.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>How much Roundup per gallon of water?</summary>
+        <div class="faq-body"><p>It depends on the concentration on the jug and your sprayer output. For a 41 percent glyphosate at 32 fl oz/acre and 20 GPA, it is 1.6 fl oz per gallon. For spot spraying a driveway at a 2 percent solution, it is 2.6 fl oz per gallon — that is 2 percent of 128 fl oz. Read the “Directions for use” section for the site you are treating; rates for a fence line, a lawn renovation and a tree stump are all different.</p></div>
+      </details>
+      <details class="faq"><summary>Is a higher GPA better?</summary>
+        <div class="faq-body"><p>Not better or worse, just different. More water per acre means finer coverage and better canopy penetration, but more tanks, more trips and a longer job. Lower GPA means fewer refills and a more concentrated tank, which increases the risk of streaks if your pace varies. Most work sits between 15 and 40 GPA.</p></div>
+      </details>
+      <details class="faq"><summary>Can I mix two herbicides in one tank?</summary>
+        <div class="faq-body"><p>Often yes, and the label will say so, but each product's rate has to be calculated separately for the same GPA and tank. Do a jar test first: mix the two products at tank concentration in a glass jar, shake, and look for separation or a layer at the bottom. If they do not stay mixed in a jar, they will not stay mixed in a tank.</p></div>
+      </details>
+      <details class="faq"><summary>How many fl oz in a gallon?</summary>
+        <div class="faq-body"><p>128 US fluid ounces. That is why a 1:32 dilution is 128 ÷ 33 = 3.88 oz per gallon, and why a 4 gal backpack holds 512 fl oz of mix. Watch out for Imperial gallons: 128 fl oz is 1.2 Imperial gallons, so a rate copied from a UK label into a US tank is 20 percent light.</p></div>
+      </details>
+      <details class="faq"><summary>What is a quarter acre in square feet?</summary>
+        <div class="faq-body"><p>10,890 sq ft, which is a square about 104 ft on a side. A half acre is 21,780 and a 1/8 acre is 5,445. If you are pacing it out, an average adult step is about 2.5 ft, so 40 steps is roughly 100 ft.</p></div>
+      </details>
+      <details class="faq"><summary>Does temperature affect the mix?</summary>
+        <div class="faq-body"><p>It affects the application, not the arithmetic. Many herbicides volatilise above about 85 °F and lose effectiveness in cold water; the label usually states a temperature range and often a maximum wind speed. Mix and spray in the morning when the air is calm and the temperature is rising.</p></div>
+      </details>
+
+      <h2>Before you fill the tank</h2>
+      <p>Check the label's site list and rate table for exactly what you are treating — a rate for established pasture is not a rate for a newly seeded lawn. Wear the gloves and eye protection the label requires, keep a clean water bottle beside the tank for a splash, and record what you mixed, where and when. Most label complaints from neighbours are settled or avoided by having that record.</p>
+      <p class="small muted">This calculator converts label rates, it does not choose them. Rates vary by product, formulation, site, growth stage and local regulation, and the label accompanying the product is the legal document. Where this page and the label disagree, follow the label, and check with your state or county extension service before treating a new site.</p>
+
+      <div class="related">
+        <a href="/gravel-mulch/"><strong>Gravel &amp; mulch</strong><small>Ordering the material that goes under the beds</small></a>
+        <a href="/pool-chemical/"><strong>Pool chlorine &amp; pH</strong><small>The same dose-per-volume arithmetic in water</small></a>
+        <a href="/aquarium-stocking/"><strong>Aquarium stocking</strong><small>Water volume and chemistry on a smaller scale</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-sprayer.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var S = window.SprayerCalc;
+
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts[0];
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out += '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+  function dose(oz) {
+    if (oz === null || oz === undefined) return '—';
+    if (oz >= 128) return fmt(oz / 128, 2) + ' gal';
+    if (oz >= 8) return fmt(oz, 1) + ' fl oz';
+    if (oz >= 1) return fmt(oz, 2) + ' fl oz';
+    return fmt(oz, 2) + ' fl oz';
+  }
+
+  var RATE_LABEL = {
+    perAcre: { label: 'Label rate', unit: 'fl oz/acre' },
+    per1000: { label: 'Label rate', unit: 'fl oz/1000 sq ft' },
+    perGallon: { label: 'Label rate', unit: 'fl oz/gal' },
+    ratio: { label: 'Dilution', unit: '1 : X' },
+    mlPerL: { label: 'Label rate', unit: 'ml/L' }
+  };
+
+  function render() {
+    var mode = $('rateMode').value;
+    $('gpaField').hidden = mode !== 'perAcre';
+    $('gal1000Field').hidden = mode !== 'per1000';
+    $('ratioField').hidden = mode !== 'ratio';
+    $('rateBox').hidden = mode === 'ratio';
+    $('rateUnit').textContent = RATE_LABEL[mode].unit;
+    $('rateLabel').textContent = RATE_LABEL[mode].label;
+    $('rateHint').textContent = mode === 'mlPerL'
+      ? 'A metric label gives ml per litre of spray, which is already a concentration.'
+      : (mode === 'perGallon'
+        ? 'Some labels give a concentration per gallon of finished spray. That is already the mixing rate, so the area is whatever your sprayer covers.'
+        : 'Read the rate for your site and target weed, not the highest number on the label.');
+
+    var r = S.compute({
+      tankSize: $('tankSize').value,
+      tankUnit: $('tankUnit').value,
+      mode: mode,
+      rate: $('rate').value,
+      gpa: $('gpa').value,
+      galPer1000: $('galPer1000').value,
+      ratioX: $('ratioX').value,
+      area: $('area').value,
+      areaUnit: $('areaUnit').value
+    });
+
+    if (r.error) {
+      $('sprayError').hidden = false;
+      $('sprayError').textContent = r.error;
+      $('sprayHero').textContent = '—';
+      $('spraySub').textContent = r.error;
+      $('tankTable').querySelector('tbody').innerHTML = '';
+      $('sprayNotes').textContent = '';
+      $('sprayJobNote').textContent = '';
+      return;
+    }
+    $('sprayError').hidden = true;
+
+    $('sprayHero').textContent = dose(r.concentrateOz);
+    $('spraySub').textContent = 'in ' + fmt(r.tankSize, 2) + ' ' + (r.tankUnit === 'l' ? 'L' : 'gal') +
+      ' of mix at ' + fmt(r.ozPerGal, 2) + ' fl oz per gallon (' + fmt(r.mlPerL, 1) + ' ml/L)';
+
+    $('kvPerGal').innerHTML = fmt(r.ozPerGal, 2) + ' <small>fl oz</small>';
+    $('kvWater').innerHTML = fmt(r.waterGal, 2) + ' <small>gal</small>';
+    $('kvCoverage').innerHTML = r.coverageSqFt ? fmt(r.coverageSqFt, 0) + ' <small>sq ft</small>' : '—';
+    $('kvTanks').innerHTML = r.tanksNeeded ? r.tanksNeeded + ' <small>tanks</small>' : '—';
+
+    var sizes = r.tankUnit === 'l'
+      ? [{ label: '1 L', gal: 1 / 3.785411784 }, { label: '5 L', gal: 5 / 3.785411784 }, { label: '10 L', gal: 10 / 3.785411784 }, { label: '15 L', gal: 15 / 3.785411784 }, { label: '20 L', gal: 20 / 3.785411784 }]
+      : [{ label: '1 gal', gal: 1 }, { label: '2 gal', gal: 2 }, { label: '4 gal', gal: 4 }, { label: '15 gal', gal: 15 }, { label: '25 gal', gal: 25 }];
+    var rows = sizes.map(function (s) {
+      var oz = r.ozPerGal * s.gal;
+      var active = Math.abs(s.gal - r.tankGal) < 0.01 ? ' class="is-active"' : '';
+      return '<tr' + active + '><td>' + s.label + '</td><td>' + dose(oz) + '</td><td>' + fmt(s.gal - oz / 128, 2) + ' gal</td></tr>';
+    }).join('');
+    $('tankTable').querySelector('tbody').innerHTML = rows;
+
+    if (r.tanksNeeded) {
+      $('sprayJobNote').innerHTML = '<strong>Your job:</strong> ' + fmt(r.areaSqFt, 0) + ' sq ft (' + fmt(r.areaAcres, 2) +
+        ' acres) needs ' + fmt(r.gallonsNeeded, 1) + ' gal of mix, which is ' + r.tanksNeeded + ' tank' + (r.tanksNeeded > 1 ? 's' : '') +
+        '. Total product ' + dose(r.totalConcentrateOz) + '. The last tank takes ' + fmt(r.lastTankGal, 2) + ' gal of mix and ' +
+        dose(r.lastTankConcentrateOz) + '.';
+    } else {
+      $('sprayJobNote').innerHTML = '<strong>Your job:</strong> enter the area to treat and the page will work out tanks, total product and the part-full last tank.';
+    }
+
+    $('sprayNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
+  }
+
+  ['tankSize', 'tankUnit', 'rateMode', 'rate', 'gpa', 'galPer1000', 'ratioX', 'area', 'areaUnit'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261127b"></script>
+</body>
+</html>
