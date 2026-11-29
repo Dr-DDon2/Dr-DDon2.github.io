@@ -26,6 +26,7 @@
 {"@type":"Question","name":"How many Ah do I need for 24 hours of backup?","acceptedAnswer":{"@type":"Answer","text":"Divide the load watts by the battery voltage and the inverter efficiency to get amps, multiply by the hours you need, then divide by the usable depth of discharge. A 100W load on 12V at 90 percent efficiency needs 82Ah of LiFePO4 for eight hours."}},
 {"@type":"Question","name":"Does inverter idle draw matter?","acceptedAnswer":{"@type":"Answer","text":"Yes. A 1000W inverter often draws 10 to 20W doing nothing, which is 240 to 480Wh a day — a fifth of a small battery pack before any real load."}}]}
 </script>
+<link rel="stylesheet" href="/assets/css/gear-guide.css?v=20261129a">
 </head>
 <body>
 
@@ -204,6 +205,13 @@
         <div class="note" id="sizingNote"><strong>To hit your backup target:</strong> —</div>
         <div class="note" id="cycleNote"><strong>Cycle life:</strong> —</div>
         <div class="note" id="battError" hidden style="border-left-color:var(--bad)"></div>
+        <section class="tb-gear" id="tb-gear-guide" hidden aria-labelledby="tb-gear-heading">
+          <h2 id="tb-gear-heading">Gear guide for your result</h2>
+          <p><strong id="tb-gear-title"></strong></p>
+          <p id="tb-gear-spec"></p>
+          <p id="tb-gear-detail"></p>
+          <p class="tb-gear-meta">Independent specifications preview. No affiliate links or commissions in this preview.</p>
+        </section>
       </section>
     </div>
 
@@ -336,6 +344,7 @@ Peukert factor    = (rated Ah ÷ 20) ÷ load current, raised to (k − 1)   [lea
   </div>
 </footer>
 
+<script src="/assets/js/affiliate-config.js?v=20261129a"></script>
 <script src="/assets/js/calc-battery.js?v=20261129h"></script>
 <script>
 (function () {
@@ -379,6 +388,7 @@ Peukert factor    = (rated Ah ÷ 20) ÷ load current, raised to (k − 1)   [lea
       peukertExp: $('peukertExp').value,
       targetHours: $('targetHours').value
     });
+    if (window.ToolbenchGear) window.ToolbenchGear.render('battery', r);
 
     if (r.error) {
       $('battError').hidden = false;

@@ -1,0 +1,4 @@
+.tb-gear { margin-top: 1.25rem; padding: .9rem 1rem; border: 1px solid var(--line, var(--muted)); border-radius: 12px; overflow-wrap: anywhere; }
+.tb-gear h2 { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.35; }
+.tb-gear p { margin: .35rem 0 0; font-size: .875rem; line-height: 1.5; }
+.tb-gear .tb-gear-meta { color: var(--muted); font-size: .78rem; }

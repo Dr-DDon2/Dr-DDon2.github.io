@@ -27,6 +27,7 @@
 {"@type":"Question","name":"Is 12 AWG enough for a 12V fridge?","acceptedAnswer":{"@type":"Answer","text":"For a compressor fridge drawing 5 A at 8 ft, 12 AWG drops 0.16 V (1.3 percent), which is fine. Run the same fridge 20 ft and the round trip is 40 ft, so the drop rises to 0.40 V (3.3 percent) and the fridge will cut out early on a low battery. 10 AWG over 20 ft brings it to 0.25 V (2.1 percent)."}},
 {"@type":"Question","name":"Should I use thicker cable for a solar panel to controller run?","acceptedAnswer":{"@type":"Answer","text":"Yes, tighter than the rest of the van. A charge controller reads the panel voltage to find the maximum power point, so 1 to 2 percent drop keeps it working properly. A 40 A controller 8 ft from the panels needs 1 AWG for 1 percent, not the 6 AWG the 3 percent rule would allow."}}]}
 </script>
+<link rel="stylesheet" href="/assets/css/gear-guide.css?v=20261129a">
 </head>
 <body>
 
@@ -187,6 +188,13 @@
         <div class="note" id="dcFuseNote"></div>
         <div class="note" id="dcNotes"></div>
         <div class="note" id="dcError" hidden style="border-left-color:var(--bad)"></div>
+        <section class="tb-gear" id="tb-gear-guide" hidden aria-labelledby="tb-gear-heading">
+          <h2 id="tb-gear-heading">Gear guide for your result</h2>
+          <p><strong id="tb-gear-title"></strong></p>
+          <p id="tb-gear-spec"></p>
+          <p id="tb-gear-detail"></p>
+          <p class="tb-gear-meta">Independent specifications preview. No affiliate links or commissions in this preview.</p>
+        </section>
       </section>
     </div>
 
@@ -328,6 +336,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
   </div>
 </footer>
 
+<script src="/assets/js/affiliate-config.js?v=20261129a"></script>
 <script src="/assets/js/calc-dcwire.js?v=20261129i"></script>
 <script>
 (function () {
@@ -377,6 +386,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
       conductor: $('conductor').value,
       maxDropPct: dropPct()
     });
+    if (window.ToolbenchGear) window.ToolbenchGear.render('dc', r);
 
     if (r.error) {
       $('dcError').hidden = false;

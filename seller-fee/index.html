@@ -25,6 +25,7 @@
 {"@type":"Question","name":"What is a good profit margin for an Etsy shop?","acceptedAnswer":{"@type":"Answer","text":"Handmade sellers usually aim for 30 to 50 percent net margin after all fees, ads and material costs. Below about 20 percent there is little room for returns, damaged parcels or a price rise in materials."}},
 {"@type":"Question","name":"What is a break-even price?","acceptedAnswer":{"@type":"Answer","text":"The item price at which a sale earns exactly zero profit after every fee, ad cost and product cost. Any price below it loses money on each order."}}]}
 </script>
+<link rel="stylesheet" href="/assets/css/gear-guide.css?v=20261129a">
 </head>
 <body>
 
@@ -209,6 +210,13 @@
         </div>
 
         <div class="note" id="breakEvenNote">Break-even item price: at $X the order earns exactly zero.</div>
+        <section class="tb-gear" id="tb-gear-guide" hidden aria-labelledby="tb-gear-heading">
+          <h2 id="tb-gear-heading">Gear guide for your result</h2>
+          <p><strong id="tb-gear-title"></strong></p>
+          <p id="tb-gear-spec"></p>
+          <p id="tb-gear-detail"></p>
+          <p class="tb-gear-meta">Independent specifications preview. No affiliate links or commissions in this preview.</p>
+        </section>
       </section>
     </div>
 
@@ -380,6 +388,7 @@ break-even price = (product cost + shipping cost + listing + fixed fee
   </div>
 </footer>
 
+<script src="/assets/js/affiliate-config.js?v=20261129a"></script>
 <script src="/assets/js/calc-seller.js?v=20261129h"></script>
 <script>
 (function () {
@@ -483,6 +492,7 @@ break-even price = (product cost + shipping cost + listing + fixed fee
       adMode: adMode,
       adValue: $('adValue').value
     });
+    if (window.ToolbenchGear) window.ToolbenchGear.render('seller', r, current);
 
     $('profitHero').textContent = money(r.netProfit);
     $('profitHero').style.color = r.netProfit < 0 ? 'var(--bad)' : '';

@@ -26,6 +26,7 @@
 {"@type":"Question","name":"Should I charge for printer depreciation?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you sell. A $600 printer with a 4,000 hour life costs $0.15 for every hour it runs, and an 8 hour print therefore carries $1.20 of machine cost whether or not you count it. Ignoring it means replacing the printer out of profit."}},
 {"@type":"Question","name":"How do marketplace fees change the price?","acceptedAnswer":{"@type":"Answer","text":"Fees come off the selling price, not the cost, so the price has to be cost plus flat fee divided by one minus the fee percentage and the margin. A 9.5 percent Etsy fee plus a 30 percent margin means dividing by 0.605, which raises the price by about 65 percent over cost."}}]}
 </script>
+<link rel="stylesheet" href="/assets/css/gear-guide.css?v=20261129a">
 </head>
 <body>
 
@@ -221,6 +222,17 @@
         </div>
 
         <div class="field">
+          <label for="tbFilamentMaterial">Filament material for the gear guide</label>
+          <select id="tbFilamentMaterial">
+            <option value="" selected>Not specified</option>
+            <option value="pla">PLA</option>
+            <option value="petg">PETG</option>
+            <option value="abs">ABS</option>
+            <option value="tpu">TPU</option>
+          </select>
+          <p class="hint">This choice does not affect the cost calculation.</p>
+        </div>
+        <div class="field">
           <label for="market">Where you sell</label>
           <select id="market">
             <option value="direct">Directly / your own site — no fee</option>
@@ -286,6 +298,13 @@
         <div class="note" id="breakEvenNote">—</div>
         <div class="note" id="spoolNote">—</div>
         <div class="note" id="p3Error" hidden style="border-left-color:var(--bad)"></div>
+        <section class="tb-gear" id="tb-gear-guide" hidden aria-labelledby="tb-gear-heading">
+          <h2 id="tb-gear-heading">Gear guide for your result</h2>
+          <p><strong id="tb-gear-title"></strong></p>
+          <p id="tb-gear-spec"></p>
+          <p id="tb-gear-detail"></p>
+          <p class="tb-gear-meta">Independent specifications preview. No affiliate links or commissions in this preview.</p>
+        </section>
       </section>
     </div>
 
@@ -415,6 +434,7 @@ profit          = price − price × fee % − fixed fee − cost</div>
   </div>
 </footer>
 
+<script src="/assets/js/affiliate-config.js?v=20261129a"></script>
 <script src="/assets/js/calc-print3d.js?v=20261129h"></script>
 <script>
 (function () {
@@ -459,6 +479,7 @@ profit          = price − price × fee % − fixed fee − cost</div>
       feePct: $('feePct').value,
       feeFlat: $('feeFlat').value
     });
+    if (window.ToolbenchGear) window.ToolbenchGear.render('print', r, $('tbFilamentMaterial').value);
 
     $('perGram').textContent = isFinite(parseFloat($('spoolPrice').value) / parseFloat($('spoolWeight').value))
       ? '$' + (parseFloat($('spoolPrice').value) / parseFloat($('spoolWeight').value)).toFixed(4) + ' per gram'
@@ -513,6 +534,7 @@ profit          = price − price × fee % − fixed fee − cost</div>
    'printerPrice', 'lifeHours', 'laborMin', 'laborRate', 'extraCost', 'failPct', 'marginPct', 'feePct', 'feeFlat'
   ].forEach(function (id) { $(id).addEventListener('input', render); });
 
+  $('tbFilamentMaterial').addEventListener('change', render);
   $('market').addEventListener('change', function () {
     var p = PRESETS[$('market').value];
     if (!p) return;

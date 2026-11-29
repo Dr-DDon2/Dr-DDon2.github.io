@@ -27,6 +27,7 @@
 {"@type":"Question","name":"How do I raise total alkalinity?","acceptedAnswer":{"@type":"Answer","text":"Baking soda, at about 1.4 lb per 10,000 gallons for every 10 ppm. It barely moves pH, which is exactly why it is the right chemical for alkalinity and soda ash is the right one for pH."}},
 {"@type":"Question","name":"Why does my pH keep climbing?","acceptedAnswer":{"@type":"Answer","text":"Usually high total alkalinity, or aeration from a waterfall or salt cell. Fix the alkalinity to 80 to 120 ppm first and the pH drift usually stops. Adding pH down every week without addressing TA is a treadmill."}}]}
 </script>
+<link rel="stylesheet" href="/assets/css/gear-guide.css?v=20261129a">
 </head>
 <body>
 
@@ -244,6 +245,13 @@
 
         <div class="note" id="poolNotes"></div>
         <div class="note" id="poolError" hidden style="border-left-color:var(--bad)"></div>
+        <section class="tb-gear" id="tb-gear-guide" hidden aria-labelledby="tb-gear-heading">
+          <h2 id="tb-gear-heading">Gear guide for your result</h2>
+          <p><strong id="tb-gear-title"></strong></p>
+          <p id="tb-gear-spec"></p>
+          <p id="tb-gear-detail"></p>
+          <p class="tb-gear-meta">Independent specifications preview. No affiliate links or commissions in this preview.</p>
+        </section>
       </section>
     </div>
 
@@ -384,6 +392,7 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
   </div>
 </footer>
 
+<script src="/assets/js/affiliate-config.js?v=20261129a"></script>
 <script src="/assets/js/calc-pool.js?v=20261129i"></script>
 <script>
 (function () {
@@ -461,6 +470,7 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
       ph: { current: $('phNow').value, target: $('phTarget').value },
       ta: { current: $('taNow').value, target: $('taTarget').value }
     });
+    if (window.ToolbenchGear) window.ToolbenchGear.render('pool', r);
 
     if (r.error) {
       $('poolError').hidden = false;

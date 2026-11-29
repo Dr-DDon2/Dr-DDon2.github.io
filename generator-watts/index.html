@@ -27,6 +27,7 @@
 {"@type":"Question","name":"What is the difference between running watts and surge watts on a generator?","acceptedAnswer":{"@type":"Answer","text":"Running watts is what the generator can supply continuously, hour after hour. Surge or peak watts is what it can deliver for a few seconds while a motor starts. The peak figure is often 1.25 to 1.5 times the running figure and cannot be held."}},
 {"@type":"Question","name":"Do I need a 30 A or 50 A inlet?","acceptedAnswer":{"@type":"Answer","text":"A 120 V 30 A inlet carries 3,600 W, 240 V 30 A carries 7,200 W and 240 V 50 A carries 12,000 W. Size the inlet on 80 percent of the generator's running rating so a long outage does not sit at the breaker's limit."}}]}
 </script>
+<link rel="stylesheet" href="/assets/css/gear-guide.css?v=20261129a">
 </head>
 <body>
 
@@ -190,6 +191,13 @@
           </table>
         </div>
         <div class="note" id="genError" hidden style="border-left-color:var(--bad)"></div>
+        <section class="tb-gear" id="tb-gear-guide" hidden aria-labelledby="tb-gear-heading">
+          <h2 id="tb-gear-heading">Gear guide for your result</h2>
+          <p><strong id="tb-gear-title"></strong></p>
+          <p id="tb-gear-spec"></p>
+          <p id="tb-gear-detail"></p>
+          <p class="tb-gear-meta">Independent specifications preview. No affiliate links or commissions in this preview.</p>
+        </section>
       </section>
     </div>
 
@@ -327,6 +335,7 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
   </div>
 </footer>
 
+<script src="/assets/js/affiliate-config.js?v=20261129a"></script>
 <script src="/assets/js/calc-generator.js"></script>
 <script>
 (function () {
@@ -430,6 +439,7 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
       marginPct: $('margin').value,
       surgeMarginPct: $('surgeMargin').value
     });
+    if (window.ToolbenchGear) window.ToolbenchGear.render('generator', r);
 
     if (r.error) {
       $('genError').hidden = false;
