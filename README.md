@@ -26,7 +26,7 @@ plain HTML page and one small UMD calculation module that is shared with the tes
 | `/generator-watts/` | Running and surge watts, sequential and simultaneous start, inlet sizing |
 | `/towing-payload/` | Payload, tow rating and tongue weight in lb or kg, with a largest-trailer ceiling |
 | `/aquarium-stocking/` | Surface-area stocking, bioload, filter turnover, temperature and pH conflicts |
-| `/pool-chemical/` | Pool volume, chlorine and shock doses, pH and alkalinity with split-dose safety |
+| `/pool-chemical/` | Pool volume, chlorine and alkalinity-increase estimates, pH demand-test guidance |
 | `/dc-wire-gauge/` | 12/24/48 V cable size by voltage drop and 125% ampacity, fuse and full AWG table |
 | `/tile-grout/` | Tiles, boxes, thinset bags and grout from joint volume |
 | `/epoxy-resin/` | Pour volume and A/B mix by volume or weight, density conversion, kits and cost |
@@ -67,8 +67,9 @@ node tests/calc.test.js        # if Node.js is available
 python3 tests/run_quickjs.py   # otherwise (needs: pip3 install quickjs)
 python3 tests/independent_checks.py   # independent hand calculations, inverses and boundaries
 python3 tests/site_check.py    # HTML balance, ids, internal links, sitemap and metadata
-python3 tests/dom_smoke.py     # every page renders a result from its default inputs
-python3 tests/browser_mobile.py       # 390 px: overflow, menu, console, NaN/Infinity
+python3 tests/dom_smoke.py     # stub-DOM smoke checks for the eight listed tool pages
+python3 tests/browser_mobile.py       # 320/360/375/390/430/768 px: overflow, menu, console
+python3 tests/browser_mobile.py --browser webkit  # Safari-engine check after Playwright WebKit installation
 python3 tests/browser_inputs.py       # change every control on all 24 tools
 ```
 

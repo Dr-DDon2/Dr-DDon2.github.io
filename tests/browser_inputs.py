@@ -8,7 +8,7 @@ import http.server, socketserver, threading, functools, pathlib, sys, os
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CHROME = '/workspace/.cache/chrome-test/chrome-headless-shell-linux64/chrome-headless-shell'
+CHROME = os.environ.get('TOOLBENCH_CHROMIUM_PATH')
 TOOLS = [p.name for p in sorted(ROOT.iterdir()) if p.is_dir() and (p/'index.html').exists()
          and p.name not in ('tests','assets','downloads','about','contact','privacy-policy')]
 
@@ -19,17 +19,19 @@ def main():
     httpd = socketserver.TCPServer(('127.0.0.1',0), functools.partial(H, directory=str(ROOT)))
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    os.environ['LD_LIBRARY_PATH'] = '/workspace/.cache/libs/usr/lib/x86_64-linux-gnu'
+    extra_libs = os.environ.get('TOOLBENCH_LIBRARY_PATH')
+    if extra_libs:
+        os.environ['LD_LIBRARY_PATH'] = extra_libs + os.pathsep + os.environ.get('LD_LIBRARY_PATH', '')
     fails=[]; rows=[]
     with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path=CHROME)
+        b = pw.chromium.launch(**({'executable_path': CHROME} if CHROME else {}))
         pg = b.new_page(viewport={'width':1200,'height':900})
+        errors = []
+        pg.on('pageerror', lambda e: errors.append(str(e)))
+        pg.on('console', lambda m: errors.append(m.text) if m.type=='error' else None)
         for tool in TOOLS:
-            errors=[]
-            pg.on('pageerror', lambda e: errors.append(str(e)))
-            pg.on('console', lambda m: errors.append(m.text) if m.type=='error' else None)
-            pg.goto(f'http://127.0.0.1:{port}/{tool}/', wait_until='load'); pg.wait_for_timeout(150)
             errors.clear()
+            pg.goto(f'http://127.0.0.1:{port}/{tool}/', wait_until='load'); pg.wait_for_timeout(150)
             initial = pg.locator('body').inner_text()
             # change every visible number/text input
             info = pg.evaluate('''() => {
@@ -62,7 +64,47 @@ def main():
             if bad: fails.append(f'{tool}: {bad} in rendered text after input changes')
             if errors: fails.append(f'{tool}: page/console error {errors[:2]}')
             if not initial.strip(): fails.append(f'{tool}: empty initial page')
-            pg.remove_listener('pageerror', pg.listeners('pageerror')[0]) if False else None
+        # Explicit regressions: clear previously valid results on invalid inputs,
+        # and do not display a fuse recommendation for an impossible combination.
+        errors.clear()
+        pg.goto(f'http://127.0.0.1:{port}/dc-wire-gauge/', wait_until='load')
+        pg.locator('#length').fill('1')
+        pg.locator('#current').fill('65')
+        if pg.locator('#dcHero').inner_text() != '3 AWG' or '90' not in pg.locator('#kvFuse').inner_text():
+            fails.append('dc-wire: 65 A must select 3 AWG with a 90 A fuse')
+        pg.locator('#current').fill('182')
+        if pg.locator('#dcHero').inner_text() != 'No suitable combination' or pg.locator('#kvFuse').inner_text().strip() != '—':
+            fails.append('dc-wire: impossible combination still presents a recommendation')
+        pg.locator('#current').fill('10')
+        pg.locator('#current').fill('')
+        for k in ('dcHero', 'kvVolts', 'kvDrop', 'kvLoss', 'kvFuse'):
+            if pg.locator('#' + k).inner_text().strip() != '—':
+                fails.append('dc-wire: stale output after invalid current: ' + k)
+        if errors:
+            fails.append('dc-wire regression: ' + '; '.join(errors))
+        errors.clear()
+        pg.goto(f'http://127.0.0.1:{port}/pool-chemical/', wait_until='load')
+        pg.locator('#shock').uncheck()
+        pg.locator('#fcNow').fill('3')
+        pg.locator('#fcTarget').fill('3')
+        if pg.locator('#poolHero').inner_text() != 'No dose':
+            fails.append('pool: zero chlorine addition should show No dose')
+        yield_text = pg.locator('#chlorTable tbody tr').filter(has_text='Cal-hypo').locator('td').nth(2).inner_text()
+        if 'ppm/lb' not in yield_text or any(x in yield_text for x in ('—', 'NaN', 'Infinity')):
+            fails.append('pool: cal-hypo yield must be finite at zero dose')
+        pg.locator('#phNow').fill('7.8')
+        pg.locator('#phTarget').fill('7.4')
+        if 'Acid demand test' not in pg.locator('#chemRows').inner_text():
+            fails.append('pool: missing measured acid demand guidance')
+        pg.locator('#phTarget').fill('6.5')
+        if pg.locator('#kvPh').inner_text() != 'Check reading':
+            fails.append('pool: invalid pH target not blocked')
+        pg.locator('#volValue').fill('')
+        for k in ('poolHero', 'kvVol', 'kvFc', 'kvPh', 'kvTa'):
+            if pg.locator('#' + k).inner_text().strip() != '—':
+                fails.append('pool: stale output after invalid volume: ' + k)
+        if errors:
+            fails.append('pool regression: ' + '; '.join(errors))
         b.close()
     httpd.shutdown()
     for r in rows: print(f'{r[0]:22} inputs={r[1]:2}  {r[2]}  {r[3]}')

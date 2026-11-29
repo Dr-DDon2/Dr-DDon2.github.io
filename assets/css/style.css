@@ -230,7 +230,10 @@ a:hover { text-decoration: underline; }
 .hint { font-size: .78rem; color: var(--muted); margin-top: 5px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-@media (max-width: 520px) { .row, .row-3 { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .row, .row-3 { grid-template-columns: 1fr; }
+  .panel { overflow-x: auto; }
+}
 
 .input-group { display: flex; }
 input[type="number"], input[type="text"], select, textarea {

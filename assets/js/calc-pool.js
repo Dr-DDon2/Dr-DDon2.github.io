@@ -27,21 +27,10 @@
      brings roughly 0.9 ppm of cyanuric acid with it. */
   var DICHLOR_CYA_PER_PPM = 0.9;
 
-  /* Acid and base doses are chart values at a total alkalinity near 100 ppm,
-     scaled with the actual alkalinity because that is what the acid consumes. */
-  var MURIATIC_OZ_PER_02 = 26;      /* fl oz per 0.2 pH drop per 10,000 gal */
-  var DRY_ACID_OZ_PER_02 = 10;      /* oz by weight per 0.2 pH drop per 10,000 gal */
-  var SODA_ASH_OZ_PER_02 = 6;       /* oz by weight per 0.2 pH rise per 10,000 gal */
-  var MURIATIC_TA_PER_GAL = 50;     /* ppm of TA removed by 1 gal per 10,000 gal */
-  var DRY_ACID_TA_PER_OZ = 0.31;    /* ppm of TA removed by 1 oz per 10,000 gal */
+  /* TA increase estimates for the stated pure products, not a dosing plan.
+     pH change needs a measured acid/base demand and a product-specific chart. */
   var BAKING_SODA_LB_PER_10PPM = 1.4;
   var SODA_ASH_LB_PER_10PPM = 0.89;
-
-  /* pH is a logarithmic scale and the chart values are approximate, so a
-     correction larger than this is split into separate additions with a
-     retest in between. Pouring a full multi-step dose at once is how pools
-     swing past the target and how vinyl liners and equipment get damaged. */
-  var MAX_PH_STEP = 0.4;
 
   function num(v) {
     if (typeof v === 'number') return isFinite(v) ? v : NaN;
@@ -214,67 +203,30 @@
     var taIn = i.ta || {};
     var taCurrent = num(taIn.current);
     var taTarget = num(taIn.target);
-    if (!isFinite(taCurrent)) taCurrent = 100;
-
     var phUp = null;
     var phDown = null;
     var phBlocked = null;
-    if (isFinite(phCurrent) && isFinite(phTarget)) {
-      if (phCurrent < 6.5 || phCurrent > 9.2) {
-        phBlocked = 'A pH of ' + phCurrent + ' is outside the range this chart covers (6.5 to 9.2). Check the reading before dosing.';
-      } else if (phTarget < phCurrent - 0.01) {
-        var drop = phCurrent - phTarget;
-        var taFactor = clamp(taCurrent / 100, 0.5, 2.2);
-        var muriaticTotalOz = (drop / 0.2) * MURIATIC_OZ_PER_02 * (gal / 10000) * taFactor;
-        var dryTotalOz = (drop / 0.2) * DRY_ACID_OZ_PER_02 * (gal / 10000) * taFactor;
-        var steps = Math.max(1, Math.ceil(drop / MAX_PH_STEP - 1e-9));
-        var stepDrop = drop / steps;
-        var muriaticOz = muriaticTotalOz / steps;
-        var dryOz = dryTotalOz / steps;
-        /* Acid works on carbonate alkalinity, so the same dose also removes TA;
-           the per-step figure is what one addition costs. */
-        var taDropFromMuriatic = (muriaticOz / 128) * MURIATIC_TA_PER_GAL * (10000 / gal);
-        var taDropFromDry = dryOz * DRY_ACID_TA_PER_OZ * (10000 / gal);
-        phDown = {
-          delta: -drop,
-          taFactor: taFactor,
-          steps: steps,
-          stepDrop: stepDrop,
-          split: steps > 1,
-          muriaticOz: muriaticOz,
-          muriaticTotalOz: muriaticTotalOz,
-          muriaticCups: muriaticOz / 8,
-          muriaticMl: muriaticOz * 29.5735,
-          dryAcidOz: dryOz,
-          dryAcidTotalOz: dryTotalOz,
-          dryAcidLb: dryOz / 16,
-          taDropMuriatic: taDropFromMuriatic,
-          taDropMuriaticTotal: (muriaticTotalOz / 128) * MURIATIC_TA_PER_GAL * (10000 / gal),
-          taDropDry: taDropFromDry
-        };
-      } else if (phTarget > phCurrent + 0.01) {
-        var rise = phTarget - phCurrent;
-        var sodaTotalOz = (rise / 0.2) * SODA_ASH_OZ_PER_02 * (gal / 10000);
-        var upSteps = Math.max(1, Math.ceil(rise / MAX_PH_STEP - 1e-9));
-        var sodaOz = sodaTotalOz / upSteps;
-        /* Soda ash also lifts TA a little: 6 oz per 10,000 gal is about 4 ppm. */
-        var taRise = (sodaOz / 6) * 4.2 * (10000 / gal);
-        phUp = {
-          delta: rise,
-          steps: upSteps,
-          stepRise: rise / upSteps,
-          split: upSteps > 1,
-          sodaOz: sodaOz,
-          sodaTotalOz: sodaTotalOz,
-          sodaLb: sodaOz / 16,
-          taRise: taRise
-        };
-      }
+    var phDirection = 'unknown';
+    var needsDemandTest = false;
+    if (!isFinite(phCurrent) || !isFinite(phTarget) ||
+        phCurrent < 6.5 || phCurrent > 9.2 || phTarget < 7.0 || phTarget > 7.8) {
+      phBlocked = 'Check the pH reading and enter a target from 7.0 to 7.8 for a residential pool.';
+    } else if (Math.abs(phTarget - phCurrent) > 0.01) {
+      phDirection = phTarget < phCurrent ? 'down' : 'up';
+      needsDemandTest = true;
+      phBlocked = (phDirection === 'down' ? 'Acid' : 'Base') +
+        ' demand test required. Use the test kit treatment chart and the product label; no pH dose is calculated.';
+    } else {
+      phDirection = 'none';
     }
 
     /* ---- total alkalinity ---- */
     var taDose = null;
-    if (isFinite(taCurrent) && isFinite(taTarget) && Math.abs(taTarget - taCurrent) > 0.5) {
+    var taBlocked = null;
+    if (!isFinite(taCurrent) || !isFinite(taTarget) || taCurrent < 0 || taTarget < 0 ||
+        taCurrent > 500 || taTarget > 500) {
+      taBlocked = 'Alkalinity is missing or outside the model input range (0–500 ppm, not a recommended operating range). Verify the reading and target with the product guidance or a qualified pool operator.';
+    } else if (Math.abs(taTarget - taCurrent) > 0.5) {
       if (taTarget > taCurrent) {
         var need = taTarget - taCurrent;
         taDose = {
@@ -284,23 +236,15 @@
           sodaAshLb: (need / 10) * SODA_ASH_LB_PER_10PPM * (gal / 10000)
         };
       } else {
-        var cut = taCurrent - taTarget;
-        var acidGal = (cut / MURIATIC_TA_PER_GAL) * (gal / 10000);
-        taDose = {
-          direction: 'down',
-          delta: cut,
-          muriaticGal: acidGal,
-          muriaticOz: acidGal * 128,
-          muriaticMl: acidGal * L_PER_GAL * 1000,
-          dryAcidLb: (cut / (DRY_ACID_TA_PER_OZ * 16)) * (gal / 10000)
-        };
+        taDose = { direction: 'down', delta: taCurrent - taTarget, requiresTest: true };
+        taBlocked = 'Acid also changes pH. Use a measured demand test, the product label and a qualified pool operator before lowering alkalinity.';
       }
     }
 
     /* ---- advice ---- */
     var notes = [];
     if (shock) {
-      notes.push('Do not swim until free chlorine falls below the shock level — usually a day or two, and longer at a high CYA.');
+      notes.push('Keep swimmers out during shock treatment. Follow the product label and retest both chlorine and pH before reopening; being below the shock target alone is not sufficient.');
     }
     if (currentFc >= targetFc && targetFc > 0) {
       notes.push('Free chlorine is already at or above the target, so no chlorine dose is shown. Test again in a few hours rather than adding more.');
@@ -316,30 +260,13 @@
     if (product === 'calhypo') {
       notes.push('Cal-hypo raises calcium hardness as it works. In a hard-water area it pushes the pool toward scale; check CH before using it every week.');
     }
-    if (phDown) {
-      if (phDown.split) {
-        notes.push('That is a ' + round(phDown.delta * -1, 1) + ' pH correction, so it is split into ' + phDown.steps +
-          ' doses of about ' + round(phDown.stepDrop, 2) + ' pH each. Add only the first dose (' + round(phDown.muriaticOz, 0) +
-          ' fl oz of muriatic acid) at one end with the pump running, circulate for 30 minutes, retest, and only then decide whether the next dose is still needed.');
-      } else {
-        notes.push('Add the acid slowly at one end of the pool with the pump running, circulate for 30 minutes and retest before adding anything else.');
-      }
-      notes.push('Acid lowers total alkalinity with the pH: one dose costs about ' + round(phDown.taDropMuriatic, 1) + ' ppm of TA.');
-    }
-    if (phUp) {
-      if (phUp.split) {
-        notes.push('That is a ' + round(phUp.delta, 1) + ' pH correction, so it is split into ' + phUp.steps +
-          ' doses of about ' + round(phUp.stepRise, 2) + ' pH each. Add only the first dose (' + round(phUp.sodaOz, 1) +
-          ' oz of soda ash), circulate for an hour, retest, and repeat only if the reading still calls for it.');
-      } else {
-        notes.push('Soda ash lifts pH fast. Add it, let the pump run for an hour, and test again before adding more.');
-      }
-    }
-    if (taDose && taDose.direction === 'down') {
-      notes.push('Lowering alkalinity with acid also lowers pH, so the process is acid plus aeration: dose, aerate until the pH comes back up, then dose again. Do not pour acid in one go to hit a 40 ppm drop.');
+    if (phBlocked) notes.push(phBlocked);
+    if (taBlocked) notes.push(taBlocked);
+    if (taDose && taDose.direction === 'up') {
+      notes.push('Alkalinity increase figures are estimates for the stated products, not a combined treatment plan. Follow the label, circulate and retest before any further adjustment.');
     }
     if (taCurrent > 120) {
-      notes.push('High total alkalinity makes the pH creep up all week. Treating the TA first usually solves the pH problem for good.');
+      notes.push('High total alkalinity can contribute to upward pH drift; confirm the readings and product guidance.');
     }
 
     return {
@@ -365,12 +292,14 @@
         up: phUp,
         down: phDown,
         blocked: phBlocked,
-        maxStep: MAX_PH_STEP
+        direction: phDirection,
+        needsDemandTest: needsDemandTest
       },
       ta: {
         current: isFinite(taCurrent) ? taCurrent : null,
         target: isFinite(taTarget) ? taTarget : null,
-        dose: taDose
+        dose: taDose,
+        blocked: taBlocked
       },
       notes: notes,
       round: round
@@ -385,7 +314,6 @@
     num: num,
     round: round,
     LIQUIDS: LIQUIDS,
-    MAX_PH_STEP: MAX_PH_STEP,
     CAL_HYPO_PCT: CAL_HYPO_PCT,
     DICHLOR_PCT: DICHLOR_PCT,
     GAL_PER_FT3: GAL_PER_FT3

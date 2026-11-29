@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""390 px mobile check for every page.
+"""Responsive checks for every page at phone and tablet widths.
 
 Checks horizontal overflow (document and body), console/page errors, NaN or
 Infinity text in the rendered results, that the Tools disclosure opens with its
 links actually on top of the page (not clipped inside the scrolling nav), that
 a menu link can be clicked through to its page, and that the theme toggle works.
 """
+import argparse
 import http.server
 import os
 import pathlib
@@ -20,8 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = [''] + [p.name for p in sorted(ROOT.iterdir())
                 if p.is_dir() and (p / 'index.html').exists()
                 and p.name not in ('tests', 'assets', 'downloads')]
-CHROME = '/workspace/.cache/chrome-test/chrome-headless-shell-linux64/chrome-headless-shell'
-LIBS = '/workspace/.cache/libs/usr/lib/x86_64-linux-gnu'
+WIDTHS = (320, 360, 375, 390, 430, 768)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -29,15 +29,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def main():
+def check(width, browser_name, executable_path):
     httpd = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(ROOT)))
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    os.environ['LD_LIBRARY_PATH'] = LIBS
+    extra_libs = os.environ.get('TOOLBENCH_LIBRARY_PATH')
+    if extra_libs:
+        os.environ['LD_LIBRARY_PATH'] = extra_libs + os.pathsep + os.environ.get('LD_LIBRARY_PATH', '')
     fails, rows = [], []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=CHROME)
-        page = browser.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=1)
+        options = {'executable_path': executable_path} if executable_path else {}
+        browser = getattr(pw, browser_name).launch(**options)
+        page = browser.new_page(viewport={'width': width, 'height': 1024 if width >= 768 else 844}, device_scale_factor=1)
         errors = []
         page.on('console', lambda m: errors.append(('console', m.type, m.text)) if m.type == 'error' else None)
         page.on('pageerror', lambda e: errors.append(('pageerror', str(e))))
@@ -107,12 +110,25 @@ def main():
         print(f'{r[0]:24} {r[1]:5} {r[2]:4} {r[3]:4} {r[4]:4} {r[5]:3} {str(r[6]):5} {r[7]}')
     print()
     if fails:
-        print('FAIL')
+        print(f'FAIL {browser_name} at {width}px')
         for f in fails:
             print(' -', f)
-        sys.exit(1)
-    print(f'PASS {len(rows)} pages at 390px: no overflow, no NaN/Infinity, no console errors, '
+        return False
+    print(f'PASS {len(rows)} pages ({browser_name}, {width}px): no overflow, no NaN/Infinity, no console errors, '
           f'Tools menu opens and is clickable on every page')
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--browser', choices=('chromium', 'webkit', 'firefox'), default='chromium')
+    parser.add_argument('--width', action='append', type=int, help='Repeat to select widths; default: phone and tablet widths')
+    parser.add_argument('--executable-path', help='Optional installed browser binary')
+    args = parser.parse_args()
+    executable = args.executable_path or (os.environ.get('TOOLBENCH_CHROMIUM_PATH') if args.browser == 'chromium' else None)
+    results = [check(width, args.browser, executable) for width in (args.width or WIDTHS)]
+    if not all(results):
+        sys.exit(1)
 
 
 if __name__ == '__main__':

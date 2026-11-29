@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-6474421720659911">
 <title>Pool Chlorine, Shock, pH &amp; Alkalinity Calculator</title>
-<meta name="description" content="Free pool chemical calculator: liquid chlorine, cal-hypo or dichlor for free chlorine and shock, plus soda ash, muriatic acid and baking soda doses in fl oz, cups and pounds for your pool volume.">
+<meta name="description" content="Estimate pool volume and chlorine or alkalinity-increase amounts, and check pH correction direction. Use a measured demand test and product label for pH and acid dosing.">
 <link rel="canonical" href="https://dr-ddon2.github.io/pool-chemical/">
 <meta name="theme-color" content="#4f46e5">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Pool Chlorine, Shock, pH &amp; Alkalinity Calculator">
-<meta property="og:description" content="Exact chlorine, shock, pH and total alkalinity doses for your pool volume, in the units on the bottle.">
+<meta property="og:description" content="Estimate chlorine and alkalinity-increase amounts for your pool volume, with pH demand-test guidance.">
 <meta property="og:url" content="https://dr-ddon2.github.io/pool-chemical/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Pool Chlorine, Shock, pH & Alkalinity Calculator","url":"https://dr-ddon2.github.io/pool-chemical/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate pool volume from dimensions, then dose liquid chlorine, cal-hypo or dichlor for free chlorine and shock, plus pH and total alkalinity adjustments."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pool Chlorine, Shock, pH & Alkalinity Calculator","url":"https://dr-ddon2.github.io/pool-chemical/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate pool volume and chlorine or alkalinity-increase amounts; check pH correction direction and use a demand test for pH and acid dosing."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How much liquid chlorine raises free chlorine by 1 ppm?","acceptedAnswer":{"@type":"Answer","text":"In 10,000 gallons, 12.8 fl oz of 10 percent liquid chlorine adds 1 ppm, and the same amount of 12.5 percent adds 1.25 ppm. Scale it with the pool: a 20,000 gallon pool needs 25.6 fl oz of 10 percent per ppm."}},
 {"@type":"Question","name":"How much shock does a 10,000 gallon pool need?","acceptedAnswer":{"@type":"Answer","text":"To go from 1 to 10 ppm you need about 9 ppm, which is 0.9 gal (115 fl oz) of 10 percent liquid chlorine, or 1.15 lb of 65 percent cal-hypo. If cyanuric acid is above 40 ppm the shock level is higher: SLAM is 40 percent of CYA, so CYA 50 means 20 ppm."}},
 {"@type":"Question","name":"Should I use cal-hypo or liquid chlorine?","acceptedAnswer":{"@type":"Answer","text":"Liquid chlorine adds nothing but salt and water, so it never raises stabiliser or calcium. Cal-hypo is easier to carry and store but raises calcium hardness, which becomes scale in hard water. Dichlor adds cyanuric acid and should not be a daily habit."}},
-{"@type":"Question","name":"How much muriatic acid lowers pH?","acceptedAnswer":{"@type":"Answer","text":"About 26 fl oz of 31.45 percent muriatic acid per 10,000 gallons drops pH by 0.2 at a total alkalinity near 100 ppm. Higher alkalinity needs more acid; lower needs less. The same dose also removes about 10 ppm of total alkalinity."}},
+{"@type":"Question","name":"How much muriatic acid lowers pH?","acceptedAnswer":{"@type":"Answer","text":"There is no universal dose for a given pH change. Use an acid demand test, the matching treatment chart and the product label; this calculator does not estimate acid or base amounts for pH correction."}},
 {"@type":"Question","name":"How do I raise total alkalinity?","acceptedAnswer":{"@type":"Answer","text":"Baking soda, at about 1.4 lb per 10,000 gallons for every 10 ppm. It barely moves pH, which is exactly why it is the right chemical for alkalinity and soda ash is the right one for pH."}},
 {"@type":"Question","name":"Why does my pH keep climbing?","acceptedAnswer":{"@type":"Answer","text":"Usually high total alkalinity, or aeration from a waterfall or salt cell. Fix the alkalinity to 80 to 120 ppm first and the pH drift usually stops. Adding pH down every week without addressing TA is a treadmill."}}]}
 </script>
@@ -191,7 +191,7 @@
           </div>
           <div class="field">
             <label for="phTarget">Target pH</label>
-            <input id="phTarget" type="number" inputmode="decimal" min="6.5" max="9.2" step="0.1" value="7.4">
+            <input id="phTarget" type="number" inputmode="decimal" min="7.0" max="7.8" step="0.1" value="7.4">
           </div>
         </div>
 
@@ -214,7 +214,7 @@
         </div>
 
         <div class="note">
-          <strong>One dose at a time.</strong> Chlorine, acid and stabiliser interact. Add chlorine first, circulate, then adjust pH, then alkalinity. Do not add two chemicals to the same spot in one afternoon, and never mix acid with chlorine in any container.
+          <strong>One treatment at a time.</strong> Follow each product label, use appropriate protective equipment, circulate and retest before another adjustment. Never mix chlorine with acid or other pool chemicals. Only pre-dissolve when the label specifically instructs it.
         </div>
       </section>
 
@@ -251,8 +251,8 @@
 
     <section class="prose">
       <h2>What this calculator answers</h2>
-      <p>Pool chemistry is arithmetic plus one reading. The reading comes from a test kit; the arithmetic is a dilution: how much of a chemical, at what strength, in how much water. Everything that goes wrong with a pool — a cloudy pool after shocking, a pH that will not settle, chlorine that vanishes overnight — starts with one of those two inputs being wrong, and the volume is the one people guess.</p>
-      <p>This page asks for the pool's dimensions and works the volume out itself, then converts your readings into doses for the product you actually have. A jug of 12.5 percent liquid chlorine is 25 percent stronger than a jug of 10 percent; a pool calculator that assumes one of them quietly under- or overdoses every time. The same applies to cal-hypo at 65 or 73 percent, and to dichlor, which also drags cyanuric acid into the pool with every dose.</p>
+      <p>Chlorine and alkalinity concentration changes can be estimated from water volume and product strength. pH is different: it is logarithmic, and the response to acid or base depends on the water's buffering chemistry.</p>
+      <p>This tool estimates chlorine and alkalinity-increase quantities for the stated concentrations and identifies the direction of a pH correction. It does not prescribe acid or base quantities for changing pH, or acid quantities for lowering alkalinity. Use the actual product label and a measured demand test.</p>
 
       <h2>Volume first, because every dose depends on it</h2>
       <p>A rectangular pool is length times width times average depth in cubic feet, and 7.48 gallons to the cubic foot. A 30 by 15 foot pool at 5 feet average depth is 2,250 cubic feet, or 16,830 gallons. A round pool is π times the radius squared times depth, which is why an 18 foot above-ground pool at 4 feet holds only 7,600 gallons — a third of the rectangular pool that looks twice its size.</p>
@@ -281,12 +281,11 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
         <p>Cal-hypo 65 needs 9 × 15,000 × 3.785 ÷ 294,835 = 1.73 lb, and dichlor 56 needs 2.01 lb plus about 8 ppm of cyanuric acid it did not need. In a pool already at CYA 40, the dichlor dose is the one that turns a short-term fix into a long-term problem.</p>
       </div>
 
-      <h2>Worked example: pH and alkalinity in one afternoon</h2>
+      <h2>Worked example: deciding whether to adjust pH</h2>
       <div class="example">
-        <div class="ex-head">The acid does two jobs at once</div>
-        <p>A 20,000 gallon pool reads pH 7.8, TA 110, and the goal is 7.4. Dropping pH by 0.4 at TA 110 needs 0.4 ÷ 0.2 × 26 × 2 × 1.1 = 114 fl oz of 31.45 percent muriatic acid — about 3.5 quarts, added slowly at the deep end with the pump running.</p>
-        <p>That 0.4 drop is the calculator's single-dose limit. Ask for 7.8 to 7.0 and it splits the job into two doses and shows only the first, because adding a 0.8 pH correction in one pour is how a pool overshoots into the sixes and how a vinyl liner or a heater gets damaged. Add, circulate for half an hour, retest, and only then decide whether the second dose is still needed.</p>
-        <p>That same dose removes about 22 ppm of total alkalinity, taking TA from 110 to 88 — which is inside the target range by accident. Had TA been 60, the acid would have pushed it to 38 and the pH would have become unstable in the other direction, which is why the calculator scales the dose with the alkalinity and reports the side effect rather than hiding it.</p>
+        <div class="ex-head">Measure the demand, not just the pH difference</div>
+        <p>A 20,000 gallon pool reads pH 7.8 and total alkalinity 110 ppm, with a target of 7.4. The direction is downward, but the 0.4 difference does not establish a safe acid amount. A measured acid demand test and its matching treatment chart are needed. Retest after any adjustment according to the product label.</p>
+        <p>The <a href="https://www.cdc.gov/healthy-swimming/about/home-pool-and-hot-tub-water-treatment-and-testing.html">CDC residential pool guidance</a> recommends pH 7.0–7.8. <a href="https://www.taylortechnologies.com/Image/GetDocument/en/772/5145.pdf">Taylor's test instructions</a> describe acid and base demand testing with corresponding treatment tables.</p>
       </div>
 
       <h2>Worked example: a small above-ground pool</h2>
@@ -298,7 +297,7 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
 
       <h2>pH, total alkalinity and why they fight</h2>
       <p>pH measures acidity; total alkalinity measures the water's resistance to pH change. They are related but not the same, and confusing them is the single most common pool-chemistry error. Baking soda raises TA and barely touches pH. Soda ash raises pH and raises TA a little. Muriatic acid lowers both, which is why “just add pH down” every week eventually leaves a pool with no buffering capacity at all.</p>
-      <p>The order that works: get TA into 80 to 120 ppm first, because it is the buffer that keeps pH where you put it. Then adjust pH. If TA is high and pH is high, lower both with acid and aerate the water — the aeration drives off CO₂ and brings pH back up without bringing TA back. That is the process the notes on this page are describing when it says acid plus aeration rather than one big dose.</p>
+      <p>Test pH and TA together and follow the product's treatment chart and applicable requirements. Acid changes both pH and TA; the calculator does not combine separate chemical estimates into a single dosing schedule.</p>
 
       <h2>Frequently asked questions</h2>
       <details class="faq"><summary>How much chlorine do I add to a 10,000 gallon pool?</summary>
@@ -310,11 +309,14 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
       <details class="faq"><summary>Can I use household bleach instead of pool chlorine?</summary>
         <div class="faq-body"><p>Plain 6 percent sodium hypochlorite with no additives, yes — but it takes 1.67 times the volume of 10 percent, and many household bleaches now contain thickeners or scents that leave residue. It also degrades fast in storage, so the strength on the bottle may be optimistic by the time you use it.</p></div>
       </details>
+      <details class="faq"><summary>How much muriatic acid lowers pH?</summary>
+        <div class="faq-body"><p>There is no universal dose for a given pH change. Use an acid demand test, the matching treatment chart and the product label; this calculator does not estimate acid or base amounts for pH correction.</p></div>
+      </details>
       <details class="faq"><summary>How long after shocking can I swim?</summary>
-        <div class="faq-body"><p>Until free chlorine falls below the shock level, which is usually 24 to 48 hours in sunlight and can be much longer at a high CYA. Never swim above the SLAM level: at 20 ppm the water irritates eyes and bleaches swimwear. Test before swimming rather than counting hours.</p></div>
+        <div class="faq-body"><p>Keep swimmers out during treatment. Follow the product label and retest chlorine and pH before reopening. Being below the shock target alone does not establish that the water is suitable for swimming.</p></div>
       </details>
       <details class="faq"><summary>Is cal-hypo safe for a vinyl pool?</summary>
-        <div class="faq-body"><p>Yes, and it is the usual choice for vinyl liners because it does not raise pH the way liquid chlorine does. Pre-dissolve it in a bucket of pool water first — undissolved granules sitting on a liner leave a bleached spot that never fades — and never mix it with dichlor or trichlor in the same container.</p></div>
+        <div class="faq-body"><p>Check that the product is approved for your pool surface and follow its label. Undissolved granules may damage a liner. Only pre-dissolve a chemical when its label specifically directs it, and never mix different pool chemicals.</p></div>
       </details>
       <details class="faq"><summary>Why is my cyanuric acid so high?</summary>
         <div class="faq-body"><p>Trichlor tablets and dichlor granules both add stabiliser, and it never evaporates or gets filtered out. Two seasons of tablets in a floater can put CYA above 100 ppm, at which point chlorine stops working properly. The only fix is a partial drain and refill — usually a third to a half of the pool.</p></div>
@@ -322,7 +324,7 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
 
       <h2>Before you dose</h2>
       <p>Test with a proper kit rather than strips: a strip reads free chlorine in steps of 1 ppm and CYA in steps of 20, which is not enough resolution to dose safely. Write the readings down with the time, because chlorine loss overnight is the best indicator of whether the water is clean. And measure the volume once, properly, so that every dose afterwards is right the first time.</p>
-      <p class="small muted">This calculator gives doses from standard product strengths and chart values. Product concentration and pool volume vary; start with 75 percent of any dose, circulate for an hour and retest. Handle all pool chemicals with gloves and eye protection, never mix them, and follow the label over this page whenever the two disagree.</p>
+      <p class="small muted">Concentration-change calculations are estimates, not a treatment or reopening instruction. Follow the product label over this page and use proper protective equipment. See <a href="https://www.cdc.gov/healthy-swimming/toolkit/pool-chemical-safety.html">CDC pool chemical safety</a>. For pH correction or acid treatment, use a measured demand test and its matching chart; contact a qualified pool operator if unsure.</p>
 
       <div class="related">
         <a href="/aquarium-stocking/"><strong>Aquarium stocking &amp; filter</strong><small>The same water chemistry at a much smaller scale</small></a>
@@ -382,7 +384,7 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
   </div>
 </footer>
 
-<script src="/assets/js/calc-pool.js"></script>
+<script src="/assets/js/calc-pool.js?v=20261129i"></script>
 <script>
 (function () {
   'use strict';
@@ -465,6 +467,8 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
       $('poolError').textContent = r.error;
       $('poolHero').textContent = '—';
       $('poolSub').textContent = r.error;
+      ['kvVol','kvFc','kvPh','kvTa'].forEach(function (id) { $(id).textContent = '—'; });
+      $('poolNotes').textContent = '';
       $('chlorTable').querySelector('tbody').innerHTML = '';
       $('chemRows').innerHTML = '';
       return;
@@ -480,51 +484,31 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
 
     $('kvVol').innerHTML = fmt(r.volumeGal, 0) + ' <small>gal</small>';
     $('kvFc').innerHTML = fmt(r.fc.delta, 1) + ' <small>ppm</small>';
-    $('kvPh').textContent = r.ph.up ? '+ soda ash' : (r.ph.down ? '− acid' : 'in range');
-    $('kvTa').textContent = r.ta.dose ? (r.ta.dose.direction === 'up' ? '+' + fmt(r.ta.dose.delta, 0) + ' ppm' : '−' + fmt(r.ta.dose.delta, 0) + ' ppm') : 'in range';
+    $('kvPh').textContent = r.ph.needsDemandTest ? 'Demand test' : (r.ph.blocked ? 'Check reading' : 'No change');
+    $('kvTa').textContent = r.ta.blocked ? 'Check / test' : (r.ta.dose ? '+' + fmt(r.ta.dose.delta, 0) + ' ppm' : 'No change');
 
     var rows = '';
     r.fc.liquids.forEach(function (l) {
       rows += '<tr' + (sel.key === l.key ? ' class="is-active"' : '') + '><td>' + l.label + '</td><td>' + liquidDose(l.gallons) + '</td><td>' + fmt(l.ppmPerGal, 2) + ' ppm/gal</td></tr>';
     });
-    rows += '<tr' + (sel.key === 'calhypo' ? ' class="is-active"' : '') + '><td>Cal-hypo 65% granular</td><td>' + dryDose(r.fc.calHypo.lb) + '</td><td>' + fmt(1 / (r.fc.calHypo.lb / Math.max(r.fc.delta, 0.0001)), 2) + ' ppm/lb</td></tr>';
+    rows += '<tr' + (sel.key === 'calhypo' ? ' class="is-active"' : '') + '><td>Cal-hypo 65% granular</td><td>' + dryDose(r.fc.calHypo.lb) + '</td><td>' + fmt(1 / P.dryDose(1, r.volumeGal, P.CAL_HYPO_PCT).lb, 2) + ' ppm/lb</td></tr>';
     rows += '<tr' + (sel.key === 'dichlor' ? ' class="is-active"' : '') + '><td>Dichlor 56% granular</td><td>' + dryDose(r.fc.dichlor.lb) + '</td><td>+' + fmt(r.fc.cyaAdded, 1) + ' ppm CYA</td></tr>';
     $('chlorTable').querySelector('tbody').innerHTML = rows;
 
     var chem = '';
-    if (r.ph.down) {
-      var downLabel = r.ph.down.split
-        ? 'Muriatic acid 31.45%, first of ' + r.ph.down.steps + ' doses (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')'
-        : 'Muriatic acid 31.45% (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')';
-      chem += '<div class="breakdown-row"><span>' + downLabel + '</span><span class="v">' + fmt(r.ph.down.muriaticOz, 0) + ' fl oz</span></div>';
-      chem += '<div class="breakdown-row"><span>Dry acid, same first dose</span><span class="v">' + fmt(r.ph.down.dryAcidOz, 1) + ' oz</span></div>';
-      if (r.ph.down.split) {
-        chem += '<div class="breakdown-row"><span>Full correction, split into ' + r.ph.down.steps + ' doses</span><span class="v">' + fmt(r.ph.down.muriaticTotalOz, 0) + ' fl oz total</span></div>';
-      }
-      chem += '<div class="breakdown-row"><span>Alkalinity one dose removes</span><span class="v">− ' + fmt(r.ph.down.taDropMuriatic, 0) + ' ppm</span></div>';
-    } else if (r.ph.up) {
-      var upLabel = r.ph.up.split
-        ? 'Soda ash, first of ' + r.ph.up.steps + ' doses (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')'
-        : 'Soda ash (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')';
-      chem += '<div class="breakdown-row"><span>' + upLabel + '</span><span class="v">' + fmt(r.ph.up.sodaOz, 1) + ' oz</span></div>';
-      if (r.ph.up.split) {
-        chem += '<div class="breakdown-row"><span>Full correction, split into ' + r.ph.up.steps + ' doses</span><span class="v">' + fmt(r.ph.up.sodaTotalOz, 1) + ' oz total</span></div>';
-      }
-      chem += '<div class="breakdown-row"><span>Alkalinity one dose adds</span><span class="v">+ ' + fmt(r.ph.up.taRise, 1) + ' ppm</span></div>';
+    if (r.ph.needsDemandTest) {
+      chem += '<div class="breakdown-row"><span>pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) +
+        '</span><span class="v">' + (r.ph.direction === 'down' ? 'Acid' : 'Base') + ' demand test</span></div>';
     } else if (r.ph.blocked) {
-      chem += '<div class="breakdown-row"><span>pH</span><span class="v">check the reading</span></div>';
+      chem += '<div class="breakdown-row"><span>pH</span><span class="v">check reading</span></div>';
     } else {
       chem += '<div class="breakdown-row"><span>pH</span><span class="v">no adjustment</span></div>';
     }
 
-    if (r.ta.dose) {
-      if (r.ta.dose.direction === 'up') {
-        chem += '<div class="breakdown-row"><span>Baking soda, +' + fmt(r.ta.dose.delta, 0) + ' ppm TA</span><span class="v">' + fmt(r.ta.dose.bakingSodaLb, 2) + ' lb</span></div>';
-        chem += '<div class="breakdown-row"><span>Soda ash for the same TA rise</span><span class="v">' + fmt(r.ta.dose.sodaAshLb, 2) + ' lb</span></div>';
-      } else {
-        chem += '<div class="breakdown-row"><span>Muriatic acid, −' + fmt(r.ta.dose.delta, 0) + ' ppm TA</span><span class="v">' + fmt(r.ta.dose.muriaticOz, 0) + ' fl oz</span></div>';
-        chem += '<div class="breakdown-row"><span>Dry acid for the same drop</span><span class="v">' + fmt(r.ta.dose.dryAcidLb, 2) + ' lb</span></div>';
-      }
+    if (r.ta.blocked) {
+      chem += '<div class="breakdown-row"><span>Total alkalinity</span><span class="v">check / test before dosing</span></div>';
+    } else if (r.ta.dose && r.ta.dose.direction === 'up') {
+      chem += '<div class="breakdown-row"><span>Baking soda estimate, +' + fmt(r.ta.dose.delta, 0) + ' ppm TA</span><span class="v">' + fmt(r.ta.dose.bakingSodaLb, 2) + ' lb</span></div>';
     } else {
       chem += '<div class="breakdown-row"><span>Total alkalinity</span><span class="v">no adjustment</span></div>';
     }

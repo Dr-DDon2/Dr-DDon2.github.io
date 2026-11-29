@@ -234,7 +234,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
 
       <h2>Fuses, and why the fuse is part of the cable decision</h2>
       <p>A fuse protects the cable, not the appliance. Put it at the battery end of the positive cable, sized at 125 percent of the load's continuous current and never larger than the cable's ampacity — otherwise the cable melts before the fuse blows, which is the one failure mode this whole exercise exists to prevent. The conductor is sized on the same 125 percent figure (NEC 210.19(A)), so the cable can carry the fuse that protects it: a 150 A continuous load needs 188 A of ampacity, which is 3/0 copper, because 1/0 is rated exactly 150 A and would be left with a 200 A fuse it cannot survive. A short circuit at the far end of a 12 ft 8 AWG run is a dead short across 12 V through 0.019 Ω of copper; the current is limited only by the battery's own internal resistance, which is why the fuse has to be there and be close to the battery.</p>
-      <p>Fuse sizes come in steps, and 1.25 times an odd current rarely lands on one. A 30 A load takes a 40 A fuse; a 60 A load takes an 80 A. If the next standard size up exceeds the cable ampacity, the cable is too small for the load, not the fuse too big for the cable. The calculator flags that case rather than quietly rounding down.</p>
+      <p>Fuse sizes come in steps: a 30 A load takes a 40 A fuse, and a 60 A load takes an 80 A fuse under this model. If the next listed rating exceeds the selected cable ampacity, the calculator increases the cable size; if no cable meets all three limits, it makes no recommendation. This is a screening estimate, not a circuit design: verify equipment ratings, fuse DC voltage and interrupting capacity, temperature, installation method and the applicable electrical rules with a qualified designer.</p>
 
       <h2>Common mistakes on 12 V wiring</h2>
       <ul>
@@ -328,7 +328,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
   </div>
 </footer>
 
-<script src="/assets/js/calc-dcwire.js?v=20261129h"></script>
+<script src="/assets/js/calc-dcwire.js?v=20261129i"></script>
 <script>
 (function () {
   'use strict';
@@ -383,6 +383,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
       $('dcError').textContent = r.error;
       $('dcHero').textContent = '—';
       $('dcSub').textContent = r.error;
+      ['kvVolts','kvDrop','kvLoss','kvFuse'].forEach(function (id) { $(id).textContent = '—'; });
       $('awgTable').querySelector('tbody').innerHTML = '';
       $('dcNotes').textContent = '';
       $('dcFuseNote').textContent = '';
@@ -390,19 +391,17 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
     }
     $('dcError').hidden = true;
 
-    $('dcHero').textContent = r.adequate ? r.awg + ' AWG' : 'No size in table';
+    $('dcHero').textContent = r.adequate ? r.awg + ' AWG' : 'No suitable combination';
     $('dcSub').textContent = !r.adequate
-      ? (r.beyondAmpacity
-        ? 'This load needs ' + fmt(r.ampacityRequired, 0) + ' A of conductor ampacity, more than 4/0 carries. Raise the voltage, parallel the runs or shorten the circuit.'
-        : 'Even 4/0 cannot hold ' + fmt(r.maxDropPct, 1) + '% drop over this run. Shorten it or raise the system voltage.')
+      ? 'No listed cable and fuse meet the selected voltage-drop and current limits. See the diagnostic table; do not build this circuit from this estimate.'
       : (r.conductor === 'al' ? 'Aluminium' : 'Copper') + ', ' +
         fmt(r.mm2, r.mm2 < 10 ? 2 : 0) + ' mm² — ' + fmt(r.dropV, 2) + ' V drop (' + fmt(r.dropPct, 1) +
         '%) over ' + fmt(r.roundTripFt, 0) + ' ft round trip at ' + fmt(r.amps, 1) + ' A';
 
-    $('kvVolts').innerHTML = fmt(r.voltsAtLoad, 2) + ' <small>V</small>';
-    $('kvDrop').innerHTML = fmt(r.dropV, 2) + ' <small>V</small>';
-    $('kvLoss').innerHTML = fmt(r.lossW, 1) + ' <small>W</small>';
-    $('kvFuse').innerHTML = fmt(r.fuse, r.fuse % 1 ? 1 : 0) + ' <small>A</small>';
+    $('kvVolts').innerHTML = r.adequate ? fmt(r.voltsAtLoad, 2) + ' <small>V</small>' : '—';
+    $('kvDrop').innerHTML = r.adequate ? fmt(r.dropV, 2) + ' <small>V</small>' : '—';
+    $('kvLoss').innerHTML = r.adequate ? fmt(r.lossW, 1) + ' <small>W</small>' : '—';
+    $('kvFuse').innerHTML = r.adequate ? fmt(r.fuse, r.fuse % 1 ? 1 : 0) + ' <small>A</small>' : '—';
 
     var rows = r.table.map(function (s) {
       var cls = s.isChosen ? ' class="is-active"' : '';
@@ -413,9 +412,11 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
     }).join('');
     $('awgTable').querySelector('tbody').innerHTML = rows;
 
-    $('dcFuseNote').innerHTML = '<strong>Fuse:</strong> ' + fmt(r.fuse, r.fuse % 1 ? 1 : 0) + ' A at the battery end (' +
-      fmt(r.amps, 1) + ' A × 1.25 = ' + fmt(r.fuseNeeded, 1) + ' A, rounded up to the next standard size). ' +
-      (r.adequate && r.ampacity ? 'That cable carries ' + r.ampacity + ' A, ' + (r.fuseOk ? 'so the fuse protects it.' : 'which is less than the fuse — go up a size.') : 'No cable in this table can carry the load and its 125 percent fuse — do not build this circuit as sized.');
+    $('dcFuseNote').innerHTML = r.adequate
+      ? '<strong>Fuse estimate:</strong> ' + fmt(r.fuse, r.fuse % 1 ? 1 : 0) + ' A (' +
+        fmt(r.amps, 1) + ' A × 1.25 = ' + fmt(r.fuseNeeded, 1) + ' A, rounded up). Cable ampacity: ' +
+        r.ampacity + ' A under the table assumptions. Verify DC ratings and installation conditions.'
+      : '<strong>No fuse recommendation.</strong> The listed cable and fuse combination does not satisfy all model limits.';
 
     $('dcNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
   }

@@ -971,8 +971,9 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   near('P1 free chlorine needed', p1.fc.delta, 2, 0.001);
   near('P1 10 percent dose in gallons', p1.fc.selected.gallons, 0.4, 0.0001);
   near('P1 10 percent dose in fl oz', p1.fc.selected.flOz, 51.2, 0.01);
-  near('P1 muriatic acid for 0.4 pH', p1.ph.down.muriaticOz, 104, 0.5);
-  near('P1 acid also cuts TA', p1.ph.down.taDropMuriatic, 20.31, 0.05);
+  eq('P1 pH direction down', p1.ph.direction, 'down');
+  eq('P1 requires acid demand test', p1.ph.needsDemandTest, true);
+  eq('P1 no unverified acid dose', p1.ph.down, null);
 
   var p2 = Pool.compute({
     volumeMode: 'shape', dims: { shape: 'rect', unit: 'ft', length: 20, width: 40, depth: 4.5 },
@@ -1007,7 +1008,8 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
     volumeMode: 'gallons', gallons: 10000, fc: { current: 1, target: 3 }, ta: { current: 140, target: 100 }
   });
   eq('P6 alkalinity down', p6.ta.dose.direction, 'down');
-  near('P6 acid gallons for 40 ppm', p6.ta.dose.muriaticGal, 0.8, 0.001);
+  eq('P6 lower TA requires test', p6.ta.dose.requiresTest, true);
+  eq('P6 no acid quantity', 'muriaticGal' in p6.ta.dose, false);
 
   var p7 = Pool.compute({ volumeMode: 'liters', liters: 50000, fc: { current: 1, target: 3 } });
   near('P7 litres to gallons', p7.volumeGal, 13208.6, 1);
@@ -1026,7 +1028,15 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
     volumeMode: 'gallons', gallons: 10000, fc: { current: 2, target: 3 }, ph: { current: 7.2, target: 7.6 },
     ta: { current: 100, target: 100 }
   });
-  near('P10 soda ash for 0.4 pH', p10.ph.up.sodaOz, 12, 0.05);
+  eq('P10 pH direction up', p10.ph.direction, 'up');
+  eq('P10 requires base demand test', p10.ph.needsDemandTest, true);
+  eq('P10 no unverified base dose', p10.ph.up, null);
+  var p11 = Pool.compute({gallons:10000, ph:{current:7.8,target:6.5}, ta:{current:100,target:100}});
+  eq('P11 target outside residential range is blocked', p11.ph.direction, 'unknown');
+  ok('P11 no pH dose for invalid target', p11.ph.blocked && p11.ph.up === null && p11.ph.down === null);
+  var p12 = Pool.compute({gallons:10000, ph:{current:7.4,target:7.4}, ta:{current:'',target:120}});
+  eq('P12 missing measured TA does not imply 100 ppm', p12.ta.dose, null);
+  ok('P12 missing measured TA is reported', !!p12.ta.blocked);
 
   /* ---------------- 17. 12V/24V DC wire gauge ---------------- */
   var w1 = DcWire.compute({
@@ -1104,6 +1114,21 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   eq('W12 marks the answer as not buildable', w12.adequate, false);
   ok('W12 impossible run still reports the largest cable', w12.awg === '4/0' && w12.dropPct > 1);
   ok('W12 carries the 4/0 limit out', w12.beyondDrop === true && w12.beyondAmpacity === true);
+  var w13 = DcWire.compute({voltage:12,current:65,length:1,conductor:'cu',maxDropPct:3});
+  eq('W13 next fuse upsize', w13.awg, '3');
+  eq('W13 fuse is 90 A', w13.fuse, 90);
+  eq('W13 complete combination passes', w13.adequate, true);
+  eq('W13 limited by rounded fuse', w13.limitedBy, 'fuse');
+  var w14 = DcWire.compute({voltage:12,current:182,length:1,conductor:'cu',maxDropPct:3});
+  eq('W14 conductor alone passes', w14.wireAdequate, true);
+  eq('W14 no combination for 250 A fuse', w14.adequate, false);
+  eq('W14 fuse does not fit', w14.fuseOk, false);
+  eq('W14 table shows no recommended row', w14.table.some(function(s){return s.isChosen;}), false);
+  var w15 = DcWire.compute({voltage:12,current:800,length:1,conductor:'cu',maxDropPct:3});
+  eq('W15 fuse above listed range is null', w15.fuse, null);
+  eq('W15 no recommendation', w15.adequate, false);
+  var w16 = DcWire.compute({voltage:12,current:1e308,length:1,conductor:'cu',maxDropPct:3});
+  ok('W16 extreme load returns a readable error', !!w16.error);
 
   /* ---------------- 18. Epoxy resin volume and mix ---------------- */
   var e1 = Epoxy.compute({

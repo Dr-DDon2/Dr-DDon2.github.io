@@ -60,7 +60,7 @@
     for (var i = 0; i < FUSES.length; i++) {
       if (FUSES[i] >= amps - 1e-9) return FUSES[i];
     }
-    return FUSES[FUSES.length - 1];
+    return null; /* no listed fuse can carry the required current */
   }
 
   /* Smallest standard size whose ampacity carries the load, or null when the
@@ -117,7 +117,9 @@
 
     /* A = 2 rho I L / E, with L one-way: circular mils required for the drop. */
     var cmRequired = rho * amps * roundTripFt / maxDropV;
-
+    if (![amps, roundTripFt, maxDropV, cmRequired, amps * amps * rho * roundTripFt].every(Number.isFinite)) {
+      return { error: 'The entered circuit is outside the numerical range of this calculator.' };
+    }
     var dropPicked = null;
     for (var s = 0; s < SIZES.length; s++) {
       if (SIZES[s].cm >= cmRequired) { dropPicked = SIZES[s]; break; }
@@ -129,6 +131,10 @@
        ends up on 1/0 cable with a 200 A fuse it cannot survive. */
     var ampacityRequired = amps * 1.25;
     var ampPicked = sizeForAmpacity(ampacityRequired, conductor);
+    var fuseNeeded = ampacityRequired;
+    var fuse = nextFuse(fuseNeeded);
+    var fusePicked = fuse === null ? null : sizeForAmpacity(fuse, conductor);
+    var beyondFuse = !fusePicked;
 
     var chosen = dropPicked;
     var limitedBy = 'voltage drop';
@@ -147,6 +153,11 @@
       chosen = ampPicked;
       limitedBy = 'ampacity';
     }
+    if (!beyondDrop && !beyondAmpacity && fusePicked &&
+        SIZES.indexOf(fusePicked) > SIZES.indexOf(chosen)) {
+      chosen = fusePicked;
+      limitedBy = 'fuse';
+    }
     if (beyondDrop && beyondAmpacity) limitedBy = 'both';
 
     var ampacity = ampacityOf(chosen, conductor);
@@ -155,10 +166,10 @@
     var dropPct = dropV / voltage * 100;
     var voltsAtLoad = voltage - dropV;
     var lossW = amps * amps * resistance;
-    var fuseNeeded = amps * 1.25;
-    var fuse = nextFuse(fuseNeeded);
-    var fuseOk = ampacity === null || ampacity === undefined ? null : fuse <= ampacity;
-    var adequate = !beyondDrop && !beyondAmpacity; /* a real size exists for both limits */
+    var fuseOk = fuse !== null && fuse >= fuseNeeded - 1e-9 &&
+      ampacity !== null && ampacity !== undefined && fuse <= ampacity;
+    var wireAdequate = !beyondDrop && !beyondAmpacity;
+    var adequate = wireAdequate && !beyondFuse && fuseOk;
 
     var table = SIZES.map(function (size) {
       var r = rho * roundTripFt / size.cm;
@@ -174,7 +185,8 @@
         lossW: amps * amps * r,
         passesDrop: d <= maxDropV + 1e-9,
         passesAmp: amp === null || amp === undefined ? false : amp >= ampacityRequired,
-        isChosen: size.awg === chosen.awg
+        passesFuse: fuse !== null && amp !== null && amp !== undefined && amp >= fuse,
+        isChosen: adequate && size.awg === chosen.awg
       };
     });
 
@@ -186,7 +198,8 @@
     }
     if (beyondAmpacity) {
       notes.push('A ' + amps.toFixed(1) + ' A continuous load needs ' + round(ampacityRequired, 1) +
-        ' A of conductor ampacity, above the 230 A of 4/0 copper in this table. Use parallel conductors, a higher system voltage, or a listed assembly sized for the load.');
+        ' A of conductor ampacity, above the ' + ampacityOf(SIZES[SIZES.length - 1], conductor) +
+        ' A limit of 4/0 for this conductor. Consult a qualified designer for a larger circuit or higher system voltage.');
     }
     if (beyondDrop) {
       notes.push('Even 4/0 cannot hold the drop under ' + maxDropPct + ' percent over ' + round(lengthFt, 1) +
@@ -195,8 +208,12 @@
     if (conductor === 'al') {
       notes.push('Aluminium needs roughly 60 percent more cross-section than copper for the same drop, and it needs terminals rated for aluminium. On a boat or a van, tinned copper is the usual choice.');
     }
-    if (fuseOk === false) {
-      notes.push('A ' + fuse + ' A fuse is larger than this cable can carry (' + ampacity + ' A). Use ' + chosen.awg + ' AWG or a smaller fuse.');
+    if (limitedBy === 'fuse') {
+      notes.push('The next listed fuse is ' + fuse + ' A, so the conductor was increased to ' +
+        chosen.awg + ' AWG to carry that fuse as well as the continuous load.');
+    }
+    if (beyondFuse || !fuseOk) {
+      notes.push('No suitable cable and fuse combination in this table meets all current limits. Do not substitute a smaller fuse or build this circuit from this estimate.');
     }
     if (maxDropPct >= 10) {
       notes.push('A 10 percent drop takes a 12 V battery to 10.8 V at the load, which is a flat battery. Keep lighting and electronics under 3 percent and run motors on their own circuit.');
@@ -226,7 +243,9 @@
       ampPickedAwg: ampPicked ? ampPicked.awg : null,
       ampacity: ampacity,
       ampacityRequired: ampacityRequired,
+      wireAdequate: wireAdequate,
       adequate: adequate,
+      beyondFuse: beyondFuse,
       beyondDrop: beyondDrop,
       beyondAmpacity: beyondAmpacity,
       resistance: resistance,

@@ -67,7 +67,19 @@ def ok(name, cond, detail=""):
 
 
 def run(expr):
-    return json.loads(ctx.eval(f"JSON.stringify(({expr}))"))
+    # JSON.stringify would otherwise silently map NaN and infinities to null.
+    checked = """
+    function (key, value) {
+      if (typeof value === 'number' && !Number.isFinite(value)) {
+        throw new Error('Non-finite calculation result at key: ' + key);
+      }
+      return value;
+    }
+    """
+    try:
+        return json.loads(ctx.eval("JSON.stringify((" + expr + "), " + checked + ")"))
+    except quickjs.JSException as exc:
+        raise AssertionError(f"JavaScript result validation failed for {expr}: {exc}") from exc
 
 
 def finite_all(obj, path=""):
@@ -82,6 +94,15 @@ def finite_all(obj, path=""):
     elif isinstance(obj, float) and not math.isfinite(obj):
         bad.append(path)
     return bad
+# Prove the check detects bad numeric leaves while allowing legitimate null.
+eq("legitimate null survives serialization", run("({value:null})")["value"], None)
+for invalid in ("NaN", "Infinity", "-Infinity"):
+    try:
+        run("({nested:[{value:" + invalid + "}]})")
+    except AssertionError:
+        ok("non-finite leaf rejected: " + invalid, True)
+    else:
+        ok("non-finite leaf rejected: " + invalid, False)
 
 
 # ---------------------------------------------------------------- 1 concrete
@@ -369,13 +390,16 @@ near("pool round gallons", r2["volumeGal"], math.pi * 81 * 4 * 7.480519, 1e-6)
 near("pool 2 ppm 10% fl oz", r2["fc"]["selected"]["flOz"], 2 * r2["volumeGal"] / 100000 * 128, 1e-9)
 near("pool 2 ppm 10% is 19.5 oz", r2["fc"]["selected"]["flOz"], 19.49, 0.05)
 r3 = run("Pool.compute({volumeMode:'gallons',gallons:20000,fc:{current:1,target:1},ph:{current:7.8,target:7.0},ta:{current:110,target:110}})")
-eq("pool pH split into two doses", r3["ph"]["down"]["steps"], 2)
-near("pool pH first dose is 0.4 worth", r3["ph"]["down"]["muriaticOz"], (0.4 / 0.2) * 26 * 2 * 1.1, 1e-9)
-near("pool pH total is 0.8 worth", r3["ph"]["down"]["muriaticTotalOz"], (0.8 / 0.2) * 26 * 2 * 1.1, 1e-9)
+eq("pool pH downward direction", r3["ph"]["direction"], "down")
+eq("pool pH demand test required", r3["ph"]["needsDemandTest"], True)
+eq("pool pH unverified dose withheld", r3["ph"]["down"], None)
 r4 = run("Pool.compute({volumeMode:'gallons',gallons:20000,fc:{current:1,target:1},ph:{current:7.8,target:7.4},ta:{current:110,target:110}})")
-eq("pool 0.4 pH is one dose", r4["ph"]["down"]["steps"], 1)
-near("pool 0.4 pH acid", r4["ph"]["down"]["muriaticOz"], 114.4, 1e-6)
-near("pool TA drop", r4["ph"]["down"]["taDropMuriatic"], 22, 0.5)
+eq("pool small correction still needs measured demand", r4["ph"]["needsDemandTest"], True)
+eq("pool acid quantity is not returned", r4["ph"]["down"], None)
+r5 = run("Pool.compute({gallons:10000,ph:{current:7.2,target:7.6},ta:{current:140,target:100}})")
+eq("pool base demand direction", r5["ph"]["direction"], "up")
+eq("pool base dose withheld", r5["ph"]["up"], None)
+eq("pool acid TA dose withheld", "muriaticOz" in r5["ta"]["dose"], False)
 eq("pool tiny volume error", "error" in run("Pool.compute({volumeMode:'gallons',gallons:10})"), True)
 
 # ---------------------------------------------------------------- 17 DC wire
@@ -396,6 +420,16 @@ r4 = run("DcWire.compute({voltage:12,loadMode:'amps',current:200,length:40,lengt
 eq("dc beyond table both limits", r4["limitedBy"], "both")
 eq("dc beyond table inadequate", r4["adequate"], False)
 eq("dc zero current error", "error" in run("DcWire.compute({voltage:12,current:0,length:10})"), True)
+r5 = run("DcWire.compute({voltage:12,current:65,length:1,conductor:'cu',maxDropPct:3})")
+eq("dc next standard fuse is 90 A", r5["fuse"], 90)
+eq("dc 85 A cable is upsized to 100 A", r5["ampacity"], 100)
+eq("dc complete combination passes", r5["adequate"], True)
+r6 = run("DcWire.compute({voltage:12,current:182,length:1,conductor:'cu',maxDropPct:3})")
+eq("dc conductor alone passes", r6["wireAdequate"], True)
+eq("dc 250 A fuse does not fit 230 A conductor", r6["adequate"], False)
+r7 = run("DcWire.compute({voltage:12,current:800,length:1,conductor:'cu',maxDropPct:3})")
+eq("dc no listed fuse", r7["fuse"], None)
+eq("dc no recommendation above fuse table", r7["adequate"], False)
 
 # ---------------------------------------------------------------- 18 tile
 r = run("Tile.compute({mode:'dims',length:10,width:12,dimUnit:'ft',layout:'straight',tileW:12,tileH:12,tileUnit:'in',joint:3,jointUnit:'mm',thickness:9.5,thickUnit:'mm',notch:'q38',surplusPct:10,tilesPerBox:15})")
