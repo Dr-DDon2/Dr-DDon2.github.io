@@ -110,6 +110,11 @@
 
     var risers = Math.round(totalRiseIn / target);
     if (!isFinite(risers) || risers < 2) risers = 2;
+    /* Rounding to the nearest count can land on a riser above the code limit
+       even though the next count up would be legal — 96 in at a 7.75 in target
+       is 12.39, so 12 risers would be 8.00 in. Take the extra riser instead of
+       planning a stair the page then fails. */
+    if (totalRiseIn / risers > IRC_MAX_RISER_IN + 1e-9) risers += 1;
     if (risers > 40) return { error: 'More than 40 risers in one flight is not practical — split it with a landing.' };
 
     var riserIn = totalRiseIn / risers;

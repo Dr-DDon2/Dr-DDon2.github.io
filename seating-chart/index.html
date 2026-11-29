@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dr-ddon2.github.io/seating-chart/">
 <meta property="og:site_name" content="Toolbench">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Seating Chart Planner","url":"https://dr-ddon2.github.io/seating-chart/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Plan event and classroom seating with draggable tables, a rule-based auto-arranger, print output, CSV and JSON."}
@@ -148,6 +148,7 @@
         <div class="tool-actions">
           <button class="btn btn-primary" type="button" id="autoBtn">Auto-arrange</button>
           <button class="btn btn-ghost" type="button" id="clearSeats">Clear all seats</button>
+          <button class="btn btn-ghost" type="button" id="deleteSaved">Delete saved chart</button>
         </div>
       </section>
 
@@ -218,17 +219,17 @@
       <p>The sheet uses the browser's own print dialog, so it works with any printer and any paper size, and it deliberately drops the site header, the buttons and the board: what prints is the roster and the index, on white paper, in black text. Choose "portrait" and default margins; the page sets its own print styles and does not rely on the screen layout.</p>
 
       <h2>Backups, CSV and moving between devices</h2>
-      <p>The chart saves itself to this browser as you work. That covers a closed tab and a flat battery, and it does not cover a different device, a private window or a browser that clears its storage. The JSON backup is the real save: it contains guests, tables, positions, seats and rules, and restoring it rebuilds the exact chart. Keep the file with the wedding documents rather than in the downloads folder you empty every week.</p>
+      <p>The chart saves itself to this browser as you work. That covers a closed tab and a flat battery, and it does not cover a different device, a private window or a browser that clears its storage. The JSON backup is the real save: it contains guests, tables, positions, seats, rules and the event name, and restoring it rebuilds the exact chart. Keep the file with the wedding documents rather than in the downloads folder you empty every week.</p>
       <p>The CSV is for other people. Caterers want a meal count per table, venues want a name list, calligraphers want place cards in seating order. The file starts with <code>Table, Seat, Name, Group, Meal</code>, one row per guest, plus a row for any table with no guests so it is obvious the table exists. Unassigned guests come last, labelled "Unassigned", so a half-finished chart cannot be mistaken for a complete one.</p>
 
       <h2>Worked example: twenty guests, six tables</h2>
       <p>The starting room has six round tables of eight, forty-eight seats, and twenty guests in four groups: a family of six, four work colleagues, four college friends and four neighbours. Press Auto-arrange with groups kept together. The family block of six lands at a table with two spare seats, the work group of four at the next, and the college and neighbour groups fill two more. Two tables stay empty, which is the right answer for a room that has more chairs than guests.</p>
-      <p>Now add a rule: keep Alice and Frank apart. Alice is at the family table; Frank is in the family group too, so the engine seats the family block first and only afterwards notices the conflict. It moves Frank to the table with the most free seats and reports nothing, because the rule was met. Delete that table and re-run: the warning list says the pair is still together and no other table had a free seat, which is the moment to add a table rather than trust the arrangement.</p>
+      <p>Now add a rule: keep Alice and Frank apart. Alice is at the family table; Frank is in the family group too, so the engine seats the family block first and only afterwards notices the conflict. It moves Frank to the table with the most free seats and reports nothing, because the rule was met. If every other table were full, it could not move him, and the warning list would say the pair is still at the same table — which is the moment to add a table rather than trust the arrangement.</p>
       <p>Finally, seat one guest by hand at the table nearest the door. Re-run Auto-arrange: that guest stays put and the rest of the room is rebuilt around them. That is the behaviour that makes the tool usable on the day, when one late arrival changes the plan and nobody wants to redo the whole room.</p>
 
       <h2>Frequently asked questions</h2>
       <details class="faq"><summary>Where is my chart stored?</summary>
-        <div class="faq-body"><p>In this browser's local storage, on your device. There is no account and no server, so the chart is not uploaded and cannot be seen from another device unless you export the JSON backup and import it there.</p></div>
+        <div class="faq-body"><p>In this browser's local storage, on your device. There is no account and no server, so the chart is not uploaded and cannot be seen from another device unless you export the JSON backup and import it there. Delete saved chart removes it from this browser; the privacy policy lists exactly what is stored.</p></div>
       </details>
       <details class="faq"><summary>Can I have rectangular tables?</summary>
         <div class="faq-body"><p>Yes. Each table has a shape selector; rectangular tables place their seats around the outline rather than in a circle. Seat counts from 2 to 16 work for both shapes, and the board scales the table drawing to the count.</p></div>
@@ -260,7 +261,7 @@
       </div>
     </section>
 
-<script src="/assets/js/seating-plan.js?v=20261129g"></script>
+<script src="/assets/js/seating-plan.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -284,7 +285,8 @@
     return {
       keepTogether: parsePairs($('keepTogether').value),
       keepApart: parsePairs($('keepApart').value),
-      groupFirst: $('groupFirst').checked
+      groupFirst: $('groupFirst').checked,
+      eventName: $('eventName').value
     };
   }
 
@@ -305,6 +307,8 @@
         guests = plan.guests; tables = plan.tables;
         if (plan.rules.keepTogether.length) $('keepTogether').value = plan.rules.keepTogether.map(function (p) { return p.join(', '); }).join('\n');
         if (plan.rules.keepApart.length) $('keepApart').value = plan.rules.keepApart.map(function (p) { return p.join(', '); }).join('\n');
+        $('groupFirst').checked = plan.rules.groupFirst !== false;
+        if (plan.rules.eventName) $('eventName').value = plan.rules.eventName;
         return true;
       }
     } catch (e) { /* corrupt storage: fall back to the sample room */ }
@@ -684,9 +688,25 @@
     render(); save();
   });
 
+  $('deleteSaved').addEventListener('click', function () {
+    if (!window.confirm('Delete the chart saved in this browser and start from the sample room? Download a JSON backup first if you want to keep it.')) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* storage already blocked */ }
+    var sample = S.samplePlan();
+    guests = sample.guests; tables = sample.tables;
+    selectedGuest = null;
+    $('eventName').value = 'Autumn dinner';
+    $('keepTogether').value = '';
+    $('keepApart').value = '';
+    $('groupFirst').checked = true;
+    render();
+    $('saveStatus').textContent = 'Saved chart deleted from this browser. The sample room is back on screen.';
+  });
+
   ['keepTogether', 'keepApart', 'groupFirst'].forEach(function (id) {
     $(id).addEventListener('change', function () { renderConflicts(); save(); });
   });
+  $('eventName').addEventListener('change', save);
+  $('eventName').addEventListener('input', save);
 
   function download(blob, filename) {
     var url = URL.createObjectURL(blob);
@@ -824,6 +844,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

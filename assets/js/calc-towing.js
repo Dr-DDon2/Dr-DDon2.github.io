@@ -52,6 +52,10 @@
     var i = input || {};
     var units = String(i.units || 'lb').toLowerCase() === 'kg' ? 'kg' : 'lb';
     var f = units === 'kg' ? KG : 1; /* multiply a stated weight by f to get pounds */
+    /* Everything is calculated in pounds because the ratings and the status
+       thresholds are defined there, then converted back to the unit the page
+       is showing. Without this the page printed pound values under a kg label. */
+    function out(v) { return isFinite(v) ? v / f : v; }
 
     function w(v) {
       var n = num(v);
@@ -106,19 +110,19 @@
 
     var effectiveHitch = wdh && hitchLimitWDH > 0 ? hitchLimitWDH : hitchLimit;
 
-    var payloadUsed = passengers + vehicleCargo + tongueWeight + hardware;
-    var payloadRemaining = payloadCapacity - payloadUsed;
-    var payloadPct = (payloadUsed / payloadCapacity) * 100;
+    var payloadUsedLb = passengers + vehicleCargo + tongueWeight + hardware;
+    var payloadRemainingLb = payloadCapacity - payloadUsedLb;
+    var payloadPct = (payloadUsedLb / payloadCapacity) * 100;
 
     var towingRemaining = maxTowing - trailerWeight;
     var towingPct = (trailerWeight / maxTowing) * 100;
 
     var hitchPct = (tongueWeight / effectiveHitch) * 100;
 
-    var payloadStatus = status(payloadUsed, payloadCapacity);
+    var payloadStatus = status(payloadUsedLb, payloadCapacity);
     /* A payload sitting within 5 percent of the limit has no room for a
        passenger picked up on the way, so it is called out separately. */
-    if (payloadStatus === 'ok' && payloadRemaining < payloadCapacity * 0.05) payloadStatus = 'caution';
+    if (payloadStatus === 'ok' && payloadRemainingLb < payloadCapacity * 0.05) payloadStatus = 'caution';
 
     var towingStatus = status(trailerWeight, maxTowing);
     var hitchStatus = status(tongueWeight, effectiveHitch);
@@ -131,19 +135,19 @@
     var notes = [];
 
     if (payloadStatus === 'over') {
-      reasons.push('Payload is over by ' + Math.round(payloadUsed - payloadCapacity) + ' ' + units + ' — passengers, cargo and tongue weight together exceed the sticker.');
+      reasons.push('Payload is over by ' + Math.round(out(payloadUsedLb - payloadCapacity)) + ' ' + units + ' — passengers, cargo and tongue weight together exceed the sticker.');
     } else if (payloadStatus === 'caution') {
-      reasons.push('Payload is within 10 percent of the limit (' + Math.round(payloadRemaining) + ' ' + units + ' left). A full tank, a passenger and a cooler will use that up.');
+      reasons.push('Payload is within 10 percent of the limit (' + Math.round(out(payloadRemainingLb)) + ' ' + units + ' left). A full tank, a passenger and a cooler will use that up.');
     }
 
     if (towingStatus === 'over') {
-      reasons.push('The trailer is ' + Math.round(trailerWeight - maxTowing) + ' ' + units + ' over the towing rating.');
+      reasons.push('The trailer is ' + Math.round(out(trailerWeight - maxTowing)) + ' ' + units + ' over the towing rating.');
     } else if (towingStatus === 'caution') {
-      reasons.push('The trailer is at ' + Math.round(towingPct) + ' percent of the towing rating. Ratings assume a base vehicle, one 150 lb driver and no cargo.');
+      reasons.push('The trailer is at ' + Math.round(towingPct) + ' percent of the towing rating. Ratings assume a base vehicle, one 150 lb (68 kg) driver and no cargo.');
     }
 
     if (hitchStatus === 'over') {
-      reasons.push('Tongue weight exceeds the receiver limit by ' + Math.round(tongueWeight - effectiveHitch) + ' ' + units + (wdh && hitchLimitWDH > 0 ? ' even with the weight-distribution rating.' : '.'));
+      reasons.push('Tongue weight exceeds the receiver limit by ' + Math.round(out(tongueWeight - effectiveHitch)) + ' ' + units + (wdh && hitchLimitWDH > 0 ? ' even with the weight-distribution rating.' : '.'));
     } else if (hitchStatus === 'caution') {
       reasons.push('Tongue weight is at ' + Math.round(hitchPct) + ' percent of the receiver limit.');
     }
@@ -171,7 +175,7 @@
       : (maxTowing <= payloadCeiling ? 'towing' : 'payload');
 
     if (wdh) {
-      notes.push('Weight distribution moves tongue weight off the rear axle and back onto the front axle and trailer axles. It does not raise the payload rating — the hitch hardware itself costs ' + Math.round(hardware) + ' ' + units + ' of payload.');
+      notes.push('Weight distribution moves tongue weight off the rear axle and back onto the front axle and trailer axles. It does not raise the payload rating — the hitch hardware itself costs ' + Math.round(out(hardware)) + ' ' + units + ' of payload.');
     } else if (trailerWeight > 5000 * (units === 'kg' ? 1 / KG : 1) || tongueWeight > 500 * (units === 'kg' ? 1 / KG : 1)) {
       notes.push('A trailer this heavy normally wants a weight-distribution hitch with sway control. The calculator already counts the hardware weight in payload when you tick the box.');
     }
@@ -186,32 +190,32 @@
 
     return {
       units: units,
-      payloadCapacity: payloadCapacity,
-      payloadUsed: payloadUsed,
-      payloadRemaining: payloadRemaining,
+      payloadCapacity: out(payloadCapacity),
+      payloadUsed: out(payloadUsedLb),
+      payloadRemaining: out(payloadRemainingLb),
       payloadPct: payloadPct,
       payloadStatus: payloadStatus,
-      passengers: passengers,
-      vehicleCargo: vehicleCargo,
-      tongueWeight: tongueWeight,
+      passengers: out(passengers),
+      vehicleCargo: out(vehicleCargo),
+      tongueWeight: out(tongueWeight),
       tonguePct: actualTonguePct,
       tongueMode: tongueMode,
       tongueStatus: tongueStatus,
-      hardware: hardware,
+      hardware: out(hardware),
       wdh: wdh,
-      hitchLimit: hitchLimit,
-      hitchLimitWDH: hitchLimitWDH,
-      effectiveHitch: effectiveHitch,
+      hitchLimit: out(hitchLimit),
+      hitchLimitWDH: out(hitchLimitWDH),
+      effectiveHitch: out(effectiveHitch),
       hitchPct: hitchPct,
       hitchStatus: hitchStatus,
-      maxTowing: maxTowing,
-      trailerWeight: trailerWeight,
-      towingRemaining: towingRemaining,
+      maxTowing: out(maxTowing),
+      trailerWeight: out(trailerWeight),
+      towingRemaining: out(towingRemaining),
       towingPct: towingPct,
       towingStatus: towingStatus,
-      maxTrailer: maxTrailer,
-      payloadLimited: payloadLimited,
-      hitchLimited: hitchLimited,
+      maxTrailer: out(maxTrailer),
+      payloadLimited: out(payloadLimited),
+      hitchLimited: out(hitchLimited),
       limitedBy: limitedBy,
       verdict: verdict,
       reasons: reasons,

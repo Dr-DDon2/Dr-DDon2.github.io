@@ -126,8 +126,25 @@
     var targetHours = num(i.targetHours);
     if (!isFinite(targetHours) || targetHours <= 0) targetHours = 8;
     var loadCurrent = main.loadCurrent;
-    var ahForTarget = (loadCurrent * targetHours) / chem.dod;
+    /* Required nameplate capacity for a target runtime. With Peukert enabled the
+       usable capacity of a lead-acid pack falls as the current rises, so
+       I × hours ÷ DoD alone under-sizes the pack and it dies early. Solve
+       C × DoD × (C ÷ (20 I))^(k−1) = I × T for C in closed form. */
+    var ahForTarget;
+    var peukertTarget = peukertOn && chem.lead && loadCurrent > 0;
+    if (peukertTarget) {
+      var kTarget = isFinite(peukertExp) && peukertExp > 1 ? peukertExp : chem.peukert;
+      ahForTarget = Math.pow(loadCurrent * targetHours * Math.pow(20 * loadCurrent, kTarget - 1) / chem.dod, 1 / kTarget);
+      /* At a very light load the formula asks for a Peukert factor above 1,
+         which runtimeFor clamps to 1 (no battery invents capacity). The true
+         solution is then the plain DoD formula, not the smaller Peukert root. */
+      var factorAtTarget = Math.pow(ahForTarget / 20 / loadCurrent, kTarget - 1);
+      if (factorAtTarget > 1) ahForTarget = (loadCurrent * targetHours) / chem.dod;
+    } else {
+      ahForTarget = (loadCurrent * targetHours) / chem.dod;
+    }
     var whForTarget = ahForTarget * voltage;
+    var targetCheck = runtimeFor(chemKey, ahForTarget * voltage, voltage, loadW, eff, peukertOn, peukertExp);
 
     /* How much of the load the pack covers in a full day, useful for solar sizing. */
     var dailyShare = hours / 24;
@@ -157,6 +174,8 @@
       targetHours: targetHours,
       ahForTarget: ahForTarget,
       whForTarget: whForTarget,
+      peukertTarget: peukertTarget,
+      targetCheckHours: targetCheck.hours,
       compare: compare,
       cycles: chem.cycles,
       /* usable Wh per dollar is left to the page, which knows the price */

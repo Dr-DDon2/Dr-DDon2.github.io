@@ -76,6 +76,13 @@
     if (cols < 1 || rows < 1) {
       return { error: 'A ' + round(cell, 2) + ' mm cell does not fit inside ' + round(printableW, 1) + ' × ' + round(printableH, 1) + ' mm of printable area.' };
     }
+    /* Every cell becomes SVG lines or dots. A tiny custom cell on a big sheet
+       can ask for millions of elements and lock the tab, so stop at a size
+       that still prints but cannot hang the browser. */
+    if (cols * rows > 60000) {
+      return { error: 'That grid would be ' + cols + ' × ' + rows + ' = ' + (cols * rows).toLocaleString('en-US') +
+        ' cells, over the 60,000-cell limit for one sheet. Use a larger cell or a smaller paper size.' };
+    }
 
     var contentW = cols * cell;
     var contentH = rows * cell;

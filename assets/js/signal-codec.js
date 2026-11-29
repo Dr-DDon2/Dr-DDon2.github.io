@@ -220,7 +220,10 @@
 
     for (var i = 0; i < tokens.length; i++) {
       var tok = tokens[i];
-      if (tok === '/') { gap(t.wordGap - t.intraGap); continue; }
+      /* The previous letter already emitted its three-unit letter gap, so a
+         word separator only has to add the remaining four units to reach the
+         seven-unit word gap. */
+      if (tok === '/') { gap(t.wordGap - t.letterGap); continue; }
       var start = elapsed;
       for (var j = 0; j < tok.length; j++) {
         var sym = tok.charAt(j);
@@ -230,7 +233,7 @@
         if (j < tok.length - 1) gap(t.intraGap);
       }
       marks.push({ index: marks.length, text: tok, start: start, end: elapsed });
-      gap(t.letterGap - t.intraGap);
+      gap(t.letterGap);
     }
     while (segments.length && !segments[segments.length - 1].tone) segments.pop();
     var durationMs = segments.reduce(function (n, s) { return n + s.ms; }, 0);

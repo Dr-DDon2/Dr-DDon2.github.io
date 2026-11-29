@@ -194,11 +194,12 @@
     }
 
     var bigLoad = null;
+    var circuitLimitW = 2400 * CONTINUOUS; /* 20 A × 120 V × 80 percent */
     for (var j = 0; j < loads.length; j++) {
-      if (loads[j].run > 1800 && (!bigLoad || loads[j].run > bigLoad.run)) bigLoad = loads[j];
+      if (loads[j].run > circuitLimitW && (!bigLoad || loads[j].run > bigLoad.run)) bigLoad = loads[j];
     }
     if (bigLoad) {
-      notes.push(bigLoad.name + ' alone draws ' + Math.round(bigLoad.run) + ' W, which is more than a 120 V 20 A circuit can supply continuously (1,920 W). It needs a 240 V feed or a dedicated circuit.');
+      notes.push(bigLoad.name + ' alone draws ' + Math.round(bigLoad.run) + ' W, which is more than a 120 V 20 A circuit can supply continuously (' + circuitLimitW + ' W). It needs a 240 V feed or a dedicated circuit.');
     }
 
     if (outlet.key === 'over') {

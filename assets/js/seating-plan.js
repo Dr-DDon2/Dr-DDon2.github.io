@@ -215,13 +215,16 @@
       var pa = placed[a.id], pb = placed[b.id];
       if (!pa || !pb || pa.tableId !== pb.tableId) return;
       var moved = false;
-      for (var ti = 0; ti < tables.length && !moved; ti++) {
+      var target = null, targetFree = 0;
+      for (var ti = 0; ti < tables.length; ti++) {
         var t = tables[ti];
         if (t.id === pb.tableId) continue;
-        var idx = occ[t.id].indexOf(null);
-        if (idx < 0) continue;
+        var free = freeSeats(t);
+        if (free > targetFree) { targetFree = free; target = t; }
+      }
+      if (target) {
         occ[pb.tableId][pb.seat] = null;
-        seatGuest(b, t, idx);
+        seatGuest(b, target, occ[target.id].indexOf(null));
         moved = true;
       }
       if (!moved) {
@@ -364,7 +367,12 @@
         var ti = tables.map(function (t) { return t.id; }).indexOf(g.tableId);
         return { name: g.name, group: g.group, meal: g.meal, table: ti, seat: g.seat };
       }),
-      rules: { keepTogether: (rules && rules.keepTogether) || [], keepApart: (rules && rules.keepApart) || [] }
+      rules: {
+        keepTogether: (rules && rules.keepTogether) || [],
+        keepApart: (rules && rules.keepApart) || [],
+        groupFirst: rules && rules.groupFirst !== undefined ? !!rules.groupFirst : true,
+        eventName: rules && rules.eventName !== undefined ? String(rules.eventName) : ''
+      }
     });
   }
 
@@ -372,18 +380,34 @@
     var data = typeof json === 'string' ? JSON.parse(json) : json;
     if (!data || !Array.isArray(data.guests) || !Array.isArray(data.tables)) throw new Error('Not a seating chart file.');
     var tables = data.tables.map(function (t) { return makeTable(t.name, t.seats, t.shape, t.x, t.y); });
+    var taken = {};
     var guests = data.guests.map(function (g) {
       var guest = makeGuest(g.name, g.group, g.meal);
       var ti = Number(g.table);
-      if (ti >= 0 && ti < tables.length && g.seat !== null && g.seat !== undefined) {
-        guest.tableId = tables[ti].id;
-        guest.seat = Number(g.seat);
+      var seat = Number(g.seat);
+      /* A backup can be older, hand-edited or truncated. Only restore a seat
+         that exists on that table and is not already occupied, so a corrupt
+         file cannot put two people on one chair or leave a seat index that
+         no table has. */
+      if (ti >= 0 && ti < tables.length && g.seat !== null && g.seat !== undefined &&
+          isFinite(seat) && Math.floor(seat) === seat && seat >= 0 && seat < tables[ti].seats) {
+        var key = tables[ti].id + ':' + seat;
+        if (!taken[key]) {
+          taken[key] = true;
+          guest.tableId = tables[ti].id;
+          guest.seat = seat;
+        }
       }
       return guest;
     });
     return {
       guests: guests, tables: tables,
-      rules: { keepTogether: (data.rules && data.rules.keepTogether) || [], keepApart: (data.rules && data.rules.keepApart) || [] }
+      rules: {
+        keepTogether: (data.rules && data.rules.keepTogether) || [],
+        keepApart: (data.rules && data.rules.keepApart) || [],
+        groupFirst: !data.rules || data.rules.groupFirst === undefined ? true : !!data.rules.groupFirst,
+        eventName: data.rules && data.rules.eventName !== undefined ? String(data.rules.eventName) : ''
+      }
     };
   }
 

@@ -116,6 +116,7 @@
     var gallons = NaN;
     var surfaceIn2 = NaN;
     var tankLabel = '';
+    var depthIn = NaN;
     var tankMode = String(i.tankMode || 'preset').toLowerCase();
     /* Standard tanks are sold by a nominal size that is a little more than the
        outside dimensions hold, so the "minimum tank" check uses the label. */
@@ -137,6 +138,7 @@
       var r = fromDims(l, w, h, unit);
       gallons = r.gal;
       surfaceIn2 = r.sa;
+      depthIn = r.hi;
       tankLabel = round(l, 1) + ' × ' + round(w, 1) + ' × ' + round(h, 1) + ' ' + unit;
     } else if (tankMode === 'volume') {
       var gal = num(i.gallons);
@@ -147,12 +149,14 @@
       /* A cube is assumed when only the volume is given. */
       var sideIn = Math.pow(gallons * 231, 1 / 3);
       surfaceIn2 = sideIn * sideIn;
+      depthIn = sideIn;
       tankLabel = round(gallons, 1) + ' gal (cube assumed for surface area)';
     } else {
       var t = tankOf(String(i.tankId || '20l')) || TANKS[4];
       var rr = fromDims(t.l, t.w, t.h, 'in');
       gallons = rr.gal;
       surfaceIn2 = rr.sa;
+      depthIn = rr.hi;
       nominalGal = t.gal;
       tankLabel = t.name;
     }
@@ -160,7 +164,7 @@
     if (gallons < 0.5) return { error: 'That tank is under half a gallon — too small to model.' };
     if (gallons > 3000) return { error: 'Above 3,000 gallons this page is the wrong tool; use a pond calculator.' };
     var liters = gallons * 3.785411784;
-    var waterDepthIn = tankMode === 'dims' ? (num((i.dims || {}).h) * (String(i.dimUnit || 'in').toLowerCase() === 'cm' ? 1 / 2.54 : 1)) : (tankOf(String(i.tankId || '20l')) || TANKS[4]).h;
+    var waterDepthIn = depthIn;
 
     /* ---- filtration ---- */
     var gph = NaN;

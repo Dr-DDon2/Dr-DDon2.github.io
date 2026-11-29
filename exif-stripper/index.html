@@ -13,7 +13,7 @@
 <meta property="og:description" content="See what your photo is hiding, then download a clean copy with no EXIF, GPS or edit history. Runs 100% in your browser.">
 <meta property="og:url" content="https://dr-ddon2.github.io/exif-stripper/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"EXIF & Metadata Stripper","url":"https://dr-ddon2.github.io/exif-stripper/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and an HTML5 canvas","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Remove EXIF, GPS and other metadata from JPEG, PNG and WebP photos in the browser without uploading them anywhere."}
@@ -97,9 +97,10 @@
             <label for="format">Output format</label>
             <select id="format">
               <option value="image/jpeg" selected>JPEG — smallest file</option>
-              <option value="image/png">PNG — lossless, larger</option>
-              <option value="image/webp">WebP — small and modern</option>
+              <option value="image/png">PNG — lossless, keeps transparency</option>
+              <option value="image/webp">WebP — small, keeps transparency</option>
             </select>
+            <p class="hint">PNG and WebP keep transparent pixels. JPEG has no alpha channel, so transparent areas are filled with white.</p>
           </div>
           <div class="field">
             <label for="quality">JPEG / WebP quality</label>
@@ -175,7 +176,7 @@
       <div class="example">
         <div class="ex-head">What a normal phone photo reveals</div>
         <p>You photograph a laptop on your desk and upload it to a marketplace. The file is a 3.2 MB JPEG from a phone. Its EXIF block names the phone model, the exact capture time, and a GPS position accurate to a few metres — the desk. The embedded thumbnail shows a wider view of the room than the cropped photo you uploaded.</p>
-        <p>Run it through this page and the report lists the camera, the timestamp, "GPS location — yes, hidden in the file", and a 12 KB embedded preview. Download the clean copy: the same photo, 2.1 MB, with no location, no camera, no timestamp and no thumbnail. Nobody looking at the listing learns anything about the desk.</p>
+        <p>Run it through this page and the report lists the camera, the timestamp, "GPS location — yes, hidden in the file", and the size of the EXIF block. Download the clean copy: the same photo, 2.1 MB, with no location, no camera, no timestamp and no thumbnail. Nobody looking at the listing learns anything about the desk.</p>
       </div>
 
       <h2>Worked example: before and after, in numbers</h2>
@@ -271,7 +272,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/exif-scan.js?v=20261129g"></script>
+<script src="/assets/js/exif-scan.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -418,9 +419,10 @@
         canvas.width = w;
         canvas.height = h;
         var ctx = canvas.getContext('2d');
-        if (fmt !== 'image/png') {
-          /* JPEG and WebP have no alpha channel: flatten onto white rather
-             than letting transparent pixels turn black. */
+        if (fmt === 'image/jpeg') {
+          /* JPEG has no alpha channel, so a transparent PNG or WebP would turn
+             black unless it is flattened onto white. PNG and WebP both carry
+             alpha, so they are drawn onto the bare canvas and keep it. */
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, w, h);
         }
@@ -564,6 +566,6 @@
   renderList();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

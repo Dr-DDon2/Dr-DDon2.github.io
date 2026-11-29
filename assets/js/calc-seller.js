@@ -21,9 +21,9 @@
     },
     tiktok: {
       label: 'TikTok Shop',
-      platformPct: 6.0,      // referral fee
-      paymentPct: 2.9,
-      paymentFixed: 0.30,
+      platformPct: 6.0,      // US referral fee; processing is inside this single fee
+      paymentPct: 0,         // no separate transaction/processing line in the US since 2024-04-01
+      paymentFixed: 0,
       listingFee: 0,
       offsitePct: 0,
       affiliatePct: 0
@@ -46,6 +46,9 @@
   }
 
   function clampMin0(n) { return n < 0 ? 0 : n; }
+
+  /* Etsy caps the Offsite Ads fee at $100 on any single order, however large. */
+  var OFFSITE_CAP = 100;
 
   function round(n, d) {
     var p = Math.pow(10, d === undefined ? 2 : d);
@@ -83,7 +86,7 @@
     var revenue = price + shippingCharged;
     var platformFee = revenue * platformPct / 100;
     var paymentFee = revenue * paymentPct / 100 + paymentFixed;
-    var offsiteFee = revenue * offsitePct / 100;
+    var offsiteFee = offsitePct > 0 ? Math.min(revenue * offsitePct / 100, OFFSITE_CAP) : 0;
     var affiliateFee = price * affiliatePct / 100;
     var listing = listingFee;
 
@@ -106,18 +109,44 @@
     var adPctEff = 0;
     if (adMode === 'percent') adPctEff = adValue / 100;
     else if (adMode === 'roas') adPctEff = adValue > 0 ? 1 / adValue : 0;
-    var k = 1 - (platformPct + paymentPct + offsitePct) / 100 - adPctEff;
+    /* Affiliate commission is charged on the item price only, while platform,
+       payment, offsite and ad percentages are charged on price + shipping.
+       Keep the two bases apart or the break-even price comes out low. */
+    var rateRevenue = (platformPct + paymentPct + offsitePct) / 100 + adPctEff;
+    var rateRevenueCap = (platformPct + paymentPct) / 100 + adPctEff;
+    var affiliateRate = affiliatePct / 100;
+    var k = 1 - rateRevenue - affiliateRate;
+    var kCap = 1 - rateRevenueCap - affiliateRate;
     var fixedAds = adMode === 'fixed' ? adSpend : 0;
-    var constant = shippingCharged * k - paymentFixed - fixedAds - cogs - shippingCost - listing;
-    var breakEvenImpossible = k <= 0.000001;
-    var breakEvenPrice = breakEvenImpossible ? Infinity : -constant / k;
+    var constant = shippingCharged * (1 - rateRevenue) - paymentFixed - fixedAds - cogs - shippingCost - listing;
+    var constantCap = shippingCharged * (1 - rateRevenueCap) - paymentFixed - fixedAds - cogs - shippingCost - listing - OFFSITE_CAP;
+    var breakEvenImpossible = offsitePct > 0 ? kCap <= 0.000001 : k <= 0.000001;
+    var breakEvenPrice = Infinity;
     var breakEvenNote = '';
+    if (!breakEvenImpossible) {
+      /* Below the cap the offsite fee is a percentage; above it the fee is a
+         flat $100. Solve both straight lines and keep the one whose answer
+         falls in its own region. */
+      var capThresholdRevenue = offsitePct > 0 ? OFFSITE_CAP / (offsitePct / 100) : Infinity;
+      var candidates = [];
+      if (k > 0.000001) {
+        var pNoCap = -constant / k;
+        if (pNoCap > 0 && (pNoCap + shippingCharged) <= capThresholdRevenue + 1e-9) candidates.push(pNoCap);
+      }
+      if (offsitePct > 0 && kCap > 0.000001) {
+        var pCap = -constantCap / kCap;
+        if (pCap > 0 && (pCap + shippingCharged) >= capThresholdRevenue - 1e-9) candidates.push(pCap);
+      }
+      if (candidates.length) breakEvenPrice = Math.min.apply(null, candidates);
+      else if (offsitePct > 0 && kCap > 0.000001) breakEvenPrice = -constantCap / kCap;
+      else if (k > 0.000001) breakEvenPrice = -constant / k;
+    }
     if (breakEvenImpossible) breakEvenNote = 'Fees add up to 100% or more of revenue, so no item price can break even.';
     else if (breakEvenPrice <= 0) breakEvenNote = 'Already profitable at any item price, because the shipping you charge covers your costs.';
 
     /* Donut segments, as a share of revenue. */
     var segments = [
-      { key: 'platform', label: 'Platform & listing fees', value: platformFee + offsiteFee + listing, color: '#6366f1' },
+      { key: 'platform', label: 'Platform, affiliate & listing', value: platformFee + affiliateFee + offsiteFee + listing, color: '#6366f1' },
       { key: 'payment', label: 'Payment processing', value: paymentFee, color: '#0ea5e9' },
       { key: 'ads', label: 'Advertising', value: adSpend, color: '#f59e0b' },
       { key: 'product', label: 'Product & shipping cost', value: cogs + shippingCost, color: '#94a3b8' }
@@ -143,6 +172,7 @@
       platformFee: platformFee,
       paymentFee: paymentFee,
       offsiteFee: offsiteFee,
+      offsiteCap: OFFSITE_CAP,
       affiliateFee: affiliateFee,
       listingFee: listing,
       adSpend: adSpend,

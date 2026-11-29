@@ -122,20 +122,32 @@
     for (var s = 0; s < SIZES.length; s++) {
       if (SIZES[s].cm >= cmRequired) { dropPicked = SIZES[s]; break; }
     }
-    var ampPicked = sizeForAmpacity(amps, conductor);
 
-    /* The answer is the larger of the two limits. When the drop asks for more
-       than 4/0 the run is simply too long for a low-voltage system. */
+    /* A continuous load is sized at 125 percent of its current (NEC 210.19(A),
+       and the same rule behind the 125 percent fuse). Sizing the conductor at
+       100 percent and then fitting a 125 percent fuse is how a 150 A inverter
+       ends up on 1/0 cable with a 200 A fuse it cannot survive. */
+    var ampacityRequired = amps * 1.25;
+    var ampPicked = sizeForAmpacity(ampacityRequired, conductor);
+
     var chosen = dropPicked;
     var limitedBy = 'voltage drop';
+    var beyondDrop = false;
+    var beyondAmpacity = false;
     if (!chosen) {
       chosen = SIZES[SIZES.length - 1];
       limitedBy = 'run length';
+      beyondDrop = true;
     }
-    if (ampPicked && SIZES.indexOf(ampPicked) > SIZES.indexOf(chosen)) {
+    if (!ampPicked) {
+      beyondAmpacity = true;
+      chosen = SIZES[SIZES.length - 1];
+      limitedBy = 'ampacity';
+    } else if (SIZES.indexOf(ampPicked) > SIZES.indexOf(chosen)) {
       chosen = ampPicked;
       limitedBy = 'ampacity';
     }
+    if (beyondDrop && beyondAmpacity) limitedBy = 'both';
 
     var ampacity = ampacityOf(chosen, conductor);
     var resistance = rho * roundTripFt / chosen.cm;      /* ohms over the run */
@@ -146,6 +158,7 @@
     var fuseNeeded = amps * 1.25;
     var fuse = nextFuse(fuseNeeded);
     var fuseOk = ampacity === null || ampacity === undefined ? null : fuse <= ampacity;
+    var adequate = !beyondDrop && !beyondAmpacity; /* a real size exists for both limits */
 
     var table = SIZES.map(function (size) {
       var r = rho * roundTripFt / size.cm;
@@ -160,17 +173,22 @@
         voltsAtLoad: voltage - d,
         lossW: amps * amps * r,
         passesDrop: d <= maxDropV + 1e-9,
-        passesAmp: amp === null || amp === undefined ? false : amp >= amps,
+        passesAmp: amp === null || amp === undefined ? false : amp >= ampacityRequired,
         isChosen: size.awg === chosen.awg
       };
     });
 
     var notes = [];
-    if (limitedBy === 'ampacity') {
+    if (limitedBy === 'ampacity' && !beyondAmpacity) {
       notes.push('Voltage drop alone would accept ' + (dropPicked ? dropPicked.awg + ' AWG' : 'more than 4/0') +
-        ', but ' + amps.toFixed(1) + ' A needs at least ' + chosen.awg + ' AWG for heat. The heavier wire wins.');
+        ', but ' + amps.toFixed(1) + ' A continuous needs a conductor rated at least ' + round(ampacityRequired, 1) +
+        ' A (125 percent), which is ' + chosen.awg + ' AWG. The heavier wire wins.');
     }
-    if (!dropPicked) {
+    if (beyondAmpacity) {
+      notes.push('A ' + amps.toFixed(1) + ' A continuous load needs ' + round(ampacityRequired, 1) +
+        ' A of conductor ampacity, above the 230 A of 4/0 copper in this table. Use parallel conductors, a higher system voltage, or a listed assembly sized for the load.');
+    }
+    if (beyondDrop) {
       notes.push('Even 4/0 cannot hold the drop under ' + maxDropPct + ' percent over ' + round(lengthFt, 1) +
         ' ft at ' + amps.toFixed(1) + ' A. Shorten the run, raise the system voltage to 24 V or 48 V, or move the load closer to the battery.');
     }
@@ -207,6 +225,10 @@
       dropPickedAwg: dropPicked ? dropPicked.awg : null,
       ampPickedAwg: ampPicked ? ampPicked.awg : null,
       ampacity: ampacity,
+      ampacityRequired: ampacityRequired,
+      adequate: adequate,
+      beyondDrop: beyondDrop,
+      beyondAmpacity: beyondAmpacity,
       resistance: resistance,
       dropV: dropV,
       dropPct: dropPct,

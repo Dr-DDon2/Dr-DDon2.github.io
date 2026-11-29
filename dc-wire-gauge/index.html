@@ -13,19 +13,19 @@
 <meta property="og:description" content="Size a low-voltage DC cable by voltage drop and ampacity, then get the fuse that matches it.">
 <meta property="og:url" content="https://dr-ddon2.github.io/dc-wire-gauge/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"12V & 24V DC Wire Gauge Calculator","url":"https://dr-ddon2.github.io/dc-wire-gauge/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate DC cable size in AWG and mm² from current, run length and allowed voltage drop, with the actual drop, volts at the load, power loss and fuse size."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What gauge wire do I need for 12V 20 amps?","acceptedAnswer":{"@type":"Answer","text":"It depends on the length. At 20 A over a 10 ft one-way run with 3 percent drop allowed, 8 AWG holds the drop to about 0.31 V. Over 20 ft the same load needs 6 AWG, and over 35 ft it needs 4 AWG. Current sets the heat limit, but on 12 V the length is what decides the size."}},
+{"@type":"Question","name":"What gauge wire do I need for 12V 20 amps?","acceptedAnswer":{"@type":"Answer","text":"It depends on the length. At 20 A over a 10 ft one-way run with 3 percent drop allowed, 8 AWG holds the drop to about 0.31 V. Over 20 ft the same load needs 4 AWG, and over 35 ft it needs 3 AWG. Current sets the heat limit, but on 12 V the length is what decides the size."}},
 {"@type":"Question","name":"How much voltage drop is acceptable on a 12V circuit?","acceptedAnswer":{"@type":"Answer","text":"3 percent (0.36 V at 12 V) for general loads, 1 to 2 percent (0.12 to 0.24 V) for charging circuits and electronics that read voltage, and up to 10 percent only for a motor or a winch that runs for seconds. Above about 0.5 V of drop a lead-acid battery sees a charge voltage it cannot use."}},
 {"@type":"Question","name":"Does the negative cable count in the run length?","acceptedAnswer":{"@type":"Answer","text":"Yes. Current flows out and back, so the circuit is twice the one-way length. A 10 ft run of positive cable with a chassis return is about 20 ft of conductor, and the calculator doubles the length for you. A chassis return through steel is usually better than a thin body panel, but it is not free."}},
-{"@type":"Question","name":"What fuse size goes with 8 AWG?","acceptedAnswer":{"@type":"Answer","text":"8 AWG copper at 75 degrees C carries 50 A in a raceway, so a fuse of up to 50 A protects the cable. Size the fuse at 125 percent of the load and never above the cable rating: a 30 A load takes a 40 A fuse, and a 40 A fuse is the largest that 8 AWG should see."}},
-{"@type":"Question","name":"Is 12 AWG enough for a 12V fridge?","acceptedAnswer":{"@type":"Answer","text":"For a compressor fridge drawing 5 A at 8 ft, 12 AWG drops 0.16 V (1.3 percent), which is fine. Run the same fridge 20 ft and the drop doubles to 0.32 V, still under 3 percent, but the fridge will cut out early on a low battery. 10 AWG over 20 ft brings it to 0.19 V."}},
-{"@type":"Question","name":"Should I use thicker cable for a solar panel to controller run?","acceptedAnswer":{"@type":"Answer","text":"Yes, tighter than the rest of the van. A charge controller reads the panel voltage to find the maximum power point, so 1 to 2 percent drop keeps it working properly. A 40 A controller 8 ft from the panels needs 6 AWG for 1 percent, not the 10 AWG the 3 percent rule would allow."}}]}
+{"@type":"Question","name":"What fuse size goes with 8 AWG?","acceptedAnswer":{"@type":"Answer","text":"8 AWG copper at 75 degrees C carries 50 A in a raceway, so a fuse of up to 50 A protects the cable. Size the fuse at 125 percent of the load and never above the cable rating: a 30 A load takes a 40 A fuse, and a 50 A fuse is the largest that 8 AWG should see."}},
+{"@type":"Question","name":"Is 12 AWG enough for a 12V fridge?","acceptedAnswer":{"@type":"Answer","text":"For a compressor fridge drawing 5 A at 8 ft, 12 AWG drops 0.16 V (1.3 percent), which is fine. Run the same fridge 20 ft and the round trip is 40 ft, so the drop rises to 0.40 V (3.3 percent) and the fridge will cut out early on a low battery. 10 AWG over 20 ft brings it to 0.25 V (2.1 percent)."}},
+{"@type":"Question","name":"Should I use thicker cable for a solar panel to controller run?","acceptedAnswer":{"@type":"Answer","text":"Yes, tighter than the rest of the van. A charge controller reads the panel voltage to find the maximum power point, so 1 to 2 percent drop keeps it working properly. A 40 A controller 8 ft from the panels needs 1 AWG for 1 percent, not the 6 AWG the 3 percent rule would allow."}}]}
 </script>
 </head>
 <body>
@@ -198,7 +198,7 @@
       <p>This page takes both, applies the drop limit you choose, checks the result against the ampacity of the conductor, and reports the actual voltage the load will see. The result is a cable size you can buy, in AWG and in mm², plus the fuse that goes with it — because a cable and a fuse are one decision in a low-voltage system, not two.</p>
 
       <h2>Why 12 V needs cable that looks absurd</h2>
-      <p>Power is volts times amps, so the same 600 W is 50 A at 12 V and 12.5 A at 48 V. Loss in a cable is current squared times resistance, so dropping to 12 V multiplies the loss by sixteen for the same wire and the same power. That is the whole reason a 2,000 W inverter wants 2/0 cable while its 120 V output runs happily on 12 AWG.</p>
+      <p>Power is volts times amps, so the same 600 W is 50 A at 12 V and 12.5 A at 48 V. Loss in a cable is current squared times resistance, so dropping to 12 V multiplies the loss by sixteen for the same wire and the same power. That is the whole reason a 2,000 W inverter at 12 V draws about 167 A and wants 4/0 cable by the 125 percent rule, while its 120 V output runs happily on 12 AWG.</p>
       <p>The practical consequence is that on 12 V, the length of the run often decides the gauge and the current only decides the minimum. A 5 A fridge at 8 ft is fine on 12 AWG. The same fridge at 25 ft needs 10 AWG, not because 5 A is a lot of current but because 50 ft of round-trip conductor at 5 A already costs 0.2 V per 10 AWG and the drop grows in a straight line with length.</p>
 
       <h2>The arithmetic</h2>
@@ -216,24 +216,24 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
 
       <h2>Drop and ampacity are different questions</h2>
       <p>The voltage drop is about whether the load works. The ampacity is about whether the cable survives. NEC 310.16 gives 8 AWG copper 50 A, 6 AWG 65 A, 4 AWG 85 A, with up to three current-carrying conductors in a raceway at 75 °C. Those numbers come from heat: the cable has to shed the watts it loses without cooking its insulation.</p>
-      <p>On a long 12 V run the drop almost always wins first, which is why a 10 A load at 30 ft wants 8 AWG — a cable rated for five times that current. But on a short, heavy run the reverse happens. An inverter 3 ft from the battery drawing 150 A wants 2/0 for its ampacity while the drop over 6 ft would be satisfied by far less. That is why this page checks both and names the limit that decided, and why a calculator that only does voltage drop will sell you undersized cable on an inverter circuit.</p>
+      <p>On a long 12 V run the drop almost always wins first, which is why a 10 A load at 30 ft wants 8 AWG — a cable rated for five times that current. But on a short, heavy run the reverse happens. An inverter 3 ft from the battery drawing 150 A needs a conductor rated for 188 A, which is 3/0, while the drop over 6 ft would be satisfied by far less. That is why this page checks both and names the limit that decided, and why a calculator that only does voltage drop will sell you undersized cable on an inverter circuit.</p>
 
       <h2>Worked example: the fridge and the inverter</h2>
       <div class="example">
         <div class="ex-head">Two circuits in the same van</div>
-        <p>A 12 V compressor fridge draws 5 A and sits 12 ft from the battery. With 3 percent allowed (0.36 V), the required area is 2 × 12 × 5 × 12.9 ÷ 0.36 = 4,300 circular mils, so 12 AWG (6,530). The actual drop is 5 × (12.9 × 24 ÷ 6,530) = 0.237 V, or 1.98 percent, and the fridge sees 11.76 V. Good. The same fridge on 10 AWG would see 11.86 V, which matters on a cold morning when the battery is already at 12.1 V.</p>
-        <p>A 1,000 W inverter at the same distance is a different problem: 83 A at 12 V. Required area for the same 3 percent is 2 × 12 × 83 × 12.9 ÷ 0.36 = 71,000 circular mils, which is 2 AWG. Ampacity then steps it up: 83 A needs 4 AWG minimum for heat, but the drop wants 2 AWG, so 2 AWG it is — and a 125 A fuse at the battery, because 83 × 1.25 = 104 A rounds up to the next standard size, and 2 AWG carries 115 A.</p>
+        <p>A 12 V compressor fridge draws 5 A and sits 12 ft from the battery. With 3 percent allowed (0.36 V), the required area is 2 × 12 × 5 × 12.9 ÷ 0.36 = 4,300 circular mils, so 12 AWG (6,530). The actual drop is 5 × (12.9 × 24 ÷ 6,530) = 0.237 V, or 1.98 percent, and the fridge sees 11.76 V. Good. The same fridge on 10 AWG would see 11.85 V, which matters on a cold morning when the battery is already at 12.1 V.</p>
+        <p>A 1,000 W inverter at the same distance is a different problem: 83 A at 12 V. Required area for the same 3 percent is 2 × 12 × 83 × 12.9 ÷ 0.36 = 71,700 circular mils, which is 1 AWG (83,690) — 2 AWG is 66,360 and would drop more than allowed. Ampacity needs 83 × 1.25 = 104 A, which 2 AWG carries, so the drop sets the size at 1 AWG. The fuse is 83 × 1.25 = 104 A rounded up to 110 A, and 1 AWG carries 130 A, so the fuse protects it.</p>
       </div>
 
       <h2>Worked example: solar panels to the controller</h2>
       <div class="example">
         <div class="ex-head">Where 3 percent is not good enough</div>
-        <p>A 400 W array at 12 V nominal delivers about 33 A on a good day, and the controller sits 8 ft away. At 3 percent the calculation gives 2 × 8 × 33 × 12.9 ÷ 0.36 = 18,900 circular mils, so 8 AWG. But an MPPT controller tracks the maximum power point by reading the panel voltage, and every volt lost in the cable is a volt it never sees.</p>
-        <p>At 1 percent (0.12 V) the same run needs 56,800 circular mils — 4 AWG — and the array gives up 1 percent instead of 3. On a 400 W array that is about 12 W, or roughly 60 Wh on a five-hour day. Wire is cheap once you are already up a ladder; 4 AWG at 8 ft is the right call, and the calculator's 1 percent button is there for exactly this.</p>
+        <p>A 400 W array at 12 V nominal delivers about 33 A on a good day, and the controller sits 8 ft away. At 3 percent the calculation gives 2 × 8 × 33.3 × 12.9 ÷ 0.36 = 19,100 circular mils, so 6 AWG (26,240) — 8 AWG is 16,510 and just misses. But an MPPT controller tracks the maximum power point by reading the panel voltage, and every volt lost in the cable is a volt it never sees.</p>
+        <p>At 1 percent (0.12 V) the same run needs 57,300 circular mils — 2 AWG (66,360) — and the array gives up 1 percent instead of 3. On a 400 W array that is about 12 W, or roughly 60 Wh on a five-hour day. Wire is cheap once you are already up a ladder; 2 AWG at 8 ft is the right call, and the calculator's 1 percent button is there for exactly this.</p>
       </div>
 
       <h2>Fuses, and why the fuse is part of the cable decision</h2>
-      <p>A fuse protects the cable, not the appliance. Put it at the battery end of the positive cable, sized at 125 percent of the load's continuous current and never larger than the cable's ampacity — otherwise the cable melts before the fuse blows, which is the one failure mode this whole exercise exists to prevent. A short circuit at the far end of a 12 ft 8 AWG run is a dead short across 12 V through 0.023 Ω of copper; the current is limited only by the battery's own internal resistance, which is why the fuse has to be there and be close to the battery.</p>
+      <p>A fuse protects the cable, not the appliance. Put it at the battery end of the positive cable, sized at 125 percent of the load's continuous current and never larger than the cable's ampacity — otherwise the cable melts before the fuse blows, which is the one failure mode this whole exercise exists to prevent. The conductor is sized on the same 125 percent figure (NEC 210.19(A)), so the cable can carry the fuse that protects it: a 150 A continuous load needs 188 A of ampacity, which is 3/0 copper, because 1/0 is rated exactly 150 A and would be left with a 200 A fuse it cannot survive. A short circuit at the far end of a 12 ft 8 AWG run is a dead short across 12 V through 0.019 Ω of copper; the current is limited only by the battery's own internal resistance, which is why the fuse has to be there and be close to the battery.</p>
       <p>Fuse sizes come in steps, and 1.25 times an odd current rarely lands on one. A 30 A load takes a 40 A fuse; a 60 A load takes an 80 A. If the next standard size up exceeds the cable ampacity, the cable is too small for the load, not the fuse too big for the cable. The calculator flags that case rather than quietly rounding down.</p>
 
       <h2>Common mistakes on 12 V wiring</h2>
@@ -248,7 +248,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
 
       <h2>Frequently asked questions</h2>
       <details class="faq"><summary>What gauge wire for 12V 10 amps?</summary>
-        <div class="faq-body"><p>At 3 percent drop: 14 AWG up to 8 ft, 12 AWG to 14 ft, 10 AWG to 22 ft, 8 AWG to 35 ft. The current is the same in each case — only the length changes. For a longer run than about 40 ft, move to 24 V or put the load closer to the battery.</p></div>
+        <div class="faq-body"><p>At 3 percent drop: 14 AWG up to about 5.7 ft, 12 AWG to 9.1 ft, 10 AWG to 14.5 ft, 8 AWG to 23 ft. The current is the same in each case — only the length changes. For a longer run, move to 24 V or put the load closer to the battery.</p></div>
       </details>
       <details class="faq"><summary>Is 10 AWG or 12 AWG thicker?</summary>
         <div class="faq-body"><p>10 AWG. The AWG number runs backwards: smaller number, thicker wire. 10 AWG is 5.26 mm² and 10,380 circular mils; 12 AWG is 3.31 mm² and 6,530 circular mils. That is why a chart that says “use 8 AWG” is asking for more copper than one that says 12 AWG.</p></div>
@@ -328,7 +328,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
   </div>
 </footer>
 
-<script src="/assets/js/calc-dcwire.js?v=20261129"></script>
+<script src="/assets/js/calc-dcwire.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -390,10 +390,14 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
     }
     $('dcError').hidden = true;
 
-    $('dcHero').textContent = r.awg + ' AWG';
-    $('dcSub').textContent = (r.conductor === 'al' ? 'Aluminium' : 'Copper') + ', ' +
-      fmt(r.mm2, r.mm2 < 10 ? 2 : 0) + ' mm² — ' + fmt(r.dropV, 2) + ' V drop (' + fmt(r.dropPct, 1) +
-      '%) over ' + fmt(r.roundTripFt, 0) + ' ft round trip at ' + fmt(r.amps, 1) + ' A';
+    $('dcHero').textContent = r.adequate ? r.awg + ' AWG' : 'No size in table';
+    $('dcSub').textContent = !r.adequate
+      ? (r.beyondAmpacity
+        ? 'This load needs ' + fmt(r.ampacityRequired, 0) + ' A of conductor ampacity, more than 4/0 carries. Raise the voltage, parallel the runs or shorten the circuit.'
+        : 'Even 4/0 cannot hold ' + fmt(r.maxDropPct, 1) + '% drop over this run. Shorten it or raise the system voltage.')
+      : (r.conductor === 'al' ? 'Aluminium' : 'Copper') + ', ' +
+        fmt(r.mm2, r.mm2 < 10 ? 2 : 0) + ' mm² — ' + fmt(r.dropV, 2) + ' V drop (' + fmt(r.dropPct, 1) +
+        '%) over ' + fmt(r.roundTripFt, 0) + ' ft round trip at ' + fmt(r.amps, 1) + ' A';
 
     $('kvVolts').innerHTML = fmt(r.voltsAtLoad, 2) + ' <small>V</small>';
     $('kvDrop').innerHTML = fmt(r.dropV, 2) + ' <small>V</small>';
@@ -411,7 +415,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
 
     $('dcFuseNote').innerHTML = '<strong>Fuse:</strong> ' + fmt(r.fuse, r.fuse % 1 ? 1 : 0) + ' A at the battery end (' +
       fmt(r.amps, 1) + ' A × 1.25 = ' + fmt(r.fuseNeeded, 1) + ' A, rounded up to the next standard size). ' +
-      (r.ampacity ? 'That cable carries ' + r.ampacity + ' A, ' + (r.fuseOk ? 'so the fuse protects it.' : 'which is less than the fuse — go up a size.') : '');
+      (r.adequate && r.ampacity ? 'That cable carries ' + r.ampacity + ' A, ' + (r.fuseOk ? 'so the fuse protects it.' : 'which is less than the fuse — go up a size.') : 'No cable in this table can carry the load and its 125 percent fuse — do not build this circuit as sized.');
 
     $('dcNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
   }
@@ -426,6 +430,6 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
   render();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

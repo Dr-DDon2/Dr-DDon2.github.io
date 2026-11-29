@@ -13,14 +13,14 @@
 <meta property="og:description" content="Riser height, tread depth, stringer length and an IRC code check — plus roof pitch in degrees with common and hip rafter multipliers.">
 <meta property="og:url" content="https://dr-ddon2.github.io/stair-roof/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Stair Stringer & Roof Pitch Calculator","url":"https://dr-ddon2.github.io/stair-roof/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert a total rise into risers, riser height, treads, stringer length and angle with an IRC R311.7 code check, and convert roof pitch into degrees, slope and rafter lengths."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How many stairs do I need for a 9 foot rise?","acceptedAnswer":{"@type":"Answer","text":"With a 7.5 inch target riser, 108 inches divided by 7.5 is 14.4, so 14 risers at 7 3/4 inches each. That gives 13 treads and a total run of 136.5 inches at a 10.5 inch tread."}},
+{"@type":"Question","name":"How many stairs do I need for a 9 foot rise?","acceptedAnswer":{"@type":"Answer","text":"With a 7.5 inch target riser, 108 inches divided by 7.5 is 14.4, so 14 risers at 7.714 inches each. That gives 13 treads and a total run of 136.5 inches at a 10.5 inch tread."}},
 {"@type":"Question","name":"What is the maximum riser height allowed by code?","acceptedAnswer":{"@type":"Answer","text":"The IRC caps riser height at 7-3/4 inches (196 mm) for a residential stairway, with a maximum 3/8 inch difference between the tallest and shortest riser in a flight."}},
 {"@type":"Question","name":"How long is a stair stringer for a 9 foot rise?","acceptedAnswer":{"@type":"Answer","text":"For a 108 inch rise and a 136.5 inch run the diagonal is about 174 inches, or 14 ft 6 in. Buy 16 foot stock because you need extra length for the plumb cuts at the top and bottom."}},
 {"@type":"Question","name":"What does a 6:12 roof pitch mean?","acceptedAnswer":{"@type":"Answer","text":"It rises 6 inches for every 12 inches of horizontal run, which is 26.57 degrees and a 50 percent slope. A common rafter needs 1.1180 feet of length per foot of run."}},
@@ -314,7 +314,7 @@ stock length  = stringer + 12 in  (plumb cuts at both ends)</div>
       <h2>Worked example: a 9 ft deck stair</h2>
       <div class="example">
         <div class="ex-head">Deck at 108 inches above grade</div>
-        <p>Total rise 108 in, target riser 7.5 in. 108 ÷ 7.5 = 14.4, so 14 risers at exactly 7-3/4 in — right at the code limit but not over it. 13 treads at 10.5 in give a total run of 136.5 in, or 11 ft 4-1/2 in of horizontal travel.</p>
+        <p>Total rise 108 in, target riser 7.5 in. 108 ÷ 7.5 = 14.4, so 14 risers at 7.714 in each — under the 7-3/4 in code limit. 13 treads at 10.5 in give a total run of 136.5 in, or 11 ft 4-1/2 in of horizontal travel.</p>
         <p>The stringer is √(108² + 136.5²) = √(11,664 + 18,632.25) = 174.06 in, which is 14 ft 6 in. Add a foot for the plumb cuts and buy 15 ft 6 in — in practice a 16 ft 2×12, because lumber yards sell in even lengths. The stair angle is atan(108 ÷ 136.5) = 38.35°, which is a comfortable outdoor stair, not a ladder and not a ramp.</p>
         <p>Because the tread is 10.5 in, the nosing rule applies and a 1 in projection is correct. Two stringers carry the width if the stair is under about 3 ft; at 36 in clear width, three stringers at 16 in centres is the safer framing for a deck stair that will see a crowd.</p>
       </div>
@@ -340,7 +340,7 @@ stock length  = stringer + 12 in  (plumb cuts at both ends)</div>
 
       <h2>Frequently asked questions</h2>
       <details class="faq"><summary>How many stairs do I need for a 9 foot rise?</summary>
-        <div class="faq-body"><p>Fourteen risers at 7-3/4 inches each, with 13 treads. That works out of 108 ÷ 7.5 = 14.4 rounded to 14. If you prefer a shallower stair with a 7 inch riser, you get 108 ÷ 7 = 15.4, so 15 risers at 7.2 inches and 14 treads — a longer stair by about a foot of run.</p></div>
+        <div class="faq-body"><p>Fourteen risers at 7.714 inches each, with 13 treads. That works out of 108 ÷ 7.5 = 14.4 rounded to 14, and 108 ÷ 14 = 7.714, which is just under the 7-3/4 inch limit. If you prefer a shallower stair with a 7 inch riser, you get 108 ÷ 7 = 15.4, so 15 risers at 7.2 inches and 14 treads — a longer stair by about a foot of run.</p></div>
       </details>
       <details class="faq"><summary>Can I use a 2×10 for a stringer?</summary>
         <div class="faq-body"><p>Usually not. A 2×10 is 9-1/4 inches wide, and the deeper the tread and the taller the riser, the more of that width the notch removes. A normal stair with a 10 inch tread and a 7-1/2 inch riser wants the full 11-1/4 inches of a 2×12. Shallow, long stairs over a low rise can sometimes be cut from a 2×10 — the number that decides it is the throat, the wood left under the notches, not the outside dimension of the board.</p></div>
@@ -420,7 +420,7 @@ stock length  = stringer + 12 in  (plumb cuts at both ends)</div>
   </div>
 </footer>
 
-<script src="/assets/js/calc-stair.js?v=20261129g"></script>
+<script src="/assets/js/calc-stair.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -564,6 +564,6 @@ stock length  = stringer + 12 in  (plumb cuts at both ends)</div>
   renderRoof();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

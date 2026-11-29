@@ -94,6 +94,11 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
   near('S defaults Etsy fixed', d.etsy.paymentFixed, 0.25, 0.0001);
   near('S defaults Etsy listing', d.etsy.listingFee, 0.20, 0.0001);
   near('S defaults TikTok referral', d.tiktok.platformPct, 6, 0.0001);
+  near('S defaults TikTok payment pct (included in referral)', d.tiktok.paymentPct, 0, 0.0001);
+  near('S defaults TikTok fixed (included)', d.tiktok.paymentFixed, 0, 0.0001);
+  var t100 = Seller.compute({ platform: 'tiktok', price: 100, shippingCharged: 0, shippingCost: 0, cogs: 0 });
+  near('S TikTok referral on $100 is $6.00, not $9.20', t100.platformFee, 6, 0.0001);
+  near('S TikTok $100 total fees', t100.totalFees, 6, 0.0001);
 
   var s1 = Seller.compute({
     platform: 'etsy', price: 45, shippingCharged: 0, shippingCost: 6, cogs: 12,
@@ -113,10 +118,13 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
   near('S2 revenue', s2.revenue, 34.98, 0.001);
   near('S2 referral fee', s2.platformFee, 2.0988, 0.0001);
   near('S2 affiliate fee', s2.affiliateFee, 2.999, 0.0001);
-  near('S2 payment fee', s2.paymentFee, 1.31442, 0.0001);
+  near('S2 payment fee (no separate line)', s2.paymentFee, 0, 0.0001);
   near('S2 ad spend fixed', s2.adSpend, 5, 0.0001);
-  near('S2 net profit', s2.netProfit, 8.06778, 0.0001);
-  near('S2 margin %', s2.marginPct, 23.064, 0.01);
+  near('S2 net profit', s2.netProfit, 9.3822, 0.0001);
+  near('S2 margin %', s2.marginPct, 26.82, 0.01);
+  var s2seg = s2.segments.reduce(function (a, x) { return a + x.value; }, 0);
+  near('S2 donut covers every dollar of revenue', s2seg, s2.revenue, 0.0001);
+  near('S2 break-even accounts for affiliate', Seller.compute({platform:'tiktok',price:s2.breakEvenPrice,shippingCharged:4.99,shippingCost:6.5,cogs:9,affiliatePct:10,adMode:'fixed',adValue:5}).netProfit, 0, 0.01);
 
   var s3 = Seller.compute({
     platform: 'etsy', price: 20, shippingCharged: 5, shippingCost: 5, cogs: 10,
@@ -134,6 +142,21 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
     offsitePct: 15, adMode: 'roas', adValue: 4
   });
   near('S4 offsite fee', s4.offsiteFee, 4.5, 0.0001);
+  var s4cap = Seller.compute({
+    platform: 'etsy', price: 1000, shippingCharged: 0, shippingCost: 0, cogs: 0,
+    offsitePct: 15, adMode: 'none'
+  });
+  near('S4 offsite fee capped at $100 on a $1,000 order', s4cap.offsiteFee, 100, 0.0001);
+  var s4capBe = Seller.compute({
+    platform: 'etsy', price: 1000, shippingCharged: 0, shippingCost: 50, cogs: 900,
+    offsitePct: 15, adMode: 'none'
+  });
+  ok('S4 capped break-even stays finite', isFinite(s4capBe.breakEvenPrice));
+  ok('S4 break-even lands above the $100 cap threshold', s4capBe.breakEvenPrice > 100 / 0.15);
+  near('S4 capped break-even profit is ~0', Seller.compute({
+    platform: 'etsy', price: s4capBe.breakEvenPrice, shippingCharged: 0, shippingCost: 50, cogs: 900,
+    offsitePct: 15, adMode: 'none'
+  }).netProfit, 0, 0.02);
   near('S4 ROAS ad spend', s4.adSpend, 7.5, 0.0001);
   near('S4 net profit', s4.netProfit, 2.70, 0.0001);
   near('S4 margin %', s4.marginPct, 9.0, 0.001);
@@ -394,8 +417,11 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
     aca: { premium: 480, deductible: 4500, oopMax: 9200 },
     typical: 100000, scenario: 'typical'
   });
-  near('K2 COBRA capped at remaining out-of-pocket maximum', k2.cobra.outOfPocket, 4000, 0.0001);
-  near('K2 COBRA total with cap', k2.cobra.total, 8320, 0.0001);
+  /* The $1,200 deductible already met is itself out-of-pocket spending, so a
+     "$1,000 already paid" entry cannot leave a $4,000 cap: $5,000 − $1,200. */
+  eq('K2 COBRA corrects paid below the deductible already met', k2.cobra.oopCorrected, true);
+  near('K2 COBRA capped at remaining out-of-pocket maximum', k2.cobra.outOfPocket, 3800, 0.0001);
+  near('K2 COBRA total with cap', k2.cobra.total, 8120, 0.0001);
   near('K2 ACA care before cap', k2.aca.careBeforeCap, 23600, 0.0001);
   near('K2 ACA capped at 9200', k2.aca.outOfPocket, 9200, 0.0001);
   eq('K2 with the cap COBRA is cheaper', k2.cheaper, 'cobra');
@@ -473,10 +499,12 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
   eq('S2 still passes', s2.codePass, true);
 
   var s3 = Stair.computeStairs({ rise: 96, riseUnit: 'in', targetRiserIn: 8, treadDepthIn: 10.5 });
-  eq('S3 target riser clamped, 12 risers', s3.risers, 12);
-  near('S3 riser is 8 in', s3.riserIn, 8, 0.0001);
-  eq('S3 flags the riser over 7.75 in', s3.riserOk, false);
-  eq('S3 fails the code check', s3.codePass, false);
+  /* An 8 in target is clamped to 7.75. 96 ÷ 7.75 = 12.39, and 12 risers would
+     be 8.00 in, so the legal answer is 13 risers at 7.38 in. */
+  eq('S3 target riser clamped, 13 legal risers', s3.risers, 13);
+  near('S3 riser is 7.3846 in', s3.riserIn, 7.384615, 0.0001);
+  eq('S3 riser is inside the IRC limit', s3.riserOk, true);
+  eq('S3 stair passes the code check', s3.codePass, true);
 
   var s4 = Stair.computeStairs({ rise: 9, riseUnit: 'ftin', targetRiserIn: 7.5, treadDepthIn: 9.5 });
   eq('S4 shallow tread flagged', s4.treadOk, false);
@@ -847,7 +875,9 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
     units: 'kg', payloadCapacity: 726, maxTowing: 4173, hitchLimit: 417, hitchLimitWDH: 835,
     passengers: 200, trailerWeight: 2000, tongueMode: 'measured', tongueWeight: 220, wdh: true, wdhWeight: 40
   });
-  near('T4 kilograms convert to pounds', t4.payloadUsed, 440.9 + 485 + 88.2, 0.5);
+  near('T4 kilograms stay kilograms', t4.payloadUsed, 460, 0.5);
+  near('T4 payload capacity stays kilograms', t4.payloadCapacity, 726, 0.5);
+  near('T4 tongue weight stays kilograms', t4.tongueWeight, 220, 0.5);
   near('T4 tongue share still 11 percent', t4.tonguePct, 11, 0.01);
   eq('T4 WDH uses the distribution rating', t4.hitchStatus, 'ok');
   eq('T4 verdict', t4.verdict, 'pass');
@@ -1034,10 +1064,11 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
     conductor: 'cu', maxDropPct: 3
   });
   eq('W3 ampacity sets the size', w3.limitedBy, 'ampacity');
-  eq('W3 gauge', w3.awg, '1/0');
+  eq('W3 150 A continuous needs 3/0', w3.awg, '3/0');
   eq('W3 drop-only size was smaller', w3.dropPickedAwg, '4');
-  near('W3 drop volts', w3.dropV, 0.109943, 0.0005);
-  eq('W3 fuse too big for the cable is flagged', w3.fuseOk, false);
+  near('W3 required ampacity is 125 percent', w3.ampacityRequired, 187.5, 0.0001);
+  near('W3 drop volts', w3.dropV, 0.0691895, 0.0005);
+  eq('W3 fuse fits the cable', w3.fuseOk, true);
 
   var w4 = DcWire.compute({
     voltage: 12, loadMode: 'amps', current: 10, length: 5, lengthUnit: 'm',
@@ -1069,8 +1100,10 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
     voltage: 12, loadMode: 'amps', current: 200, length: 40, lengthUnit: 'ft',
     conductor: 'cu', maxDropPct: 1
   });
-  eq('W12 impossible run is called out', w12.limitedBy, 'run length');
+  eq('W12 impossible run and load are both called out', w12.limitedBy, 'both');
+  eq('W12 marks the answer as not buildable', w12.adequate, false);
   ok('W12 impossible run still reports the largest cable', w12.awg === '4/0' && w12.dropPct > 1);
+  ok('W12 carries the 4/0 limit out', w12.beyondDrop === true && w12.beyondAmpacity === true);
 
   /* ---------------- 18. Epoxy resin volume and mix ---------------- */
   var e1 = Epoxy.compute({
@@ -1104,12 +1137,12 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
     wastePct: 0, ratioA: 100, ratioB: 45, basis: 'weight', densityA: 1.10, densityB: 0.98
   });
   near('E3 volume still exact', e3.totalMl, 409.676, 0.05);
-  near('E3 blended density', e3.blendedDensity, 1.06276, 0.0005);
-  near('E3 total weight', e3.totalGrams, 435.42, 0.1);
-  near('E3 part A grams', e3.partA.grams, 300.29, 0.1);
-  near('E3 part B grams', e3.partB.grams, 135.13, 0.1);
-  near('E3 part A volume from its density', e3.partA.ml, 272.99, 0.1);
-  near('E3 part B volume from its density', e3.partB.ml, 137.89, 0.1);
+  near('E3 blended density is total mass over total volume', e3.blendedDensity, 1.059729, 0.0005);
+  near('E3 total weight', e3.totalGrams, 434.146, 0.1);
+  near('E3 part A grams', e3.partA.grams, 299.411, 0.1);
+  near('E3 part B grams', e3.partB.grams, 134.735, 0.1);
+  near('E3 part A volume from its density', e3.partA.ml, 272.192, 0.1);
+  near('E3 part B volume from its density', e3.partB.ml, 137.485, 0.1);
 
   var e4 = Epoxy.compute({
     shape: 'area', area: 200, areaUnit: 'sqft', depth: 0.0625, depthUnit: 'in',
@@ -1562,8 +1595,8 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   eq('M4 three letters marked', sos.marks.length, 3);
   near('M4 letter one starts at zero', sos.marks[0].start, 0, 1e-9);
   near('M4 letter one lasts five units', sos.marks[0].end, 300, 1e-9);
-  near('M4 letter two starts after the letter gap', sos.marks[1].start, 420, 1e-9);
-  near('M4 total duration after trimming', sos.durationMs, 1500, 1);
+  near('M4 letter two starts after a three-unit letter gap', sos.marks[1].start, 480, 1e-9);
+  near('M4 total duration is 27 units at 60 ms', sos.durationMs, 1620, 1);
   ok('M4 audio starts with a tone', sos.segments[0].tone === true);
   ok('M4 dash is three times a dot', (function () {
     var tones = sos.segments.filter(function (s) { return s.tone; });

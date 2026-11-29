@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dr-ddon2.github.io/morse-braille/">
 <meta property="og:site_name" content="Toolbench">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Morse, Braille & NATO Studio","url":"https://dr-ddon2.github.io/morse-braille/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert text to Morse, Braille and NATO words, decode them back, synthesise audio and export a WAV."}
@@ -223,7 +223,7 @@
 
       <h2>Morse: the original digital code</h2>
       <p>Morse encodes each character as a sequence of short and long signals. A dot is one unit of time, a dash is three units, the silent gap between the parts of one letter is one unit, the gap between letters is three, and the gap between words is seven. Those four numbers — 1, 3, 1, 3, 7 — are the whole specification. Everything else is which pattern belongs to which character.</p>
-      <p>A–Z and 0–9 are fixed by international treaty and have been since 1865; punctuation was added later and is less universal. SOS is three dots, three dashes, three dots, sent as one continuous signal with no letter gaps, which is why it is so recognisable: it is the simplest pattern that no ordinary transmission produces by accident.</p>
+      <p>A–Z and 0–9 are fixed by international treaty and have been since 1865; punctuation was added later and is less universal. SOS is three dots, three dashes, three dots, which is why it is so recognisable: it is a simple, symmetrical pattern that no ordinary transmission produces by accident. Popular telling sends it as one continuous nine-symbol group, but in standard sending the three letters keep their normal three-unit gaps — and that is what this page produces.</p>
       <p>Speed is measured in words per minute, and the “word” is a fiction: the standard is PARIS, five characters of 50 units, so a minute at 20 WPM is 1,200 units and one unit is 60 milliseconds. The tool uses that exact relationship. A dot at 20 WPM is 60 ms, a dash 180 ms, a letter gap 180 ms and a word gap 420 ms, and the audio you hear is scheduled from those numbers rather than approximated by a timer.</p>
       <p>Because the timing is generated rather than recorded, the same message can be played at 5 WPM for a beginner and at 35 WPM for practice, at any pitch between 350 and 1,000 Hz, without the pitch drifting or the rhythm smearing. That is the advantage of synthesis over an MP3 of somebody else's practice file.</p>
 
@@ -284,7 +284,7 @@
       </div>
     </section>
 
-<script src="/assets/js/signal-codec.js?v=20261129g"></script>
+<script src="/assets/js/signal-codec.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -624,6 +624,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

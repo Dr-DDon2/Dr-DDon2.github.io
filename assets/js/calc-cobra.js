@@ -40,7 +40,11 @@
     var oopMax = clampMin0(num(p.oopMax));
     var oopSpent = clampMin0(num(p.oopSpent));
     var dedRemaining = Math.max(0, deductible - deductibleMet);
-    var oopRemaining = oopMax > 0 ? Math.max(0, oopMax - oopSpent) : Infinity;
+    /* Money already paid into the deductible is also out-of-pocket spending, so
+       a cap cannot sit below it. When the two fields disagree (a common entry
+       slip), the larger figure is the honest one. */
+    var oopSpentUsed = Math.max(oopSpent, Math.min(deductibleMet, deductible));
+    var oopRemaining = oopMax > 0 ? Math.max(0, oopMax - oopSpentUsed) : Infinity;
 
     var e = Math.max(0, num(expenses));
     var deductiblePaid = Math.min(e, dedRemaining);
@@ -60,6 +64,8 @@
       coinsurance: coinsurance,
       oopMax: oopMax,
       oopSpent: oopSpent,
+      oopSpentUsed: oopSpentUsed,
+      oopCorrected: oopSpentUsed > oopSpent + 0.005,
       oopRemaining: isFinite(oopRemaining) ? oopRemaining : 0,
       noCap: !isFinite(oopRemaining),
       careBeforeCap: careBeforeCap,

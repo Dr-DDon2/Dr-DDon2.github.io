@@ -13,14 +13,14 @@
 <meta property="og:description" content="Revenue, every fee line, net profit, margin and break-even price for marketplace sellers.">
 <meta property="og:url" content="https://dr-ddon2.github.io/seller-fee/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Etsy & TikTok Shop Profit and Fee Calculator","url":"https://dr-ddon2.github.io/seller-fee/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate net profit, margin and break-even price for Etsy and TikTok Shop sales after platform fees, payment processing, advertising and product costs."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What percentage does Etsy take in total?","acceptedAnswer":{"@type":"Answer","text":"For a typical US digital-free order paid through Etsy Payments, plan on roughly 9.5 percent plus a small fixed amount per order: a 6.5 percent transaction fee, a 3 percent payment processing fee plus about 25 cents, and a 20 cent listing fee. Offsite ads add 15 percent when they bring the sale."}},
+{"@type":"Question","name":"What percentage does Etsy take in total?","acceptedAnswer":{"@type":"Answer","text":"For a typical US digital-free order paid through Etsy Payments, plan on roughly 9.5 percent plus a small fixed amount per order: a 6.5 percent transaction fee, a 3 percent payment processing fee plus about 25 cents, and a 20 cent listing fee. Offsite ads add 15 percent when they bring the sale, capped at $100 per order."}},
 {"@type":"Question","name":"Does Etsy charge a fee on shipping?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 6.5 percent transaction fee and the payment processing fee are calculated on the item price plus the shipping you charge the buyer, so free shipping does not escape the fee."}},
 {"@type":"Question","name":"What is a good profit margin for an Etsy shop?","acceptedAnswer":{"@type":"Answer","text":"Handmade sellers usually aim for 30 to 50 percent net margin after all fees, ads and material costs. Below about 20 percent there is little room for returns, damaged parcels or a price rise in materials."}},
 {"@type":"Question","name":"What is a break-even price?","acceptedAnswer":{"@type":"Answer","text":"The item price at which a sale earns exactly zero profit after every fee, ad cost and product cost. Any price below it loses money on each order."}}]}
@@ -223,7 +223,7 @@
       <h2>How marketplace money flows</h2>
       <p>A buyer pays the item price plus whatever shipping you charge. That sum is <em>gross revenue</em>, and it is the number every percentage fee is calculated from. The platform deducts its transaction or referral fee, the payment processor deducts its percentage and a fixed amount, and Etsy adds a listing fee of 20 cents per listing, refreshed every four months whether or not the item sells.</p>
       <p>What remains is not profit. You still have to pay for the product, the packaging and the postage label. A seller who charges $5 shipping but pays $9 for postage is losing $4 on every order before a single fee is applied, and the calculator shows that plainly: the “actual shipping you pay” line sits next to the shipping charged so the subsidy is visible.</p>
-      <p>Advertising is the last and most variable cost. On Etsy, offsite ads charge 15 percent of the order total when an outside advertisement brings the sale — 12 percent for shops that have sold more than $10,000 in the previous 365 days. On TikTok Shop, sellers typically pay an affiliate commission to the creator whose video sold the item, plus whatever they spend on Shop Ads. Both are modelled here as a percentage or a fixed amount per order, or as a ROAS target.</p>
+      <p>Advertising is the last and most variable cost. On Etsy, offsite ads charge 15 percent of the order total when an outside advertisement brings the sale — 12 percent for shops that have sold more than $10,000 in the previous 365 days — and the fee is capped at $100 on any one order, so a $1,000 order pays $100, not $150. On TikTok Shop, sellers typically pay an affiliate commission to the creator whose video sold the item, plus whatever they spend on Shop Ads. Both are modelled here as a percentage or a fixed amount per order, or as a ROAS target.</p>
 
       <h2>Etsy fees in detail</h2>
       <p>Etsy’s structure has four parts that matter for a single order:</p>
@@ -231,19 +231,19 @@
         <li><strong>Transaction fee, 6.5 percent.</strong> Charged on the item price plus the shipping you charge the buyer, and on gift wrap if you offer it. It does not come off the shipping cost you pay.</li>
         <li><strong>Payment processing, about 3 percent plus $0.25</strong> for US shops on Etsy Payments. The exact rate depends on your shop’s country; several European countries use 4 percent plus a fixed local amount.</li>
         <li><strong>Listing fee, $0.20.</strong> One per listing, and again every time the listing renews after four months, or when it sells and auto-renews. For a single order it is a small fixed cost, but a shop with 300 listings pays $60 a year whether it sells or not.</li>
-        <li><strong>Offsite ads, 15 percent</strong> of the order total, only when the sale came from an offsite ad. It can be switched off only while the shop is under the $10,000 threshold.</li>
+        <li><strong>Offsite ads, 15 percent</strong> of the order total, only when the sale came from an offsite ad, and <strong>capped at $100 per order</strong>. Shops above $10,000 in the previous 365 days pay 12 percent. It can be switched off only while the shop is under the $10,000 threshold.</li>
       </ul>
       <p>Add the first three together and a typical US order loses roughly 9.5 percent of gross revenue plus 45 cents. On a $45 order with no shipping charged, that is about $4.73, which is 10.5 percent — the fixed amount is a bigger share of a small order than of a large one. This is why cheap items struggle on Etsy: a $6 sticker set pays the same 45 cents as a $60 print.</p>
 
       <h2>TikTok Shop fees in detail</h2>
-      <p>TikTok Shop’s US fee stack looks simpler and often is not:</p>
+      <p>TikTok Shop’s US fee stack is simpler than most guides make it:</p>
       <ul>
-        <li><strong>Referral fee, 6 percent</strong> for most categories (some categories are higher). It applies to the order value, so shipping charged is usually inside the base.</li>
-        <li><strong>Payment processing, about 2.9 percent plus $0.30.</strong></li>
+        <li><strong>Referral fee, 6 percent</strong> for most categories (5 percent for fine jewellery and pre-owned, and some categories are higher). It applies to the order value including the shipping the buyer pays.</li>
+        <li><strong>No separate payment-processing line.</strong> Since 1 April 2024 the US referral fee is the single platform selling fee and card processing sits inside it. Guides that add 2.9 percent plus $0.30 are quoting the retired pre-2024 structure and double-count it.</li>
         <li><strong>Affiliate commission.</strong> Set by the seller per product, commonly 10 to 20 percent for beauty, home and apparel. It is paid to the creator and is charged on the item price, not on shipping.</li>
         <li><strong>Shop Ads and promotions.</strong> Optional, but in a video-first marketplace they are how most sellers get discovered.</li>
       </ul>
-      <p>The affiliate commission is the line sellers forget. A 10 percent commission on top of a 6 percent referral fee and 2.9 percent processing means roughly 19 percent of revenue disappears before the product cost, and it is usually the difference between a healthy launch and a product that only looks popular.</p>
+      <p>On a $100 order the referral fee is therefore <strong>$6.00</strong>, not $9.20: the extra $3.20 is a processing charge that no longer exists as a separate line. The affiliate commission is the line sellers forget. A 10 percent commission on top of the 6 percent referral fee means about 16 percent of revenue disappears before the product cost, and it is usually the difference between a healthy launch and a product that only looks popular.</p>
 
       <h2>The formulas, spelled out</h2>
       <p>All values are per order. Fee percentages are converted to decimals inside the calculator.</p>
@@ -251,7 +251,7 @@
 
 platform fee   = revenue × platform %
 payment fee    = revenue × payment % + fixed fee
-offsite fee    = revenue × offsite %        (Etsy offsite ads only)
+offsite fee    = min(revenue × offsite %, $100)   (Etsy offsite ads only)
 affiliate fee  = item price × affiliate %
 listing        = listing fee
 
@@ -262,10 +262,12 @@ net profit     = revenue − platform − payment − offsite
 
 margin %       = net profit ÷ revenue × 100</div>
       <p>Break-even is the item price where net profit equals exactly zero, holding shipping charged and every cost constant. Solving the profit equation for the price gives:</p>
-      <div class="formula">k                = 1 − (platform % + payment % + offsite %) − ad%
+      <div class="formula">k                = 1 − platform % − payment % − offsite % − ad% − affiliate %
+ship credit      = shipping charged × (1 − platform % − payment % − offsite % − ad%)
 break-even price = (product cost + shipping cost + listing + fixed fee
-                    + fixed ad spend − shipping charged × k) ÷ k</div>
+                    + fixed ad spend − ship credit) ÷ k</div>
       <p>If <code>k</code> is zero or negative, percentage costs already consume all of the revenue and no price can break even; the calculator says so instead of printing a meaningless number. If the result is zero or negative, the shipping you charge already covers the costs, which is a good problem to have.</p>
+      <p>With Etsy Offsite Ads the fee stops growing at $100, so the break-even calculation has two regions: below the cap the fee is a percentage of revenue, above it the fee is a flat $100. The calculator solves both lines and keeps the answer that falls in its own region, which is why a break-even price above roughly $667 (at 15 percent) still comes out right.</p>
 
       <h2>Worked example: a $45 Etsy print, no ads</h2>
       <div class="example">
@@ -278,8 +280,8 @@ break-even price = (product cost + shipping cost + listing + fixed fee
       <div class="example">
         <div class="ex-head">Affiliate commission plus ads</div>
         <p>Price $29.99, buyer pays $4.99 shipping, you pay $6.50 for the label, product cost $9, affiliate commission 10 percent, and $5 of Shop Ads attributed to this order.</p>
-        <p>Revenue is $34.98. Referral fee at 6 percent is $2.10. Affiliate commission at 10 percent of the item price is $3.00. Payment processing 2.9 percent of $34.98 plus $0.30 is $1.31. Ad spend $5.00.</p>
-        <p>Net profit = 34.98 − 2.10 − 3.00 − 1.31 − 5.00 − 9.00 − 6.50 = <strong>$8.07</strong>, a margin of <strong>23.1 percent</strong>. Halve the affiliate commission to 5 percent and profit rises to $9.57; drop the ads entirely and it reaches $13.07. This is the shape of most TikTok Shop economics: the product is fine, the acquisition cost decides.</p>
+        <p>Revenue is $34.98. The referral fee at 6 percent is $2.10, and it is the only platform fee — processing is inside it. Affiliate commission at 10 percent of the item price is $3.00. Ad spend $5.00.</p>
+        <p>Net profit = 34.98 − 2.10 − 3.00 − 5.00 − 9.00 − 6.50 = <strong>$9.38</strong>, a margin of <strong>26.8 percent</strong>. Halve the affiliate commission to 5 percent and profit rises to $10.88; drop the ads entirely and it reaches $14.38. This is the shape of most TikTok Shop economics: the product is fine, the acquisition cost decides.</p>
       </div>
 
       <h2>Worked example: finding a break-even price</h2>
@@ -378,7 +380,7 @@ break-even price = (product cost + shipping cost + listing + fixed fee
   </div>
 </footer>
 
-<script src="/assets/js/calc-seller.js?v=20261129g"></script>
+<script src="/assets/js/calc-seller.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -412,6 +414,7 @@ break-even price = (product cost + shipping cost + listing + fixed fee
       platformLabel: 'Transaction fee %',
       listingVisible: true,
       offsiteVisible: true,
+      paymentVisible: true,
       sub: 'Etsy: 6.5% transaction fee on item + shipping, payment processing on the total, $0.20 listing.'
     },
     tiktok: {
@@ -419,13 +422,15 @@ break-even price = (product cost + shipping cost + listing + fixed fee
       platformLabel: 'Referral fee %',
       listingVisible: false,
       offsiteVisible: false,
-      sub: 'TikTok Shop: 6% referral fee on the order value, payment processing, optional affiliate commission.'
+      paymentVisible: false,
+      sub: 'TikTok Shop: 6% referral fee on the order value, processing included, optional affiliate commission.'
     },
     custom: {
       label: 'Custom',
       platformLabel: 'Platform fee %',
       listingVisible: true,
       offsiteVisible: false,
+      paymentVisible: true,
       sub: 'Custom: enter the fee percentages your platform or payment provider charges.'
     }
   };
@@ -440,6 +445,8 @@ break-even price = (product cost + shipping cost + listing + fixed fee
     $('feeListing').value = d.listingFee;
     $('lblPlatform').textContent = meta.platformLabel;
     $('lblListing').parentElement.hidden = !meta.listingVisible;
+    $('feePaymentPct').parentElement.parentElement.hidden = !meta.paymentVisible;
+    $('feeFixed').parentElement.parentElement.hidden = !meta.paymentVisible;
     $('offsiteWrap').hidden = !meta.offsiteVisible;
     if (!meta.offsiteVisible) $('offsite').checked = false;
     $('feeSub').textContent = meta.sub;
@@ -524,10 +531,12 @@ break-even price = (product cost + shipping cost + listing + fixed fee
       ['Item price', money(r.price)],
       ['Shipping charged', money(r.shippingCharged)],
       ['Gross revenue', money(r.revenue)],
-      ['Platform / referral fee (' + pct(+$('feePlatformPct').value) + ')', '−' + money(r.platformFee)],
-      ['Payment processing (' + pct(+$('feePaymentPct').value) + ' + ' + money(+$('feeFixed').value) + ')', '−' + money(r.paymentFee)]
+      ['Platform / referral fee (' + pct(+$('feePlatformPct').value) + ')', '−' + money(r.platformFee)]
     ];
-    if (r.offsiteFee > 0) rows.push(['Offsite ad fee (15%)', '−' + money(r.offsiteFee)]);
+    if (r.paymentFee > 0) {
+      rows.push(['Payment processing (' + pct(+$('feePaymentPct').value) + ' + ' + money(+$('feeFixed').value) + ')', '−' + money(r.paymentFee)]);
+    }
+    if (r.offsiteFee > 0) rows.push(['Offsite ad fee (15%, $100 cap)', '−' + money(r.offsiteFee)]);
     if (r.affiliateFee > 0) rows.push(['Affiliate commission', '−' + money(r.affiliateFee)]);
     if (r.listingFee > 0) rows.push(['Listing fee', '−' + money(r.listingFee)]);
     if (r.adSpend > 0) rows.push(['Advertising', '−' + money(r.adSpend)]);
@@ -565,6 +574,6 @@ break-even price = (product cost + shipping cost + listing + fixed fee
   applyPlatform('etsy');
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

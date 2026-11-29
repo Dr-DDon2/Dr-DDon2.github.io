@@ -109,9 +109,10 @@
 
     var partA, partB, totalGrams, blendedDensity;
     if (basis === 'weight') {
-      /* The label weighs the parts, so the batch weight follows from the
-         blended density of the two components. */
-      blendedDensity = (a * rhoA + b * rhoB) / (a + b);
+      /* The label weighs the parts. Convert each weight part to the volume it
+         occupies and take total weight over total volume — not a mass-weighted
+         average of the densities, which only agrees when the densities match. */
+      blendedDensity = (a + b) / (a / rhoA + b / rhoB);
       totalGrams = totalMl * blendedDensity;
       partA = { grams: totalGrams * a / (a + b) };
       partB = { grams: totalGrams * b / (a + b) };

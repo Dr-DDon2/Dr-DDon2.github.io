@@ -13,15 +13,15 @@
 <meta property="og:description" content="Exact chlorine, shock, pH and total alkalinity doses for your pool volume, in the units on the bottle.">
 <meta property="og:url" content="https://dr-ddon2.github.io/pool-chemical/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Pool Chlorine, Shock, pH & Alkalinity Calculator","url":"https://dr-ddon2.github.io/pool-chemical/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate pool volume from dimensions, then dose liquid chlorine, cal-hypo or dichlor for free chlorine and shock, plus pH and total alkalinity adjustments."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How much liquid chlorine raises free chlorine by 1 ppm?","acceptedAnswer":{"@type":"Answer","text":"In 10,000 gallons, 1.28 fl oz of 10 percent liquid chlorine adds 1 ppm, and the same amount of 12.5 percent adds 1.25 ppm. Scale it with the pool: a 20,000 gallon pool needs 2.56 fl oz of 10 percent per ppm."}},
-{"@type":"Question","name":"How much shock does a 10,000 gallon pool need?","acceptedAnswer":{"@type":"Answer","text":"To go from 1 to 10 ppm you need about 9 ppm, which is 1 gal of 10 percent liquid chlorine, or 1.15 lb of 65 percent cal-hypo. If cyanuric acid is above 40 ppm the shock level is higher: SLAM is 40 percent of CYA, so CYA 50 means 20 ppm."}},
+{"@type":"Question","name":"How much liquid chlorine raises free chlorine by 1 ppm?","acceptedAnswer":{"@type":"Answer","text":"In 10,000 gallons, 12.8 fl oz of 10 percent liquid chlorine adds 1 ppm, and the same amount of 12.5 percent adds 1.25 ppm. Scale it with the pool: a 20,000 gallon pool needs 25.6 fl oz of 10 percent per ppm."}},
+{"@type":"Question","name":"How much shock does a 10,000 gallon pool need?","acceptedAnswer":{"@type":"Answer","text":"To go from 1 to 10 ppm you need about 9 ppm, which is 0.9 gal (115 fl oz) of 10 percent liquid chlorine, or 1.15 lb of 65 percent cal-hypo. If cyanuric acid is above 40 ppm the shock level is higher: SLAM is 40 percent of CYA, so CYA 50 means 20 ppm."}},
 {"@type":"Question","name":"Should I use cal-hypo or liquid chlorine?","acceptedAnswer":{"@type":"Answer","text":"Liquid chlorine adds nothing but salt and water, so it never raises stabiliser or calcium. Cal-hypo is easier to carry and store but raises calcium hardness, which becomes scale in hard water. Dichlor adds cyanuric acid and should not be a daily habit."}},
 {"@type":"Question","name":"How much muriatic acid lowers pH?","acceptedAnswer":{"@type":"Answer","text":"About 26 fl oz of 31.45 percent muriatic acid per 10,000 gallons drops pH by 0.2 at a total alkalinity near 100 ppm. Higher alkalinity needs more acid; lower needs less. The same dose also removes about 10 ppm of total alkalinity."}},
 {"@type":"Question","name":"How do I raise total alkalinity?","acceptedAnswer":{"@type":"Answer","text":"Baking soda, at about 1.4 lb per 10,000 gallons for every 10 ppm. It barely moves pH, which is exactly why it is the right chemical for alkalinity and soda ash is the right one for pH."}},
@@ -259,7 +259,8 @@
       <p>Average depth is the one to be careful with. The mean of the shallow and deep ends is close enough for dosing, but a pool with a large diving well or a spa spillover can be several hundred gallons off. If you have a water meter, filling the pool once gives you an exact number that never needs to be estimated again; write it on the pump housing.</p>
 
       <h2>The chlorine arithmetic</h2>
-      <div class="formula">liquid chlorine:  fl oz = ppm × gallons ÷ (strength % × 100) × 0.128
+      <div class="formula">liquid chlorine:  fl oz = ppm × gallons × 0.0128 ÷ strength %
+                  (12.8 fl oz of 10% in 10,000 gal = 1 ppm)
 cal-hypo 65%:    lb    = ppm × gallons × 3.785 ÷ (0.65 × 453,592)
 dichlor 56%:     lb    = ppm × gallons × 3.785 ÷ (0.56 × 453,592)
                  and adds about 0.9 ppm of CYA per ppm of chlorine
@@ -284,14 +285,15 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
       <div class="example">
         <div class="ex-head">The acid does two jobs at once</div>
         <p>A 20,000 gallon pool reads pH 7.8, TA 110, and the goal is 7.4. Dropping pH by 0.4 at TA 110 needs 0.4 ÷ 0.2 × 26 × 2 × 1.1 = 114 fl oz of 31.45 percent muriatic acid — about 3.5 quarts, added slowly at the deep end with the pump running.</p>
+        <p>That 0.4 drop is the calculator's single-dose limit. Ask for 7.8 to 7.0 and it splits the job into two doses and shows only the first, because adding a 0.8 pH correction in one pour is how a pool overshoots into the sixes and how a vinyl liner or a heater gets damaged. Add, circulate for half an hour, retest, and only then decide whether the second dose is still needed.</p>
         <p>That same dose removes about 22 ppm of total alkalinity, taking TA from 110 to 88 — which is inside the target range by accident. Had TA been 60, the acid would have pushed it to 38 and the pH would have become unstable in the other direction, which is why the calculator scales the dose with the alkalinity and reports the side effect rather than hiding it.</p>
       </div>
 
       <h2>Worked example: a small above-ground pool</h2>
       <div class="example">
         <div class="ex-head">Where a jug is too much</div>
-        <p>An 18 foot round pool at 4 feet of water is π × 9² × 4 × 7.48 = 7,614 gallons. To go from 2 to 4 ppm needs 2 ppm, which is 15.6 fl oz of 10 percent — half a bottle, not a whole one. The usual mistake at this size is pouring a full jug in and taking the pool to 10 ppm, which then reads as a chlorine smell and stinging eyes and gets blamed on “too much chlorine” rather than too little free chlorine and a pile of chloramines.</p>
-        <p>For a pool this size the liquid doses are small enough that a measuring cup matters. One cup is 8 fl oz, so 2 cups is 2 ppm, and the difference between a cup and a jug is the difference between a swimmable pool and a wasted week.</p>
+        <p>An 18 foot round pool at 4 feet of water is π × 9² × 4 × 7.48 = 7,614 gallons. To go from 2 to 4 ppm needs 2 ppm, which is 19.5 fl oz of 10 percent (15.6 fl oz of 12.5 percent) — about 2.4 cups, not a whole jug. The usual mistake at this size is pouring a full jug in and taking the pool to 10 ppm, which then reads as a chlorine smell and stinging eyes and gets blamed on “too much chlorine” rather than too little free chlorine and a pile of chloramines.</p>
+        <p>For a pool this size the liquid doses are small enough that a measuring cup matters. One cup is 8 fl oz, which is about 0.8 ppm here, so the difference between two cups and a jug is the difference between a swimmable pool and a wasted week.</p>
       </div>
 
       <h2>pH, total alkalinity and why they fight</h2>
@@ -300,7 +302,7 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
 
       <h2>Frequently asked questions</h2>
       <details class="faq"><summary>How much chlorine do I add to a 10,000 gallon pool?</summary>
-        <div class="faq-body"><p>For 1 ppm of free chlorine: 1.28 fl oz of 10 percent liquid, 1.02 fl oz of 12.5 percent, or 0.11 lb of 65 percent cal-hypo. A normal weekly top-up of 2 to 3 ppm is therefore 2.5 to 4 fl oz of 10 percent, not a jug. Shocking to 10 ppm takes 1 gallon.</p></div>
+        <div class="faq-body"><p>For 1 ppm of free chlorine: 12.8 fl oz of 10 percent liquid, 10.2 fl oz of 12.5 percent, or 0.13 lb of 65 percent cal-hypo. A normal weekly top-up of 2 to 3 ppm is therefore 26 to 38 fl oz of 10 percent, not a jug. Shocking to 10 ppm takes 1 gallon.</p></div>
       </details>
       <details class="faq"><summary>My pool smells of chlorine — do I need more or less?</summary>
         <div class="faq-body"><p>More free chlorine, almost always. The smell is chloramines, which form when chlorine is used up fighting contamination. A pool with plenty of free chlorine has no smell at all. Test: if free chlorine is under 2 ppm and combined chlorine is over 0.5, shock it rather than draining it.</p></div>
@@ -491,12 +493,24 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
 
     var chem = '';
     if (r.ph.down) {
-      chem += '<div class="breakdown-row"><span>Muriatic acid 31.45% (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')</span><span class="v">' + fmt(r.ph.down.muriaticOz, 0) + ' fl oz</span></div>';
-      chem += '<div class="breakdown-row"><span>Dry acid, same job</span><span class="v">' + fmt(r.ph.down.dryAcidOz, 1) + ' oz</span></div>';
-      chem += '<div class="breakdown-row"><span>Alkalinity the acid removes</span><span class="v">− ' + fmt(r.ph.down.taDropMuriatic, 0) + ' ppm</span></div>';
+      var downLabel = r.ph.down.split
+        ? 'Muriatic acid 31.45%, first of ' + r.ph.down.steps + ' doses (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')'
+        : 'Muriatic acid 31.45% (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')';
+      chem += '<div class="breakdown-row"><span>' + downLabel + '</span><span class="v">' + fmt(r.ph.down.muriaticOz, 0) + ' fl oz</span></div>';
+      chem += '<div class="breakdown-row"><span>Dry acid, same first dose</span><span class="v">' + fmt(r.ph.down.dryAcidOz, 1) + ' oz</span></div>';
+      if (r.ph.down.split) {
+        chem += '<div class="breakdown-row"><span>Full correction, split into ' + r.ph.down.steps + ' doses</span><span class="v">' + fmt(r.ph.down.muriaticTotalOz, 0) + ' fl oz total</span></div>';
+      }
+      chem += '<div class="breakdown-row"><span>Alkalinity one dose removes</span><span class="v">− ' + fmt(r.ph.down.taDropMuriatic, 0) + ' ppm</span></div>';
     } else if (r.ph.up) {
-      chem += '<div class="breakdown-row"><span>Soda ash (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')</span><span class="v">' + fmt(r.ph.up.sodaOz, 1) + ' oz</span></div>';
-      chem += '<div class="breakdown-row"><span>Alkalinity the soda ash adds</span><span class="v">+ ' + fmt(r.ph.up.taRise, 1) + ' ppm</span></div>';
+      var upLabel = r.ph.up.split
+        ? 'Soda ash, first of ' + r.ph.up.steps + ' doses (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')'
+        : 'Soda ash (pH ' + fmt(r.ph.current, 1) + ' → ' + fmt(r.ph.target, 1) + ')';
+      chem += '<div class="breakdown-row"><span>' + upLabel + '</span><span class="v">' + fmt(r.ph.up.sodaOz, 1) + ' oz</span></div>';
+      if (r.ph.up.split) {
+        chem += '<div class="breakdown-row"><span>Full correction, split into ' + r.ph.up.steps + ' doses</span><span class="v">' + fmt(r.ph.up.sodaTotalOz, 1) + ' oz total</span></div>';
+      }
+      chem += '<div class="breakdown-row"><span>Alkalinity one dose adds</span><span class="v">+ ' + fmt(r.ph.up.taRise, 1) + ' ppm</span></div>';
     } else if (r.ph.blocked) {
       chem += '<div class="breakdown-row"><span>pH</span><span class="v">check the reading</span></div>';
     } else {
@@ -548,6 +562,6 @@ target FC        = about 7.5% of CYA for a stabilised pool</div>
   render();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

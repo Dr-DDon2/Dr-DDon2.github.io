@@ -127,6 +127,61 @@ for f in ["sitemap.xml", "robots.txt", "favicon.svg", ".nojekyll",
     if not (ROOT / f).exists():
         fail.append(f"missing required file {f}")
 
+TOOLS = [t.rstrip('/') for t in TOOL_PAGES]
+
+# sitemap: 24 tool URLs plus the hub and the three site pages, all absolute
+sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+if len(locs) != 28:
+    fail.append(f"sitemap has {len(locs)} URLs, expected 28")
+for t in TOOLS:
+    if f"https://dr-ddon2.github.io/{t}/" not in locs:
+        fail.append(f"sitemap missing /{t}/")
+for extra in ("https://dr-ddon2.github.io/", "https://dr-ddon2.github.io/about/",
+              "https://dr-ddon2.github.io/contact/", "https://dr-ddon2.github.io/privacy-policy/"):
+    if extra not in locs:
+        fail.append(f"sitemap missing {extra}")
+
+# per-page head and body consistency for every tool
+for t in TOOLS:
+    rel = f"{t}/index.html"
+    html = (ROOT / rel).read_text(encoding="utf-8")
+    if 'name="google-adsense-account"' not in html:
+        fail.append(f"{rel}: missing AdSense verification meta")
+    if f'rel="canonical" href="https://dr-ddon2.github.io/{t}/"' not in html:
+        fail.append(f"{rel}: missing or wrong canonical URL")
+    if '<meta name="description"' not in html:
+        fail.append(f"{rel}: missing meta description")
+    if '<h1>' not in html:
+        fail.append(f"{rel}: missing h1")
+    missing = [x for x in TOOLS if f'href="/{x}/"' not in html]
+    if missing:
+        fail.append(f"{rel}: footer/menu lacks {missing}")
+    if 'http://' in html and 'https://dr-ddon2.github.io/' not in html:
+        pass
+
+# content and maintenance consistency
+about = (ROOT / "about/index.html").read_text(encoding="utf-8")
+if "twenty-four calculators" not in about:
+    fail.append("about page does not state twenty-four calculators")
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+if "Twenty-four tools" not in readme:
+    fail.append("README does not state twenty-four tools")
+notfound = (ROOT / "404.html").read_text(encoding="utf-8")
+for t in TOOLS:
+    if f'href="/{t}/"' not in notfound:
+        fail.append(f"404.html missing /{t}/")
+privacy = (ROOT / "privacy-policy/index.html").read_text(encoding="utf-8")
+for needed in ("tb-seating-plan-v1", "tb-theme", "Delete saved chart", "local storage"):
+    if needed not in privacy:
+        fail.append(f"privacy policy missing {needed!r}")
+
+# one asset version across the site, so a deploy cannot mix cached files
+versions = set(re.findall(r"(?:style\.css|site\.js)\?v=([0-9a-z]+)",
+                          "".join(p.read_text(encoding="utf-8") for p in ROOT.glob("**/*.html") if ".git" not in p.parts)))
+if len(versions) != 1:
+    fail.append(f"asset versions differ: {sorted(versions)}")
+
 print()
 if fail:
     print(f"FAIL {len(fail)}")

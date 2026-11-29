@@ -53,7 +53,7 @@
    */
   function compute(input) {
     var i = input || {};
-    var tankUnit = i.tankUnit === 'l' ? 'l' : 'gal';
+    var tankUnit = String(i.tankUnit || 'gal').toLowerCase() === 'l' ? 'l' : 'gal';
     var tankSize = clampMin0(num(i.tankSize, 4));
     if (!(tankSize > 0)) return { error: 'Enter the tank size — a backpack is usually 4 gal (15 L), a pull-behind 15 to 25 gal.' };
     var tankGal = tankUnit === 'l' ? tankSize / L_PER_GAL : tankSize;

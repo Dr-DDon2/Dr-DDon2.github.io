@@ -12,7 +12,7 @@
 <meta property="og:title" content="Privacy Policy — Toolbench">
 <meta property="og:url" content="https://dr-ddon2.github.io/privacy-policy/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 </head>
 <body>
@@ -64,7 +64,7 @@
   <div class="page-head">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Privacy policy</nav>
     <h1>Privacy Policy</h1>
-    <p>Last updated: 26 November 2026</p>
+    <p>Last updated: 29 November 2026</p>
   </div>
 
   <section class="prose">
@@ -74,10 +74,23 @@
     <p>The calculators run entirely in your browser. We do not ask for an account, we do not receive the numbers you type, and we do not keep a history of your calculations. There are no analytics scripts on this site and no advertising scripts at present.</p>
 
     <h2>Information you enter into the calculators</h2>
-    <p>Values you type — dimensions, prices, fee rates, DPI and sensitivity — are processed locally by JavaScript in your browser. They are not transmitted to us, not stored on a server, and disappear when you close or reload the page. Some tools may keep the last value in the page’s memory while it is open; nothing is written to persistent storage.</p>
+    <p>Values you type — dimensions, prices, fee rates, DPI and sensitivity — are processed locally by JavaScript in your browser. They are not transmitted to us, not stored on a server, and disappear when you close or reload the page. Some tools keep the last value in the page’s memory while it is open. The two exceptions are the theme preference and the seating chart, both described below, which are saved in your own browser.</p>
 
     <h2>Information stored on your device</h2>
-    <p>The site saves one preference in your browser’s local storage: whether you chose the light or dark theme. This value stays on your device and is not sent anywhere. It contains no identifier and no personal information. Clearing your browser’s site data removes it.</p>
+    <p>Toolbench writes two kinds of entry to your browser’s local storage. Both stay on your device; neither is sent to us or to anyone else, and neither is readable by another website.</p>
+    <ul>
+      <li><strong>Theme preference — key <code>tb-theme</code>.</strong> The value is <code>light</code> or <code>dark</code>. It is saved so the site opens in the theme you chose. It contains no identifier and no personal information.</li>
+      <li><strong>Seating chart — key <code>tb-seating-plan-v1</code>.</strong> The <a href="/seating-chart/">seating chart planner</a> saves the chart automatically as you work, so a closed tab or a flat battery does not lose it. The saved entry contains the guest names, group labels and meal choices you paste in; your table names, shapes, seat counts and positions on the room board; which guest is in which seat; your “keep together” and “keep apart” rules; and the event name. This is personal information about your guests, but it is written only to this browser’s local storage on your own device. It is never transmitted to a server, never included in a URL and never visible to another visitor. A JSON backup is created only when you press “Back up JSON”, and that file is saved by your browser wherever you choose.</li>
+    </ul>
+    <p>No other tool writes to persistent storage. The <a href="/exif-stripper/">photo metadata stripper</a> reads and re-encodes the images you choose entirely in the browser; the files are never uploaded, and the clean copy is produced in memory and downloaded only when you ask for it.</p>
+
+    <h2>How to delete what is stored</h2>
+    <ul>
+      <li><strong>Seating chart.</strong> On the planner, press <em>Delete saved chart</em> and confirm. That removes the <code>tb-seating-plan-v1</code> entry from your browser and restores the sample room. Download a JSON backup first if you want to keep the chart.</li>
+      <li><strong>Theme.</strong> Toggle the theme, or clear this site’s data in your browser settings.</li>
+      <li><strong>Everything.</strong> Clearing cookies and site data for <code>dr-ddon2.github.io</code> removes both entries. Private or incognito windows normally discard them when the window closes.</li>
+    </ul>
+    <p>If local storage is blocked (some private modes and hardened browser settings), the seating chart still works for the current visit but cannot restore itself after a reload; the page says so and points to the JSON backup.</p>
 
     <h2>Server logs</h2>
     <p>Toolbench is hosted on GitHub Pages. Like any web host, GitHub’s infrastructure may record standard technical information about requests, such as the IP address, the requested file, the referring page and the user agent, for security and operational purposes. We do not have access to a visitor-level analytics dashboard and do not use those logs to identify individuals. GitHub’s own privacy statement governs its processing: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="nofollow noopener">GitHub Privacy Statement</a>.</p>
@@ -102,7 +115,7 @@
     <p>The site is a set of general-purpose calculators and is not directed at children. We do not knowingly collect personal information from anyone, including children.</p>
 
     <h2>Your rights</h2>
-    <p>Because we do not collect personal information through the calculators, there is no stored profile to access, correct or delete. If you have contacted us by email or through the GitHub repository, that correspondence exists in those systems and you may ask us to delete our copy by replying to it. Depending on where you live, you may have additional rights under laws such as the GDPR or the CCPA; requests can be sent through the <a href="/contact/">contact page</a>.</p>
+    <p>Because we do not collect personal information on a server, there is no stored profile for us to access, correct or delete. The seating chart data described above is already in your possession and under your control: you can read it, export it and erase it from the page at any time. If you have contacted us by email or through the GitHub repository, that correspondence exists in those systems and you may ask us to delete our copy by replying to it. Depending on where you live, you may have additional rights under laws such as the GDPR or the CCPA; requests can be sent through the <a href="/contact/">contact page</a>.</p>
 
     <h2>Changes to this policy</h2>
     <p>If the way the site handles information changes — for example if advertising, comments or an email newsletter are added — this page will be updated and the date at the top revised. Material changes will be described on the page itself, not only in the date.</p>
@@ -161,6 +174,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

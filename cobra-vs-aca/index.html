@@ -13,7 +13,7 @@
 <meta property="og:description" content="Total cost of COBRA versus a marketplace plan, including deductibles already met and out-of-pocket caps — for low, typical and high medical use.">
 <meta property="og:url" content="https://dr-ddon2.github.io/cobra-vs-aca/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"COBRA vs ACA Marketplace Cost Comparison Calculator","url":"https://dr-ddon2.github.io/cobra-vs-aca/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare the total cost of COBRA continuation coverage and an ACA marketplace plan, including premiums, deductibles already met, out-of-pocket maximums and expected medical spending."}
@@ -410,7 +410,7 @@ total cost          = premium cost + out of pocket</div>
   </div>
 </footer>
 
-<script src="/assets/js/calc-cobra.js?v=20261129g"></script>
+<script src="/assets/js/calc-cobra.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -514,8 +514,12 @@ total cost          = premium cost + out of pocket</div>
         money(s.cobra.total) + '</td><td>' + money(s.aca.total) + '</td><td>' + label + '</td></tr>';
     }).join('');
 
+    var capFix = [];
+    if (r.cobra.oopCorrected) capFix.push('COBRA');
+    if (r.aca.oopCorrected) capFix.push('the marketplace plan');
     $('note').innerHTML = '<strong>Worth checking:</strong> the network and drug formulary of the marketplace plan, and whether cancelling COBRA later would reopen enrollment. Premiums are ' +
-      money2(r.cobra.premiumMonthly) + ' and ' + money2(r.aca.premiumMonthly) + ' a month in this comparison.';
+      money2(r.cobra.premiumMonthly) + ' and ' + money2(r.aca.premiumMonthly) + ' a month in this comparison.' +
+      (capFix.length ? ' For ' + capFix.join(' and ') + ', the “already paid” figure was below the deductible already met; the deductible is part of out-of-pocket spending, so the cap uses the larger figure.' : '');
   }
 
   document.querySelectorAll('input[name="scenario"]').forEach(function (radio) {
@@ -529,6 +533,6 @@ total cost          = premium cost + out of pocket</div>
   render();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

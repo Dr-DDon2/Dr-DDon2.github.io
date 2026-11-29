@@ -31,6 +31,7 @@
     var u = unit || 'ft';
     if (u === 'm') return v * FT_PER_M;
     if (u === 'cm') return (v / 100) * FT_PER_M;
+    if (u === 'mm') return (v / 1000) * FT_PER_M;
     if (u === 'in') return v / 12;
     if (u === 'ftin') {
       var inch = num(inches);

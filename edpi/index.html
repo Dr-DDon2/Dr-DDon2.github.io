@@ -13,7 +13,7 @@
 <meta property="og:description" content="eDPI, cm/360 and a cross-game sensitivity table for seven FPS titles.">
 <meta property="og:url" content="https://dr-ddon2.github.io/edpi/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Mouse Sensitivity and eDPI Converter","url":"https://dr-ddon2.github.io/edpi/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert FPS mouse sensitivity between Valorant, CS2, Apex Legends, Overwatch 2, Fortnite, Call of Duty and Rainbow Six Siege, and calculate eDPI, cm/360 and in/360."}
@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is eDPI?","acceptedAnswer":{"@type":"Answer","text":"eDPI is your mouse DPI multiplied by your in-game sensitivity. It is a single number that lets you compare sensitivity between players who use different DPI settings, but only within the same game."}},
 {"@type":"Question","name":"Why doesn't the same sensitivity feel the same in another game?","acceptedAnswer":{"@type":"Answer","text":"Each game uses a different yaw value, meaning the camera turns a different number of degrees per mouse count at sensitivity 1. Converting through cm/360, the physical distance your mouse travels for a full turn, keeps the feel identical."}},
-{"@type":"Question","name":"What is a normal cm/360 for FPS games?","acceptedAnswer":{"@type":"Answer","text":"Most competitive players sit between 25 and 50 cm per 360 degrees. Tactical shooters like CS2 and Valorant skew toward 35 to 55 cm, while faster games like Apex Legends and Overwatch 2 skew toward 20 to 35 cm."}},
+{"@type":"Question","name":"What is a normal cm/360 for FPS games?","acceptedAnswer":{"@type":"Answer","text":"Most competitive players sit between 20 and 55 cm per 360 degrees. Tactical shooters like CS2 and Valorant skew toward 35 to 55 cm, while faster games like Apex Legends and Overwatch 2 skew toward 20 to 35 cm."}},
 {"@type":"Question","name":"Does a higher eDPI mean higher sensitivity?","acceptedAnswer":{"@type":"Answer","text":"Yes, within the same game. Doubling either DPI or in-game sensitivity doubles eDPI and halves the mouse distance needed for a full 360-degree turn."}}]}
 </script>
 </head>
@@ -325,7 +325,7 @@ sensitivity     = 360 ÷ (counts per 360° × yaw)</div>
   </div>
 </footer>
 
-<script src="/assets/js/calc-sens.js?v=20261129g"></script>
+<script src="/assets/js/calc-sens.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -397,6 +397,6 @@ sensitivity     = 360 ÷ (counts per 360° × yaw)</div>
   render();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

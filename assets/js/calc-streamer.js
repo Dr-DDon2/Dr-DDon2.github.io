@@ -69,9 +69,12 @@
     var storeTotal = 0;
     var creatorTotal = 0;
 
-    function addLine(label, gross, creatorShare) {
+    function addLine(label, gross, creatorShare, applyStore) {
       if (!(gross > 0)) return;
-      var afterStore = gross * storeMul;
+      /* Bits pay the streamer a fixed cent each wherever they were bought; the
+         app-store cut is Twitch's cost on the purchase, not a deduction from
+         the payout. Every other line does pass through the store. */
+      var afterStore = (applyStore === false) ? gross : gross * storeMul;
       var creator = afterStore * creatorShare;
       lines.push({
         label: label,
@@ -87,7 +90,7 @@
 
     if (key === 'twitch') {
       var bits = nonNeg(i.bits);
-      if (bits > 0) addLine('Bits', bits * platform.bitValue, 1);
+      if (bits > 0) addLine('Bits', bits * platform.bitValue, 1, false);
       var t1 = nonNeg(i.tier1), t2 = nonNeg(i.tier2), t3 = nonNeg(i.tier3);
       if (t1 > 0) addLine('Tier 1 subs', t1 * TIERS[0].price, share);
       if (t2 > 0) addLine('Tier 2 subs', t2 * TIERS[1].price, share);

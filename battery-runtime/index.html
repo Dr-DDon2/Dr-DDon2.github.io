@@ -13,7 +13,7 @@
 <meta property="og:description" content="How long will the battery actually last? Runtime after depth of discharge, inverter efficiency and Peukert, with a LiFePO4 versus lead-acid comparison.">
 <meta property="og:url" content="https://dr-ddon2.github.io/battery-runtime/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"UPS & Solar Battery Runtime Calculator","url":"https://dr-ddon2.github.io/battery-runtime/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate battery runtime from load watts, pack voltage and Ah or Wh, with depth of discharge by chemistry, inverter efficiency and Peukert correction."}
@@ -228,7 +228,7 @@ Peukert factor    = (rated Ah ÷ 20) ÷ load current, raised to (k − 1)   [lea
       <div class="example">
         <div class="ex-head">Small load, long time</div>
         <p>A Wi-Fi router draws 12W and the fibre ONT another 8W, so the load is 20W. On a 12V 100Ah LiFePO4 pack with a 90 percent inverter, the current is 20 ÷ (0.9 × 12) = 1.85A and the usable capacity is 90Ah. Runtime is 90 ÷ 1.85 = 48.6 hours — two full days of internet from a pack the size of a car battery.</p>
-        <p>Add the inverter's 15W idle draw and the load nearly doubles to 35W: 7 minutes per amp-hour becomes about 26 hours. This is the single most common surprise in small backup systems. If the load is small and always DC, use a DC-DC converter or a 12V-native router rather than an inverter, and set the efficiency to about 95 percent.</p>
+        <p>Add the inverter's 15W idle draw and the load nearly doubles to 35W, which is 3.24A: each amp-hour now lasts about 18.5 minutes, so the same 90Ah gives about 28 hours. This is the single most common surprise in small backup systems. If the load is small and always DC, use a DC-DC converter or a 12V-native router rather than an inverter, and set the efficiency to about 95 percent.</p>
       </div>
 
       <h2>Worked example: the same 100Ah in AGM</h2>
@@ -336,7 +336,7 @@ Peukert factor    = (rated Ah ÷ 20) ÷ load current, raised to (k − 1)   [lea
   </div>
 </footer>
 
-<script src="/assets/js/calc-battery.js?v=20261129g"></script>
+<script src="/assets/js/calc-battery.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -448,6 +448,6 @@ Peukert factor    = (rated Ah ÷ 20) ÷ load current, raised to (k − 1)   [lea
   render();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

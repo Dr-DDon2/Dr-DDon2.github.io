@@ -37,6 +37,12 @@
   var BAKING_SODA_LB_PER_10PPM = 1.4;
   var SODA_ASH_LB_PER_10PPM = 0.89;
 
+  /* pH is a logarithmic scale and the chart values are approximate, so a
+     correction larger than this is split into separate additions with a
+     retest in between. Pouring a full multi-step dose at once is how pools
+     swing past the target and how vinyl liners and equipment get damaged. */
+  var MAX_PH_STEP = 0.4;
+
   function num(v) {
     if (typeof v === 'number') return isFinite(v) ? v : NaN;
     if (v === null || v === undefined) return NaN;
@@ -219,30 +225,47 @@
       } else if (phTarget < phCurrent - 0.01) {
         var drop = phCurrent - phTarget;
         var taFactor = clamp(taCurrent / 100, 0.5, 2.2);
-        var muriaticOz = (drop / 0.2) * MURIATIC_OZ_PER_02 * (gal / 10000) * taFactor;
-        var dryOz = (drop / 0.2) * DRY_ACID_OZ_PER_02 * (gal / 10000) * taFactor;
-        /* Acid works on carbonate alkalinity, so the same dose also removes TA. */
+        var muriaticTotalOz = (drop / 0.2) * MURIATIC_OZ_PER_02 * (gal / 10000) * taFactor;
+        var dryTotalOz = (drop / 0.2) * DRY_ACID_OZ_PER_02 * (gal / 10000) * taFactor;
+        var steps = Math.max(1, Math.ceil(drop / MAX_PH_STEP - 1e-9));
+        var stepDrop = drop / steps;
+        var muriaticOz = muriaticTotalOz / steps;
+        var dryOz = dryTotalOz / steps;
+        /* Acid works on carbonate alkalinity, so the same dose also removes TA;
+           the per-step figure is what one addition costs. */
         var taDropFromMuriatic = (muriaticOz / 128) * MURIATIC_TA_PER_GAL * (10000 / gal);
         var taDropFromDry = dryOz * DRY_ACID_TA_PER_OZ * (10000 / gal);
         phDown = {
           delta: -drop,
           taFactor: taFactor,
+          steps: steps,
+          stepDrop: stepDrop,
+          split: steps > 1,
           muriaticOz: muriaticOz,
+          muriaticTotalOz: muriaticTotalOz,
           muriaticCups: muriaticOz / 8,
           muriaticMl: muriaticOz * 29.5735,
           dryAcidOz: dryOz,
+          dryAcidTotalOz: dryTotalOz,
           dryAcidLb: dryOz / 16,
           taDropMuriatic: taDropFromMuriatic,
+          taDropMuriaticTotal: (muriaticTotalOz / 128) * MURIATIC_TA_PER_GAL * (10000 / gal),
           taDropDry: taDropFromDry
         };
       } else if (phTarget > phCurrent + 0.01) {
         var rise = phTarget - phCurrent;
-        var sodaOz = (rise / 0.2) * SODA_ASH_OZ_PER_02 * (gal / 10000);
+        var sodaTotalOz = (rise / 0.2) * SODA_ASH_OZ_PER_02 * (gal / 10000);
+        var upSteps = Math.max(1, Math.ceil(rise / MAX_PH_STEP - 1e-9));
+        var sodaOz = sodaTotalOz / upSteps;
         /* Soda ash also lifts TA a little: 6 oz per 10,000 gal is about 4 ppm. */
         var taRise = (sodaOz / 6) * 4.2 * (10000 / gal);
         phUp = {
           delta: rise,
+          steps: upSteps,
+          stepRise: rise / upSteps,
+          split: upSteps > 1,
           sodaOz: sodaOz,
+          sodaTotalOz: sodaTotalOz,
           sodaLb: sodaOz / 16,
           taRise: taRise
         };
@@ -294,10 +317,23 @@
       notes.push('Cal-hypo raises calcium hardness as it works. In a hard-water area it pushes the pool toward scale; check CH before using it every week.');
     }
     if (phDown) {
-      notes.push('Acid lowers pH on the chart and total alkalinity with it: this dose costs about ' + round(phDown.taDropMuriatic, 1) + ' ppm of TA. Add it slowly at one end of the pool with the pump running and retest before the next dose.');
+      if (phDown.split) {
+        notes.push('That is a ' + round(phDown.delta * -1, 1) + ' pH correction, so it is split into ' + phDown.steps +
+          ' doses of about ' + round(phDown.stepDrop, 2) + ' pH each. Add only the first dose (' + round(phDown.muriaticOz, 0) +
+          ' fl oz of muriatic acid) at one end with the pump running, circulate for 30 minutes, retest, and only then decide whether the next dose is still needed.');
+      } else {
+        notes.push('Add the acid slowly at one end of the pool with the pump running, circulate for 30 minutes and retest before adding anything else.');
+      }
+      notes.push('Acid lowers total alkalinity with the pH: one dose costs about ' + round(phDown.taDropMuriatic, 1) + ' ppm of TA.');
     }
     if (phUp) {
-      notes.push('Soda ash lifts pH fast. Add half, let the pump run for an hour, and test again before the second half.');
+      if (phUp.split) {
+        notes.push('That is a ' + round(phUp.delta, 1) + ' pH correction, so it is split into ' + phUp.steps +
+          ' doses of about ' + round(phUp.stepRise, 2) + ' pH each. Add only the first dose (' + round(phUp.sodaOz, 1) +
+          ' oz of soda ash), circulate for an hour, retest, and repeat only if the reading still calls for it.');
+      } else {
+        notes.push('Soda ash lifts pH fast. Add it, let the pump run for an hour, and test again before adding more.');
+      }
     }
     if (taDose && taDose.direction === 'down') {
       notes.push('Lowering alkalinity with acid also lowers pH, so the process is acid plus aeration: dose, aerate until the pH comes back up, then dose again. Do not pour acid in one go to hit a 40 ppm drop.');
@@ -328,7 +364,8 @@
         target: isFinite(phTarget) ? phTarget : null,
         up: phUp,
         down: phDown,
-        blocked: phBlocked
+        blocked: phBlocked,
+        maxStep: MAX_PH_STEP
       },
       ta: {
         current: isFinite(taCurrent) ? taCurrent : null,
@@ -348,6 +385,7 @@
     num: num,
     round: round,
     LIQUIDS: LIQUIDS,
+    MAX_PH_STEP: MAX_PH_STEP,
     CAL_HYPO_PCT: CAL_HYPO_PCT,
     DICHLOR_PCT: DICHLOR_PCT,
     GAL_PER_FT3: GAL_PER_FT3

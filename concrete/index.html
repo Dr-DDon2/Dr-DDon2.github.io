@@ -13,7 +13,7 @@
 <meta property="og:description" content="Cubic yards, cubic metres, bag counts for 40/60/80 lb concrete and a cost estimate — with the formulas shown.">
 <meta property="og:url" content="https://dr-ddon2.github.io/concrete/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Concrete Slab Cubic Yard & Bag Estimator","url":"https://dr-ddon2.github.io/concrete/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate concrete volume in cubic yards, cubic feet and cubic metres, plus the number of 40, 60 or 80 lb bags and estimated cost."}
@@ -130,6 +130,7 @@
               <select id="thicknessUnit" aria-label="Thickness unit">
                 <option value="in" selected>in</option>
                 <option value="cm">cm</option>
+                <option value="mm">mm</option>
               </select>
             </div>
           </div>
@@ -230,6 +231,7 @@
       <p>Every number on the right side of the page comes from these six lines. There is nothing else happening behind the scenes.</p>
       <div class="formula">volume (ft³)      = length (ft) × width (ft) × thickness (ft)
 thickness (ft)    = thickness (in) ÷ 12          or   thickness (cm) ÷ 30.48
+                    or thickness (mm) ÷ 304.8
 volume (yd³)      = volume (ft³) ÷ 27
 volume (m³)       = volume (ft³) × 0.028316846592
 volume + waste    = volume (ft³) × (1 + waste % ÷ 100)
@@ -248,7 +250,7 @@ bags              = ⌈ (volume + waste) ÷ bag yield ⌉</div>
       <div class="example">
         <div class="ex-head">Working in metres and millimetres</div>
         <p>4 m = 13.123 ft, 3 m = 9.843 ft, and 100 mm = 10 cm = 0.3281 ft. Volume = 13.123 × 9.843 × 0.3281 = 42.38 ft³, which is <strong>1.200 m³</strong> or 1.570 yd³. With a 5 percent allowance the order becomes 44.50 ft³.</p>
-        <p>In 60 lb bags that is 44.50 ÷ 0.45 = 98.9, so 99 bags — around 5,940 lb. If you were ordering ready-mix instead, you would ask for 1.25 m³ and be done in one delivery. That is the point where bagged concrete stops making sense: 99 sacks is a long day, and the truck is usually cheaper per cubic metre once you pass about one cubic metre.</p>
+        <p>In 60 lb bags that is 44.50 ÷ 0.45 = 98.9, so 99 bags — around 5,940 lb. If you were ordering ready-mix instead, you would ask for 1.26 m³ and be done in one delivery. That is the point where bagged concrete stops making sense: 99 sacks is a long day, and the truck is usually cheaper per cubic metre once you pass about one cubic metre.</p>
       </div>
 
       <h2>Worked example: a 12 ft 6 in × 8 ft pad, 6 inches thick</h2>
@@ -356,7 +358,7 @@ bags              = ⌈ (volume + waste) ÷ bag yield ⌉</div>
   </div>
 </footer>
 
-<script src="/assets/js/calc-concrete.js?v=20261129g"></script>
+<script src="/assets/js/calc-concrete.js?v=20261129h"></script>
 <script>
 (function () {
   'use strict';
@@ -483,6 +485,6 @@ bags              = ⌈ (volume + waste) ÷ bag yield ⌉</div>
   render();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

@@ -66,7 +66,9 @@
     var extraCost = nonNeg(i.extraCost, 0);
 
     var failPct = nonNeg(i.failPct, 0);
-    if (failPct >= 100) failPct = 99;
+    if (failPct >= 100) {
+      return { error: 'A 100% failure rate means no print ever succeeds, so cost per finished part has no finite value. Lower the rate below 100% to price a part.' };
+    }
 
     var marginPct = nonNeg(i.marginPct, 0);
     var feePct = nonNeg(i.feePct, 0);

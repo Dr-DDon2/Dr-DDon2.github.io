@@ -143,8 +143,18 @@ a:hover { text-decoration: underline; }
 }
 .site-nav .nav-tools-panel a:hover { color: var(--text); background: var(--surface-2); }
 .site-nav .nav-tools-panel a[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+@media (max-width: 860px) {
+  /* The nav scrolls sideways on a phone, and an absolutely positioned panel
+     inside that scroll box was clipped to the 39 px header strip — the links
+     opened underneath the page. Fixed positioning takes the panel out of the
+     scroll container so the whole list is on screen. */
+  .nav-tools-panel {
+    position: fixed; top: 62px; left: 12px; right: 12px; width: auto;
+    max-height: 70vh; z-index: 80;
+  }
+}
 @media (max-width: 560px) {
-  .nav-tools-panel { grid-template-columns: 1fr; width: min(280px, calc(100vw - 24px)); right: -6px; }
+  .nav-tools-panel { grid-template-columns: 1fr; width: auto; right: 10px; left: 10px; top: 62px; }
 }
 
 /* ---------- hero ---------- */

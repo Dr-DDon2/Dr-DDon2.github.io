@@ -13,7 +13,7 @@
 <meta property="og:description" content="Add up fridge, AC, well pump and electronics in running and starting watts, then size the generator, the inlet and the cord.">
 <meta property="og:url" content="https://dr-ddon2.github.io/generator-watts/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Portable Generator Wattage & Surge Watts Calculator","url":"https://dr-ddon2.github.io/generator-watts/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Size a portable generator from appliance running watts and starting surge watts, with sequential and simultaneous start-up modes and inlet guidance."}
@@ -21,7 +21,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How many watts does a refrigerator need to start?","acceptedAnswer":{"@type":"Answer","text":"A typical 18 cu ft fridge draws about 150 W running and 1,000 to 1,200 W for the second or two the compressor starts. That starting spike, not the running draw, is what decides whether a small generator can carry it."}},
-{"@type":"Question","name":"What size generator do I need for a fridge and a window AC?","acceptedAnswer":{"@type":"Answer","text":"About 1,600 W running and 2,000 W peak if you start them one at a time, or 2,300 W running and 2,900 W peak if both can restart together. Add 15 to 20 percent headroom on top of the running total."}},
+{"@type":"Question","name":"What size generator do I need for a fridge and a window AC?","acceptedAnswer":{"@type":"Answer","text":"About 1,700 W running and 2,200 W peak if you start them one at a time, or 2,300 W running and 2,900 W peak if both can restart together. Add 15 to 20 percent headroom on top of the running total."}},
 {"@type":"Question","name":"Do I add up all the surge watts?","acceptedAnswer":{"@type":"Answer","text":"Only if everything can start at once. In a managed start-up the generator needs the full running load plus the single biggest starting surge, because the other motors are already running when the largest one kicks in."}},
 {"@type":"Question","name":"Can a 2,000 W inverter generator run a well pump?","acceptedAnswer":{"@type":"Answer","text":"Usually not a 3/4 HP pump, which surges to about 3,000 W. A 1/2 HP pump at 2,100 W surge can work if nothing else is drawing at that moment and the generator's peak rating really is 2,000 W or more."}},
 {"@type":"Question","name":"What is the difference between running watts and surge watts on a generator?","acceptedAnswer":{"@type":"Answer","text":"Running watts is what the generator can supply continuously, hour after hour. Surge or peak watts is what it can deliver for a few seconds while a motor starts. The peak figure is often 1.25 to 1.5 times the running figure and cannot be held."}},
@@ -219,8 +219,8 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
       <h2>Worked example: fridge, router and lights</h2>
       <div class="example">
         <div class="ex-head">The 1,600 W answer</div>
-        <p>A fridge draws 150 W and surges to 1,200 W, a router takes 15 W and ten LED bulbs take 100 W. The running total is 265 W. The worst surge above running is the fridge's 1,050 W, so the sequential starting requirement is 265 + 1,050 = 1,315 W. With 20 percent running headroom the running need is 318 W, and 1,315 ÷ 1.25 is 1,052 W for the peak side.</p>
-        <p>Add the window AC at 700 W running and 1,500 W surging and the picture changes: the running total is 850 W, the starting requirement is 850 + 1,050 = 1,900 W, and after margins the recommendation lands at 1,600 W running and 2,000 W peak — the classic 2,000 W inverter generator on a 120 V 20 A circuit.</p>
+        <p>A fridge draws 150 W and surges to 1,200 W, a router takes 15 W and ten LED bulbs take 100 W. The running total is 265 W. The worst surge above running is the fridge's 1,050 W, so the sequential starting requirement is 265 + 1,050 = 1,315 W. Add the default 5 percent surge headroom and the start-up figure is 1,381 W; dividing by the 1.25 surge ratio gives 1,105 W of running capacity. With 20 percent running headroom the running need is 318 W, so the larger figure wins and the page recommends a 1,200 W running / 1,500 W peak unit.</p>
+        <p>Add the window AC at 700 W running and 1,500 W surging and the picture changes: the running total is 965 W, the starting requirement is 965 + 1,050 = 2,015 W, and after margins the recommendation lands at 1,700 W running and 2,200 W peak — the classic 2,200 W inverter generator on a 120 V 20 A circuit.</p>
       </div>
 
       <h2>Worked example: a well pump and the essentials</h2>
@@ -233,7 +233,7 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
       <h2>Worked example: a cabin with Starlink</h2>
       <div class="example">
         <div class="ex-head">Small loads, long runtimes</div>
-        <p>A Starlink dish (75 W, 150 W surge), a laptop (65 W), a 12 V fridge through its mains brick (45 W) and an inverter's own idle draw (15 W) come to 200 W running. There is no big motor, so the starting requirement is essentially the same, and the recommendation is a 300 W class unit — smaller than many people buy for a weekend cabin.</p>
+        <p>A Starlink dish (75 W, 150 W surge), a laptop (65 W), a 12 V fridge through its mains brick (45 W) and an inverter's own idle draw (15 W) come to 200 W running. There is no big motor, so the starting requirement is essentially the same, and the recommendation is a 300 W running / 400 W peak unit — which in practice means the smallest 1,000 W class inverter generator, smaller than many people buy for a weekend cabin.</p>
         <p>What actually matters at this size is fuel and noise, not watts. An inverter generator at 25 percent load is quieter and burns a fraction of what a conventional 3,000 W unit burns to make the same 200 W, because the conventional unit has to spin its alternator at full speed regardless of the load. The generator sizing question is over; the efficiency question is not.</p>
       </div>
 
@@ -502,6 +502,6 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
   render();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>

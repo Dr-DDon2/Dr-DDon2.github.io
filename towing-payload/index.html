@@ -13,7 +13,7 @@
 <meta property="og:description" content="Payload, tow rating and hitch tongue weight checked separately — the three limits that fail independently on a real tow setup.">
 <meta property="og:url" content="https://dr-ddon2.github.io/towing-payload/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261129g">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"RV & Trailer Towing, Tongue Weight & Payload Checker","url":"https://dr-ddon2.github.io/towing-payload/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Check payload, towing rating and hitch tongue weight against a real trailer, with a pass, caution or overweight verdict for each limit."}
@@ -263,8 +263,10 @@ payload left     = max payload − payload used
 tow left         = max towing − trailer weight
 tongue share     = tongue weight ÷ trailer weight × 100
 
-largest trailer  = min(max towing, (max payload − people − cargo − hardware) ÷ tongue share)</div>
-      <p>The last line is the one that surprises people. Because tongue weight scales with the trailer, the payload left over after the people and the cargo determines a maximum trailer weight directly — and that ceiling is usually lower than the tow rating. In the default example on this page, a 1,600 lb payload with 700 lb spoken for leaves 900 lb for tongue weight, which at 12 percent is a 7,500 lb trailer, not the 9,200 lb on the brochure.</p>
+largest trailer  = min(max towing,
+                       (max payload − people − cargo − hardware) ÷ tongue share,
+                       receiver tongue limit ÷ tongue share)</div>
+      <p>The last two lines are the ones that surprise people. Because tongue weight scales with the trailer, the payload left over after the people and the cargo determines a maximum trailer weight directly — and so does the receiver's tongue limit. Either ceiling is usually lower than the tow rating. In the default example on this page, a 1,600 lb payload with 700 lb spoken for leaves 900 lb for tongue weight, which at 12 percent is a 7,500 lb trailer, not the 9,200 lb on the brochure.</p>
       <p>A weight-distribution hitch changes two things in that arithmetic and neither is the payload rating. It moves tongue weight off the rear axle and onto the front axle and the trailer axles, which restores steering and levels the truck, and it usually raises the receiver's usable tongue weight, often by half again. What it does not do is increase the payload sticker, and the hitch head and spring bars themselves weigh about 90 lb, which the calculator adds to the payload when you tick the box.</p>
 
       <h2>Worked example: a half-ton truck and a 6,000 lb travel trailer</h2>
@@ -546,6 +548,6 @@ largest trailer  = min(max towing, (max payload − people − cargo − hardwar
   render();
 })();
 </script>
-<script src="/assets/js/site.js?v=20261129g"></script>
+<script src="/assets/js/site.js?v=20261129h"></script>
 </body>
 </html>
