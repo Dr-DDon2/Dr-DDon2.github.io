@@ -144,16 +144,23 @@
       leftoverGal = tanksNeeded * tankGal - gallonsNeeded;
     }
 
+    /* Tank and water volumes read in litres when the tank was entered in litres. */
+    function volText(gal, d) {
+      if (d === undefined) d = 1;
+      return tankUnit === 'l' ? round(gal * L_PER_GAL, d) + ' L' : round(gal, d) + ' gal';
+    }
+
     var notes = [];
     notes.push('Mix ' + round(ozPerGal, 2) + ' fl oz per gallon of mix (' + round(mlPerL, 1) +
-      ' ml per litre). That is ' + round(concentrateOz / FLOZ_PER_GAL, 3) + ' gal of product in a full tank.');
+      ' ml per litre). That is ' + (tankUnit === 'l' ? round(concentrateOz * ML_PER_FLOZ, 0) + ' ml' :
+      round(concentrateOz / FLOZ_PER_GAL, 3) + ' gal') + ' of product in a full tank.');
     if (areaGiven && tanksNeeded) {
       notes.push('For ' + round(areaSqFt / SQFT_PER_ACRE, 2) + ' acres (' + Math.round(areaSqFt) +
-        ' sq ft) you need ' + round(gallonsNeeded, 1) + ' gal of mix: ' + tanksNeeded + ' tanks, the last one ' +
-        round(lastTankGal, 2) + ' gal with ' + round(lastTankConcentrateOz, 2) + ' fl oz of product.');
+        ' sq ft) you need ' + volText(gallonsNeeded) + ' of mix: ' + tanksNeeded + ' tanks, the last one ' +
+        volText(lastTankGal, 2) + ' with ' + round(lastTankConcentrateOz, 2) + ' fl oz of product.');
       if (leftoverGal > 0.01) {
-        notes.push('Filling every tank to the top would leave ' + round(leftoverGal, 2) +
-          ' gal of mix over. Mix the last tank part-full instead of pouring the spare out.');
+        notes.push('Filling every tank to the top would leave ' + volText(leftoverGal, 2) +
+          ' of mix over. Mix the last tank part-full instead of pouring the spare out.');
       }
     } else {
       notes.push('Enter the area you have to treat to get tanks and total product; coverage depends on your sprayer output, not on the label rate.');

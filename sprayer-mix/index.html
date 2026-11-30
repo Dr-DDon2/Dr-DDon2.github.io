@@ -237,7 +237,7 @@ ml per litre   1 ml/L = 0.128 fl oz/gal
       <div class="example">
         <div class="ex-head">The most-mixed-wrong product in the shed</div>
         <p>2,4-D amine for broadleaf weeds in turf is typically 1 to 1.5 fl oz per 1,000 sq ft, applied in 1 to 3 gal of water. With a 4 gal backpack putting out 1.5 gal per 1,000 sq ft, the mix is 1 ÷ 1.5 = 0.67 to 1 fl oz per gallon. A 4 gal tank then holds 2.7 to 4 fl oz of product and covers 2,667 sq ft.</p>
-        <p>A quarter-acre lawn is 10,890 sq ft, which is 4.1 tanks: four full tanks and one of 0.1 — realistically four full tanks plus a part tank of 0.36 gal, which takes 0.24 to 0.36 fl oz. That last 0.1 fl oz is where a syringe or a marked measuring cup matters; pouring “a splash” into a litre of water is how a lawn ends up with a stripe.</p>
+        <p>A quarter-acre lawn is 10,890 sq ft, which is 4.1 tanks: realistically four full tanks plus a part tank of about a third of a gallon, which takes 0.22 to 0.33 fl oz. That last fraction of an ounce is where a syringe or a marked measuring cup matters; pouring “a splash” into a litre of water is how a lawn ends up with a stripe.</p>
       </div>
 
       <h2>Worked example: a dilution label on a hard surface</h2>
@@ -268,7 +268,7 @@ ml per litre   1 ml/L = 0.128 fl oz/gal
         <div class="faq-body"><p>Often yes, and the label will say so, but each product's rate has to be calculated separately for the same GPA and tank. Do a jar test first: mix the two products at tank concentration in a glass jar, shake, and look for separation or a layer at the bottom. If they do not stay mixed in a jar, they will not stay mixed in a tank.</p></div>
       </details>
       <details class="faq"><summary>How many fl oz in a gallon?</summary>
-        <div class="faq-body"><p>128 US fluid ounces. That is why a 1:32 dilution is 128 ÷ 33 = 3.88 oz per gallon, and why a 4 gal backpack holds 512 fl oz of mix. Watch out for Imperial gallons: 128 fl oz is 1.2 Imperial gallons, so a rate copied from a UK label into a US tank is 20 percent light.</p></div>
+        <div class="faq-body"><p>128 US fluid ounces. That is why a 1:32 dilution is 128 ÷ 33 = 3.88 oz per gallon, and why a 4 gal backpack holds 512 fl oz of mix. Watch out for Imperial gallons: 1 Imperial gallon is 160 fl oz, or 1.2 US gallons, so a rate copied from a UK label into a US tank is about 17 percent light.</p></div>
       </details>
       <details class="faq"><summary>What is a quarter acre in square feet?</summary>
         <div class="faq-body"><p>10,890 sq ft, which is a square about 104 ft on a side. A half acre is 21,780 and a 1/8 acre is 5,445. If you are pacing it out, an average adult step is about 2.5 ft, so 40 steps is roughly 100 ft.</p></div>
@@ -370,6 +370,11 @@ ml per litre   1 ml/L = 0.128 fl oz/gal
     if (oz >= 1) return fmt(oz, 2) + ' fl oz';
     return fmt(oz, 2) + ' fl oz';
   }
+  /* Water and tank volumes follow the tank unit the user picked. */
+  function volText(gal, d, unit) {
+    if (d === undefined) d = 2;
+    return unit === 'l' ? fmt(gal * 3.785411784, d) + ' L' : fmt(gal, d) + ' gal';
+  }
 
   var RATE_LABEL = {
     perAcre: { label: 'Label rate', unit: 'fl oz/acre' },
@@ -422,7 +427,8 @@ ml per litre   1 ml/L = 0.128 fl oz/gal
       ' of mix at ' + fmt(r.ozPerGal, 2) + ' fl oz per gallon (' + fmt(r.mlPerL, 1) + ' ml/L)';
 
     $('kvPerGal').innerHTML = fmt(r.ozPerGal, 2) + ' <small>fl oz</small>';
-    $('kvWater').innerHTML = fmt(r.waterGal, 2) + ' <small>gal</small>';
+    $('kvWater').innerHTML = fmt(r.waterGal * (r.tankUnit === 'l' ? 3.785411784 : 1), 2) +
+      ' <small>' + (r.tankUnit === 'l' ? 'L' : 'gal') + '</small>';
     $('kvCoverage').innerHTML = r.coverageSqFt ? fmt(r.coverageSqFt, 0) + ' <small>sq ft</small>' : '—';
     $('kvTanks').innerHTML = r.tanksNeeded ? r.tanksNeeded + ' <small>tanks</small>' : '—';
 
@@ -432,14 +438,14 @@ ml per litre   1 ml/L = 0.128 fl oz/gal
     var rows = sizes.map(function (s) {
       var oz = r.ozPerGal * s.gal;
       var active = Math.abs(s.gal - r.tankGal) < 0.01 ? ' class="is-active"' : '';
-      return '<tr' + active + '><td>' + s.label + '</td><td>' + dose(oz) + '</td><td>' + fmt(s.gal - oz / 128, 2) + ' gal</td></tr>';
+      return '<tr' + active + '><td>' + s.label + '</td><td>' + dose(oz) + '</td><td>' + volText(s.gal - oz / 128, 2, r.tankUnit) + '</td></tr>';
     }).join('');
     $('tankTable').querySelector('tbody').innerHTML = rows;
 
     if (r.tanksNeeded) {
       $('sprayJobNote').innerHTML = '<strong>Your job:</strong> ' + fmt(r.areaSqFt, 0) + ' sq ft (' + fmt(r.areaAcres, 2) +
-        ' acres) needs ' + fmt(r.gallonsNeeded, 1) + ' gal of mix, which is ' + r.tanksNeeded + ' tank' + (r.tanksNeeded > 1 ? 's' : '') +
-        '. Total product ' + dose(r.totalConcentrateOz) + '. The last tank takes ' + fmt(r.lastTankGal, 2) + ' gal of mix and ' +
+        ' acres) needs ' + volText(r.gallonsNeeded, 1, r.tankUnit) + ' of mix, which is ' + r.tanksNeeded + ' tank' + (r.tanksNeeded > 1 ? 's' : '') +
+        '. Total product ' + dose(r.totalConcentrateOz) + '. The last tank takes ' + volText(r.lastTankGal, 2, r.tankUnit) + ' of mix and ' +
         dose(r.lastTankConcentrateOz) + '.';
     } else {
       $('sprayJobNote').innerHTML = '<strong>Your job:</strong> enter the area to treat and the page will work out tanks, total product and the part-full last tank.';
