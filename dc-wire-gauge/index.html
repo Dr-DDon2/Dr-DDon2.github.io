@@ -207,7 +207,7 @@
 
       <h2>Why 12 V needs cable that looks absurd</h2>
       <p>Power is volts times amps, so the same 600 W is 50 A at 12 V and 12.5 A at 48 V. Loss in a cable is current squared times resistance, so dropping to 12 V multiplies the loss by sixteen for the same wire and the same power. That is the whole reason a 2,000 W inverter at 12 V draws about 167 A and wants 4/0 cable by the 125 percent rule, while its 120 V output runs happily on 12 AWG.</p>
-      <p>The practical consequence is that on 12 V, the length of the run often decides the gauge and the current only decides the minimum. A 5 A fridge at 8 ft is fine on 12 AWG. The same fridge at 25 ft needs 10 AWG, not because 5 A is a lot of current but because 50 ft of round-trip conductor at 5 A already costs 0.2 V per 10 AWG and the drop grows in a straight line with length.</p>
+      <p>The practical consequence is that on 12 V, the length of the run often decides the gauge and the current only decides the minimum. A 5 A fridge at 8 ft is fine on 12 AWG. The same fridge at 25 ft needs 10 AWG, not because 5 A is a lot of current but because 50 ft of round-trip conductor at 5 A already costs 0.31 V on 10 AWG and the drop grows in a straight line with length.</p>
 
       <h2>The arithmetic</h2>
       <div class="formula">voltage drop     V = 2 × L × I × ρ ÷ A
@@ -237,7 +237,7 @@ required area   A = 2 × L × I × ρ ÷ V_allowed
       <div class="example">
         <div class="ex-head">Where 3 percent is not good enough</div>
         <p>A 400 W array at 12 V nominal delivers about 33 A on a good day, and the controller sits 8 ft away. At 3 percent the calculation gives 2 × 8 × 33.3 × 12.9 ÷ 0.36 = 19,100 circular mils, so 6 AWG (26,240) — 8 AWG is 16,510 and just misses. But an MPPT controller tracks the maximum power point by reading the panel voltage, and every volt lost in the cable is a volt it never sees.</p>
-        <p>At 1 percent (0.12 V) the same run needs 57,300 circular mils — 2 AWG (66,360) — and the array gives up 1 percent instead of 3. On a 400 W array that is about 12 W, or roughly 60 Wh on a five-hour day. Wire is cheap once you are already up a ladder; 2 AWG at 8 ft is the right call, and the calculator's 1 percent button is there for exactly this.</p>
+        <p>At 1 percent (0.12 V) the same run needs 57,300 circular mils — 2 AWG (66,360) — and the array gives up 1 percent instead of 3. On a 400 W array the difference between a 3 percent and a 1 percent drop is about 8 W, or roughly 40 Wh on a five-hour day. Wire is cheap once you are already up a ladder; 2 AWG at 8 ft is the right call, and the calculator's 1 percent button is there for exactly this.</p>
       </div>
 
       <h2>Fuses, and why the fuse is part of the cable decision</h2>

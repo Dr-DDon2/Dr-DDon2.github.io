@@ -21,9 +21,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How many watts does a refrigerator need to start?","acceptedAnswer":{"@type":"Answer","text":"A typical 18 cu ft fridge draws about 150 W running and 1,000 to 1,200 W for the second or two the compressor starts. That starting spike, not the running draw, is what decides whether a small generator can carry it."}},
-{"@type":"Question","name":"What size generator do I need for a fridge and a window AC?","acceptedAnswer":{"@type":"Answer","text":"About 1,700 W running and 2,200 W peak if you start them one at a time, or 2,300 W running and 2,900 W peak if both can restart together. Add 15 to 20 percent headroom on top of the running total."}},
+{"@type":"Question","name":"What size generator do I need for a fridge and a window AC?","acceptedAnswer":{"@type":"Answer","text":"About 850 W running and 1,900 W of starting load if you start them one at a time, which a 1,600 W running / 2,000 W peak unit covers. If both can restart together the starting load is 2,700 W, so size on 2,300 W running / 2,900 W peak. Those figures already include 20 percent running headroom and 5 percent surge headroom."}},
 {"@type":"Question","name":"Do I add up all the surge watts?","acceptedAnswer":{"@type":"Answer","text":"Only if everything can start at once. In a managed start-up the generator needs the full running load plus the single biggest starting surge, because the other motors are already running when the largest one kicks in."}},
-{"@type":"Question","name":"Can a 2,000 W inverter generator run a well pump?","acceptedAnswer":{"@type":"Answer","text":"Usually not a 3/4 HP pump, which surges to about 3,000 W. A 1/2 HP pump at 2,100 W surge can work if nothing else is drawing at that moment and the generator's peak rating really is 2,000 W or more."}},
+{"@type":"Question","name":"Can a 2,000 W inverter generator run a well pump?","acceptedAnswer":{"@type":"Answer","text":"Usually not a 3/4 HP pump, which surges to about 3,000 W. A 1/2 HP pump at 2,100 W surge can work if nothing else is drawing at that moment and the generator's surge rating really clears 2,100 W."}},
 {"@type":"Question","name":"What is the difference between running watts and surge watts on a generator?","acceptedAnswer":{"@type":"Answer","text":"Running watts is what the generator can supply continuously, hour after hour. Surge or peak watts is what it can deliver for a few seconds while a motor starts. The peak figure is often 1.25 to 1.5 times the running figure and cannot be held."}},
 {"@type":"Question","name":"Do I need a 30 A or 50 A inlet?","acceptedAnswer":{"@type":"Answer","text":"A 120 V 30 A inlet carries 3,600 W, 240 V 30 A carries 7,200 W and 240 V 50 A carries 12,000 W. Size the inlet on 80 percent of the generator's running rating so a long outage does not sit at the breaker's limit."}}]}
 </script>
@@ -221,7 +221,7 @@ simultaneous start = Σ (surge W × qty)
 starting need      = start total × (1 + surge headroom)
 running need       = running total × (1 + running headroom)
 recommended size   = max(running need, starting need ÷ 1.25)</div>
-      <p>The last line is the part most size charts skip. A conventional generator's peak rating is roughly 1.25 times its running rating, so a starting requirement cannot be met by a running rating below one twenty-fifth of the peak figure. If you have to choose, the machine must satisfy both bars, which is why the recommendation is the larger of the two demands rather than the sum of them.</p>
+      <p>The last line is the part most size charts skip. A conventional generator's peak rating is roughly 1.25 times its running rating, so a 2,000 W starting requirement cannot be met by a running rating below 1,600 W — four-fifths of the starting figure. If you have to choose, the machine must satisfy both bars, which is why the recommendation is the larger of the two demands rather than the sum of them.</p>
       <p>The sequential model adds the full running load plus one starting surge, because in a managed start-up the other motors are already spinning when the biggest one kicks in. The simultaneous model adds every surge, which is what actually happens after an outage: the fridge, the freezer and the AC all have their thermostats calling at once, and they all restart together when the generator comes online.</p>
 
       <h2>Worked example: fridge, router and lights</h2>
@@ -261,7 +261,7 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
         <div class="faq-body"><p>Yes, if you stagger the starts. The pair draws 850 W running and needs about 1,900 W for the moment the fridge compressor starts. A 2,000 W inverter generator with a 2,400 W peak will do it — but the AC compressor starting while the fridge is also starting will trip it, so let one settle before switching on the other.</p></div>
       </details>
       <details class="faq"><summary>Why does my generator trip even though the load is under its rating?</summary>
-        <div class="faq-body"><p>Because the load is not under its rating at the instant of start-up. A 1,500 W heater plus a 700 W fridge running is 2,200 W of continuous load, and the fridge restarting adds 500 W of surge on top of what it was already drawing. Either shed a load before the compressor starts or size on the peak figure rather than the running figure.</p></div>
+        <div class="faq-body"><p>Because the load is not under its rating at the instant of start-up. A 1,500 W heater plus a 150 W fridge is 1,650 W of continuous load, and the fridge compressor restarting adds 1,050 W of surge on top of what it was already drawing — 2,700 W for a second or two, which trips a 2,000 W machine. Either shed a load before the compressor starts or size on the peak figure rather than the running figure.</p></div>
       </details>
       <details class="faq"><summary>What is a soft-start kit, and does it help?</summary>
         <div class="faq-body"><p>A soft-start (or hard-start capacitor) reduces the initial current an AC compressor or pump draws by ramping the motor up instead of slamming it on. Surge can fall by 30 to 60 percent. On a 3 ton central AC that is the difference between a 5,500 W surge and a 2,500 W one, which is often the difference between a portable generator and a standby unit.</p></div>
@@ -468,9 +468,14 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
     $('rowSurgeMargin').textContent = '+' + fmt(r.surgeMarginPct, 0) + '% → ' + watts(r.surgeRequirement);
     $('rowRec').textContent = watts(r.recommendedRunRounded) + ' / ' + watts(r.recommendedSurge);
 
-    $('outletNote').innerHTML = '<strong>Connection:</strong> ' + r.outlet.label +
-      (r.outlet.usable ? ' — ' + fmt(r.outlet.usable, 0) + ' W continuous.' : '.') +
-      ' A ' + fmt(r.recommendedRunRounded, 0) + ' W running rating fits it with the 80 percent continuous rule applied.';
+    if (r.outlet.usable) {
+      $('outletNote').innerHTML = '<strong>Connection:</strong> ' + r.outlet.label +
+        ' — ' + fmt(r.outlet.usable, 0) + ' W continuous. A ' + fmt(r.recommendedRunRounded, 0) +
+        ' W running rating fits it with the 80 percent continuous rule applied.';
+    } else {
+      $('outletNote').innerHTML = '<strong>Connection:</strong> no cord-and-plug inlet covers a ' +
+        fmt(r.recommendedRunRounded, 0) + ' W running rating. This is a permanent standby install with an automatic transfer switch, not a portable unit.';
+    }
 
     $('genNotes').innerHTML = '<strong>Notes:</strong><br>' + r.notes.map(function (n) { return '· ' + n; }).join('<br>');
 

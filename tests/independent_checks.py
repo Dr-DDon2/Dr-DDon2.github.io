@@ -555,6 +555,52 @@ eq("wav length", wav["len"], 44 + wav["samples"] * 2)
 eq("wav riff", wav["head"], "RIFF")
 eq("wav rate", wav["rate"], 22050)
 
+# ------------------------------------------------- 2nd-round prose/engine checks
+# The prose on these pages quotes the calculator's own figures; these cases hold
+# the two together so a later engine change cannot silently contradict the text.
+# Fridge 150/1,200 W plus an 8,000 BTU window AC 700/1,500 W, default margins.
+r = run("Generator.compute({loads:[{name:'fridge',run:150,surge:1200},{name:'ac',run:700,surge:1500}],mode:'sequential',marginPct:20,surgeMarginPct:5})")
+near("gen fridge+AC running total", r["runTotal"], 850, 1e-9)
+near("gen fridge+AC sequential start", r["sequentialSurge"], 850 + 1050, 1e-9)
+eq("gen fridge+AC sequential recommendation", r["recommendedRunRounded"], 1600)
+eq("gen fridge+AC sequential peak", r["recommendedSurge"], 2000)
+r = run("Generator.compute({loads:[{name:'fridge',run:150,surge:1200},{name:'ac',run:700,surge:1500}],mode:'simultaneous',marginPct:20,surgeMarginPct:5})")
+eq("gen fridge+AC simultaneous start", r["simultaneousSurge"], 2700)
+eq("gen fridge+AC simultaneous recommendation", r["recommendedRunRounded"], 2300)
+eq("gen fridge+AC simultaneous peak", r["recommendedSurge"], 2900)
+# Above 12 kW there is no cord-and-plug inlet, so the page must not claim one fits.
+big = run("Generator.outletFor(14100)")
+eq("gen outlet above 12 kW key", big["key"], "over")
+eq("gen outlet above 12 kW continuous rating", big["usable"], 0)
+near("gen 7,200 W fits the 50 A inlet continuously", run("Generator.outletFor(7200)")["usable"], 12000 * 0.8, 1e-9)
+# 55 gallon: 48 x 13 x 21 in holds 56.7 gal, which is four turnovers at 300 GPH and
+# only reaches six turnovers (340 GPH) once the stock passes 85 percent.
+gal55 = 48 * 13 * 21 / 231
+aq55 = run("Aquarium.compute({tankMode:'preset',tankId:'55',filterGph:300,species:[{id:'angel',qty:2},{id:'rummynose',qty:12}]})")
+near("aq 55 gal volume", aq55["gallons"], gal55, 1e-9)
+eq("aq 55 gal at 75% wants four turnovers", aq55["baseTurnover"], 4)
+near("aq 55 gal at 75% required GPH", aq55["requiredGph"], gal55 * 4, 1e-9)
+aq55b = run("Aquarium.compute({tankMode:'preset',tankId:'55',filterGph:300,species:[{id:'angel',qty:2},{id:'rummynose',qty:12},{id:'neon',qty:6}]})")
+ok("aq 55 gal with neons is past 85 percent", aq55b["stockingPct"] > 85, str(aq55b["stockingPct"]))
+eq("aq 55 gal past 85% wants six turnovers", aq55b["baseTurnover"], 6)
+near("aq 55 gal past 85% required GPH", aq55b["requiredGph"], gal55 * 6, 1e-9)
+# Stabilised pool: the default target is CYA / 10, not 7.5 percent of CYA.
+pool = run("Pool.compute({volumeMode:'gallons',gallons:10000,fc:{current:1,cya:50},chlorine:'liquid10',ph:{current:7.4,target:7.4},ta:{current:100,target:100}})")
+near("pool default FC target is CYA/10", pool["fc"]["target"], 50 / 10, 1e-9)
+near("pool CYA 50 dose is 4 ppm", pool["fc"]["delta"], 4, 1e-9)
+# 12 V 20 A over 10 ft at 3 percent is 8 AWG dropping 0.3125 V (the JSON-LD figure).
+dc = run("DcWire.compute({voltage:12,loadMode:'amps',current:20,length:10,lengthUnit:'ft',conductor:'cu',maxDropPct:3})")
+eq("dc 12 V 20 A 10 ft is 8 AWG", dc["awg"], "8")
+near("dc 12 V 20 A 10 ft drop", dc["dropV"], 20 * 12.9 * 20 / 16510, 1e-9)
+# A 5 A load 25 ft away: 10 AWG over 50 ft of conductor loses 0.31 V.
+dc2 = run("DcWire.compute({voltage:12,loadMode:'amps',current:5,length:25,lengthUnit:'ft',conductor:'cu',maxDropPct:3})")
+eq("dc 5 A 25 ft is 10 AWG", dc2["awg"], "10")
+near("dc 5 A 25 ft drop", dc2["dropV"], 5 * 12.9 * 50 / 10380, 1e-9)
+near("dc 5 A 25 ft drop percent", dc2["dropPct"], 5 * 12.9 * 50 / 10380 / 12 * 100, 1e-9)
+# A 400 W array at 12 V nominal: 1 percent instead of 3 percent saves 8 W, 40 Wh/day.
+near("dc 400 W array 1% area", run("DcWire.compute({voltage:12,loadMode:'watts',watts:400,powerFactor:1,length:8,lengthUnit:'ft',conductor:'cu',maxDropPct:1})")["cmRequired"], 12.9 * (400 / 12) * 16 / 0.12, 1e-6)
+near("dc 400 W array 3% area", run("DcWire.compute({voltage:12,loadMode:'watts',watts:400,powerFactor:1,length:8,lengthUnit:'ft',conductor:'cu',maxDropPct:3})")["cmRequired"], 12.9 * (400 / 12) * 16 / 0.36, 1e-6)
+
 # ---------------------------------------------------------------- boundary sweep
 # No compute may return NaN or Infinity for ordinary zero / negative / huge
 # inputs; it must either give a finite number or a readable error.
