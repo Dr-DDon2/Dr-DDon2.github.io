@@ -160,6 +160,45 @@ for t in TOOLS:
     if 'http://' in html and 'https://dr-ddon2.github.io/' not in html:
         pass
 
+# structured data: every tool page parses and describes itself in JSON-LD
+import json  # noqa: E402  (kept next to the block that uses it)
+
+for t in TOOLS:
+    rel = f"{t}/index.html"
+    html = (ROOT / rel).read_text(encoding="utf-8")
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    if not blocks:
+        fail.append(f"{rel}: no JSON-LD block")
+        continue
+    seen = {}
+    for raw in blocks:
+        try:
+            data = json.loads(raw)
+        except ValueError as e:
+            fail.append(f"{rel}: JSON-LD does not parse ({e})")
+            continue
+        kind = data.get("@type")
+        seen[kind] = data
+        if kind == "WebApplication":
+            if data.get("url") != f"https://dr-ddon2.github.io/{t}/":
+                fail.append(f"{rel}: WebApplication url {data.get('url')!r} is not the canonical URL")
+            if not str(data.get("applicationCategory") or "").endswith("Application"):
+                fail.append(f"{rel}: WebApplication has no applicationCategory")
+        elif kind == "FAQPage":
+            entities = data.get("mainEntity") or []
+            if len(entities) < 3:
+                fail.append(f"{rel}: FAQPage has {len(entities)} questions, expected 3+")
+            for q in entities:
+                if q.get("@type") != "Question" or not (q.get("name") or "").strip():
+                    fail.append(f"{rel}: FAQPage entry without a question name")
+                    continue
+                ans = (q.get("acceptedAnswer") or {}).get("text") or ""
+                if len(ans.strip()) < 40:
+                    fail.append(f"{rel}: FAQ answer too short for {q.get('name')!r}")
+    for kind in ("WebApplication", "FAQPage"):
+        if kind not in seen:
+            fail.append(f"{rel}: missing {kind} JSON-LD")
+
 # content and maintenance consistency
 about = (ROOT / "about/index.html").read_text(encoding="utf-8")
 if "twenty-four calculators" not in about:
