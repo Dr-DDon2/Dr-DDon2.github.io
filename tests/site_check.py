@@ -161,7 +161,26 @@ for t in TOOLS:
         pass
 
 # structured data: every tool page parses and describes itself in JSON-LD
-import json  # noqa: E402  (kept next to the block that uses it)
+from html import unescape  # noqa: E402  (kept next to the block that uses it)
+import json  # noqa: E402
+
+
+def visible_faq(page_html):
+    """The FAQ a visitor can actually open: <details class="faq"> question and answer text."""
+    def plain(fragment):
+        fragment = re.sub(r"<br\s*/?>", " ", fragment, flags=re.I)
+        fragment = re.sub(r"</?(p|div|li|ul|ol|h[1-6]|tr|td|th|summary|blockquote)\b[^>]*>", " ",
+                          fragment, flags=re.I)
+        fragment = re.sub(r"<[^>]+>", "", fragment)
+        return re.sub(r"\s+", " ", unescape(fragment)).strip()
+
+    faq = []
+    for m in re.finditer(r'<details class="faq"[^>]*>(.*?)</details>', page_html, re.S):
+        block = m.group(1)
+        summary = re.search(r"<summary[^>]*>(.*?)</summary>", block, re.S)
+        if summary:
+            faq.append((plain(summary.group(1)), plain(block[summary.end():])))
+    return faq
 
 for t in TOOLS:
     rel = f"{t}/index.html"
@@ -195,6 +214,25 @@ for t in TOOLS:
                 ans = (q.get("acceptedAnswer") or {}).get("text") or ""
                 if len(ans.strip()) < 40:
                     fail.append(f"{rel}: FAQ answer too short for {q.get('name')!r}")
+            # Google shows FAQ rich results only for content the page itself shows, so the
+            # JSON-LD must be the same questions and answers as the openable FAQ above.
+            shown = visible_faq(html)
+            marked = [(q.get("name") or "", (q.get("acceptedAnswer") or {}).get("text") or "")
+                      for q in entities]
+            if not shown:
+                fail.append(f"{rel}: FAQPage JSON-LD present but no <details class=\"faq\"> FAQ on the page")
+            elif shown != marked:
+                diff = []
+                for i in range(max(len(shown), len(marked))):
+                    s = shown[i] if i < len(shown) else ("<missing>", "<missing>")
+                    j = marked[i] if i < len(marked) else ("<missing>", "<missing>")
+                    if s != j:
+                        if s[0] != j[0]:
+                            diff.append(f"#{i + 1} question: page {s[0]!r} vs JSON-LD {j[0]!r}")
+                        else:
+                            diff.append(f"#{i + 1} answer differs for {s[0]!r}")
+                fail.append(f"{rel}: FAQ JSON-LD does not match the visible FAQ "
+                            f"(page {len(shown)}, JSON-LD {len(marked)}): " + "; ".join(diff[:3]))
     for kind in ("WebApplication", "FAQPage"):
         if kind not in seen:
             fail.append(f"{rel}: missing {kind} JSON-LD")
