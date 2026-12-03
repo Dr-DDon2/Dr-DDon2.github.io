@@ -95,7 +95,9 @@
     var adSpend = 0;
     if (adMode === 'fixed') adSpend = adValue;
     else if (adMode === 'percent') adSpend = revenue * adValue / 100;
-    else if (adMode === 'roas') adSpend = adValue > 0 ? revenue / adValue : revenue;
+    /* A ROAS field left at zero is an unset field, not a target of zero: spend
+       nothing rather than the whole revenue, or the headline lies. */
+    else if (adMode === 'roas') adSpend = adValue > 0 ? revenue / adValue : 0;
 
     var totalFees = platformFee + paymentFee + offsiteFee + affiliateFee + listing;
     var totalCosts = totalFees + adSpend + cogs + shippingCost;
@@ -125,21 +127,26 @@
     var breakEvenNote = '';
     if (!breakEvenImpossible) {
       /* Below the cap the offsite fee is a percentage; above it the fee is a
-         flat $100. Solve both straight lines and keep the one whose answer
-         falls in its own region. */
+         flat $100, so the profit is two straight lines that meet at the cap.
+         Solve the first line; if its crossing falls beyond the cap, solve the
+         second one instead. Never report a crossing outside its own region. */
       var capThresholdRevenue = offsitePct > 0 ? OFFSITE_CAP / (offsitePct / 100) : Infinity;
-      var candidates = [];
+      var capThresholdPrice = capThresholdRevenue - shippingCharged;
       if (k > 0.000001) {
         var pNoCap = -constant / k;
-        if (pNoCap > 0 && (pNoCap + shippingCharged) <= capThresholdRevenue + 1e-9) candidates.push(pNoCap);
+        if (pNoCap <= capThresholdPrice + 1e-9) {
+          breakEvenPrice = pNoCap;
+        } else if (offsitePct > 0 && kCap > 0.000001) {
+          breakEvenPrice = -constantCap / kCap;
+        }
+      } else if (offsitePct > 0 && kCap > 0.000001 && constant < 0) {
+        /* Percentage costs swallow the whole price, so only the flat capped
+           fee can let the order climb back to zero. */
+        breakEvenPrice = -constantCap / kCap;
+      } else {
+        /* Profit already sits at or above zero at the lowest price. */
+        breakEvenPrice = 0;
       }
-      if (offsitePct > 0 && kCap > 0.000001) {
-        var pCap = -constantCap / kCap;
-        if (pCap > 0 && (pCap + shippingCharged) >= capThresholdRevenue - 1e-9) candidates.push(pCap);
-      }
-      if (candidates.length) breakEvenPrice = Math.min.apply(null, candidates);
-      else if (offsitePct > 0 && kCap > 0.000001) breakEvenPrice = -constantCap / kCap;
-      else if (k > 0.000001) breakEvenPrice = -constant / k;
     }
     if (breakEvenImpossible) breakEvenNote = 'Fees add up to 100% or more of revenue, so no item price can break even.';
     else if (breakEvenPrice <= 0) breakEvenNote = 'Already profitable at any item price, because the shipping you charge covers your costs.';

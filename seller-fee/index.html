@@ -155,7 +155,12 @@
 
         <div class="check" id="offsiteWrap">
           <input type="checkbox" id="offsite">
-          <label for="offsite">This sale came from an Etsy offsite ad (15% fee)</label>
+          <label for="offsite">This sale came from an Etsy offsite ad</label>
+        </div>
+        <div class="field" id="offsiteRateWrap" hidden>
+          <label for="offsiteRate">Offsite ad fee %</label>
+          <div class="input-group"><input id="offsiteRate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="15"><select disabled aria-label="Unit"><option>%</option></select></div>
+          <p class="hint">15% for shops under $10,000 of sales in the last 365 days; 12% for shops above it.</p>
         </div>
 
         <h2 style="margin-top:18px">Advertising</h2>
@@ -305,7 +310,7 @@ break-even price = (product cost + shipping cost + listing + fixed fee
 
       <h2>Margin, markup and the number that matters</h2>
       <p>Markup is profit divided by cost; margin is profit divided by revenue. A product that costs $10 and sells for $20 has a 100 percent markup but only a 50 percent margin. After $4 of fees and $5 of shipping it has a markup of just 10 percent and a margin of 5 percent, which is why “I double my costs” is not a pricing strategy on a marketplace that charges for shipping and processing.</p>
-      <p>As a rule of thumb for Etsy, price at 2.6 to 3 times your landed cost (materials plus packaging plus postage) if you want a 40 percent margin after fees with no ads. For TikTok Shop with a 10 percent affiliate commission, push closer to 3.2 times. And treat advertising as a separate budget line: if the ad spend per order exceeds the profit per order without ads, you are buying revenue, not earning it.</p>
+      <p>As a rule of thumb for Etsy, price at roughly two to two and a half times your landed cost (materials plus packaging plus postage) for a 40 percent margin after fees with no ads — the higher end for cheap items, because the 45 cents of fixed charges weigh more on a small order. Three times takes the margin to about 55 percent once the landed cost is over $10, which is the buffer that absorbs returns and ad spend. For TikTok Shop with a 10 percent affiliate commission, that same 40 percent margin needs about 2.3 times. And treat advertising as a separate budget line: if the ad spend per order exceeds the profit per order without ads, you are buying revenue, not earning it.</p>
 
       <h2>Frequently asked questions</h2>
       <details class="faq"><summary>What percentage does Etsy take in total?</summary>
@@ -392,7 +397,7 @@ break-even price = (product cost + shipping cost + listing + fixed fee
 </footer>
 
 <script src="/assets/js/affiliate-config.js?v=20261129a"></script>
-<script src="/assets/js/calc-seller.js?v=20261129h"></script>
+<script src="/assets/js/calc-seller.js?v=20261204a"></script>
 <script>
 (function () {
   'use strict';
@@ -479,7 +484,10 @@ break-even price = (product cost + shipping cost + listing + fixed fee
     $('adValue').disabled = adMode === 'none';
     $('adHint').textContent = adHintText(adMode);
 
-    var offsite = $('offsite').checked ? 15 : 0;
+    var offsiteOn = $('offsite').checked;
+    $('offsiteRateWrap').hidden = !offsiteOn;
+    var offsiteTyped = parseFloat($('offsiteRate').value);
+    var offsite = offsiteOn ? (isFinite(offsiteTyped) && offsiteTyped > 0 ? Math.min(100, offsiteTyped) : 15) : 0;
     var r = S.compute({
       platform: current,
       price: $('price').value,
@@ -549,7 +557,7 @@ break-even price = (product cost + shipping cost + listing + fixed fee
     if (r.paymentFee > 0) {
       rows.push(['Payment processing (' + pct(+$('feePaymentPct').value) + ' + ' + money(+$('feeFixed').value) + ')', '−' + money(r.paymentFee)]);
     }
-    if (r.offsiteFee > 0) rows.push(['Offsite ad fee (15%, $100 cap)', '−' + money(r.offsiteFee)]);
+    if (r.offsiteFee > 0) rows.push(['Offsite ad fee (' + pct(offsite) + ', $100 cap)', '−' + money(r.offsiteFee)]);
     if (r.affiliateFee > 0) rows.push(['Affiliate commission', '−' + money(r.affiliateFee)]);
     if (r.listingFee > 0) rows.push(['Listing fee', '−' + money(r.listingFee)]);
     if (r.adSpend > 0) rows.push(['Advertising', '−' + money(r.adSpend)]);
@@ -580,7 +588,7 @@ break-even price = (product cost + shipping cost + listing + fixed fee
   });
   $('offsite').addEventListener('change', render);
   $('adMode').addEventListener('change', render);
-  ['price', 'shipCharged', 'shipCost', 'cogs', 'feePlatformPct', 'feePaymentPct', 'feeFixed', 'feeListing', 'affiliate', 'adValue'].forEach(function (id) {
+  ['price', 'shipCharged', 'shipCost', 'cogs', 'feePlatformPct', 'feePaymentPct', 'feeFixed', 'feeListing', 'affiliate', 'adValue', 'offsiteRate'].forEach(function (id) {
     $(id).addEventListener('input', render);
   });
 

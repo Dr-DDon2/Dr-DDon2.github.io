@@ -140,6 +140,54 @@ near("seller break-even includes affiliate", chk_aff, 0.0, 0.01)
 ok("seller break-even finite", all(math.isfinite(x) for x in [
     run("Seller.compute({platform:'etsy',price:10,shippingCharged:0,shippingCost:5,cogs:3,offsitePct:15}).breakEvenPrice")]))
 
+# ---------------------------------------------------------------- money group (3rd pass)
+# Offsite Ads has two fee regions. A break-even price must be a real
+# zero-profit price in the region the fee formula actually uses there.
+cap_be = run("Seller.compute({platform:'etsy',price:1000,shippingCharged:0,shippingCost:6,cogs:900,listingFee:0.2,offsitePct:15}).breakEvenPrice")
+ok("seller cap-region break-even above the $667 cap threshold", cap_be > 100 / 0.15, str(cap_be))
+near("seller cap-region break-even is zero profit",
+     run(f"Seller.compute({{platform:'etsy',price:{cap_be},shippingCharged:0,shippingCost:6,cogs:900,listingFee:0.2,offsitePct:15}}).netProfit"), 0.0, 0.01)
+# A shipping credit that already covers the costs must not produce a made-up
+# break-even price from the capped line (the old fallback did exactly that).
+credit = run("Seller.compute({platform:'etsy',price:45,shippingCharged:19.14,shippingCost:6.06,cogs:2.22,listingFee:0.2,offsitePct:15})")
+ok("seller shipping credit reports break-even at or below zero", credit["breakEvenPrice"] <= 0, str(credit["breakEvenPrice"]))
+ok("seller shipping credit is profitable at $1", run("Seller.compute({platform:'etsy',price:1,shippingCharged:19.14,shippingCost:6.06,cogs:2.22,listingFee:0.2,offsitePct:15}).netProfit") > 0)
+# ROAS left at zero is an unset field: no ad spend, and the break-even must
+# match the no-ads figure instead of assuming a 100 percent spend.
+roas0 = run("Seller.compute({platform:'etsy',price:45,shippingCharged:0,shippingCost:6,cogs:12,adMode:'roas',adValue:0})")
+near("seller ROAS 0 spends nothing", roas0["adSpend"], 0.0, 1e-12)
+near("seller ROAS 0 break-even equals no-ads", roas0["breakEvenPrice"],
+     run("Seller.compute({platform:'etsy',price:45,shippingCharged:0,shippingCost:6,cogs:12}).breakEvenPrice"), 1e-9)
+# Etsy's 12 percent offsite rate for shops over $10,000, still capped at $100.
+near("seller offsite 12% of $500", run("Seller.compute({platform:'etsy',price:500,shippingCharged:0,cogs:0,offsitePct:12}).offsiteFee"), 60.0, 1e-9)
+near("seller offsite 12% still capped", run("Seller.compute({platform:'etsy',price:2000,shippingCharged:0,cogs:0,offsitePct:12}).offsiteFee"), 100.0, 1e-9)
+
+# Flat-rate trucking: the break-even number is a price per load, not a rate.
+flat_be = run("Trucking.compute({loadedMiles:400,deadheadMiles:100,rateMode:'flat',rate:900,brokerPct:10,mpg:5,fuelPrice:3.7,maintPerMile:0.2,insPerMile:0.1}).breakEvenRate")
+near("trucking flat break-even", flat_be, 520 / 0.9, 1e-9)
+near("trucking flat break-even is zero profit",
+     run(f"Trucking.compute({{loadedMiles:400,deadheadMiles:100,rateMode:'flat',rate:{flat_be},brokerPct:10,mpg:5,fuelPrice:3.7,maintPerMile:0.2,insPerMile:0.1}}).netProfit"), 0.0, 1e-6)
+
+# Heavy care must stop at the remaining out-of-pocket maximum, not run on.
+near("cobra heavy use stops at the remaining cap",
+     run("Cobra.compute({months:6,cobra:{premium:720,deductible:1000,deductibleMet:0,oopMax:5000,oopSpent:1000},aca:{premium:480,deductible:4500,oopMax:9000},typical:100000,scenario:'typical'}).cobra.outOfPocket"), 4000.0, 1e-9)
+
+# The EV can lose: a 60 cent rate at 2 mi/kWh costs more than a 50 mpg petrol car.
+ev_bad = run("Ev.compute({annualMiles:12000,evMilesPerKwh:2.0,homeRate:0.6,publicRate:0.6,homeSharePct:100,gasMpg:50,gasPrice:3.0})")
+near("ev can report a negative saving", ev_bad["annualSavings"], 720 - 3600, 1e-9)
+near("ev negative saving percent", ev_bad["savingsPct"], (720 - 3600) / 720 * 100, 1e-9)
+
+# Pricing at the break-even price with a zero target margin earns nothing.
+p3_be = run("Print3D.compute({spoolPrice:25,spoolWeightG:1000,modelG:120,purgeG:40,supportG:20,printHours:8,powerW:120,kwhPrice:0.16,printerPrice:600,lifeHours:4000,laborMin:10,laborRate:15,failPct:5,marginPct:0,feePct:9.5,feeFlat:0.45}).breakEvenPrice")
+near("print3d break-even is zero profit",
+     run(f"Print3D.compute({{spoolPrice:25,spoolWeightG:1000,modelG:120,purgeG:40,supportG:20,printHours:8,powerW:120,kwhPrice:0.16,printerPrice:600,lifeHours:4000,laborMin:10,laborRate:15,failPct:5,marginPct:0,feePct:9.5,feeFlat:0.45}}).profit"), 0.0, 0.005)
+
+# In-app subscriptions pay the store fee first on every comparison row.
+comp_iap = run("Streamer.compare({tier1:100,inApp:true,storeFeePct:30})")
+near("compare in-app twitch", comp_iap["rows"][0]["creator"], 499 * 0.7 * 0.5, 1e-9)
+near("compare in-app youtube", comp_iap["rows"][1]["creator"], 499 * 0.7 * 0.7, 1e-9)
+near("compare in-app kick", comp_iap["rows"][2]["creator"], 499 * 0.7 * 0.95, 1e-9)
+
 # ---------------------------------------------------------------- 3 eDPI
 r = run("Sens.fromSensitivity({dpi:800,game:'valorant',sensitivity:0.35})")
 near("edpi valorant", r["eDPI"], 280, 1e-9)
