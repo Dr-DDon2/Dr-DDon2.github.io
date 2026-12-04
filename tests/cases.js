@@ -790,6 +790,28 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
   var x7 = ExifScan.summarize(new Uint8Array(0));
   eq('X7 empty input is safe', x7.size, 0);
 
+  /* Motorola byte order ("MM") puts the same tags in the opposite order; a parser
+     that assumes "II" reports an empty camera on half the DSLRs ever made. */
+  function beTiff() {
+    var make = bytesOf('Nikon\u0000');
+    var model = bytesOf('Z 6II\u0000');
+    var ifdLen = 2 + 3 * 12 + 4;
+    var makeOff = 8 + ifdLen, modelOff = makeOff + make.length;
+    var t = bytesOf('MM').concat(be16(42), be32(8), be16(3));
+    t = t.concat(be16(0x010F), be16(2), be32(make.length), be32(makeOff));
+    t = t.concat(be16(0x0110), be16(2), be32(model.length), be32(modelOff));
+    t = t.concat(be16(0x0112), be16(3), be32(1), be16(8), [0, 0]);
+    t = t.concat(be32(0), make, model);
+    return t;
+  }
+  var payloadBE = bytesOf('Exif\u0000\u0000').concat(beTiff());
+  var beJpeg = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE1].concat(be16(payloadBE.length + 2), payloadBE,
+    [0xFF, 0xDA], be16(12), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0xFF, 0xD9]));
+  var x13 = ExifScan.summarize(beJpeg);
+  eq('X13 big-endian make', x13.make, 'Nikon');
+  eq('X13 big-endian model', x13.model, 'Z 6II');
+  eq('X13 big-endian orientation', x13.orientation, 8);
+
   eq('X8 clean name for a HEIC', ExifScan.cleanFileName('IMG_2041.HEIC'), 'IMG_2041-clean.jpg');
   eq('X9 clean name keeps the PNG type', ExifScan.cleanFileName('shot.png', 'image/png'), 'shot-clean.png');
   eq('X10 non-ascii name falls back', ExifScan.cleanFileName('\uB0B4 \uC0AC\uC9C4.jpg'), 'image-clean.jpg');
@@ -1318,12 +1340,19 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   eq('G0 fret count clamped up', Chord.normalize({ fretCount: 2 }).fretCount, 4);
   eq('G0 fret count clamped down', Chord.normalize({ fretCount: 9 }).fretCount, 6);
   eq('G0 start fret clamped up', Chord.normalize({ startFret: 0 }).startFret, 1);
-  eq('G0 start fret clamped down', Chord.normalize({ startFret: 20 }).startFret, 12);
+  eq('G0 start fret kept up the neck', Chord.normalize({ startFret: 20 }).startFret, 20);
+  eq('G0 start fret clamped down to the last fret', Chord.normalize({ startFret: 99 }).startFret, 24);
   eq('G0 finger clamped', Chord.normalize({ fingers: [9, -2, 0, 0, 0, 0] }).fingers[0], 4);
   eq('G0 finger floor', Chord.normalize({ fingers: [9, -2, 0, 0, 0, 0] }).fingers[1], 0);
   eq('G0 unknown tuning falls back', Chord.normalize({ tuning: 'banjo' }).tuning, 'standard');
   eq('G0 window slides up to the highest dot', Chord.normalize({ frets: [-1, -1, -1, -1, -1, 9] }).startFret, 5);
   eq('G0 window slides down to a low dot', Chord.normalize({ frets: [2, -1, -1, -1, -1, -1], startFret: 7 }).startFret, 2);
+  /* A dot above fret 16 used to be clamped out of the window and vanish. */
+  var highWindow = Chord.normalize({ frets: [17, -1, -1, -1, -1, -1], fretCount: 4, startFret: 12 });
+  eq('G0 high dot slides the window', highWindow.startFret, 14);
+  eq('G0 high dot is drawn', Chord.layout(highWindow).dots.length, 1);
+  eq('G0 high dot keeps its fret', Chord.layout(highWindow).dots[0].fret, 17);
+  eq('G0 fret 24 is drawable', Chord.layout(Chord.normalize({ frets: [24, -1, -1, -1, -1, -1], fretCount: 5, startFret: 1 })).dots[0].fret, 24);
 
   var cPreset = Chord.fromPreset('C');
   eq('G1 C preset first string muted', cPreset.frets[0], -1);
@@ -1588,6 +1617,21 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   eq('M0 decode unknown code', Signal.morseToText('........'), '?');
   eq('M0 round trip', Signal.morseToText(Signal.textToMorse('HELLO WORLD')), 'HELLO WORLD');
 
+  eq('M0 catch a mistyped letter J', Signal.textToMorse('J'), '.---.');
+  eq('M0 decode J', Signal.morseToText('.---.'), 'J');
+  eq('M0 equals sign is dash dot dot dot dash', Signal.MORSE['='], '-...-');
+  eq('M0 decode equals sign', Signal.morseToText('-...-'), '=');
+  eq('M0 decode a callsign with J', Signal.morseToText(Signal.textToMorse('J1')), 'J1');
+  /* Every character in the table must survive its own code: a duplicate pattern
+     (two characters with the same dots) would decode to the wrong one here. */
+  eq('M0 every Morse character round-trips', (function () {
+    var bad = [];
+    Object.keys(Signal.MORSE).forEach(function (ch) {
+      if (Signal.morseToText(Signal.textToMorse(ch)) !== ch) bad.push(ch);
+    });
+    return bad.join('') || 'all';
+  })(), 'all');
+
   eq('M1 braille a', Signal.textToBraille('a'), '\u2801');
   eq('M1 braille abc', Signal.textToBraille('abc'), '\u2801\u2803\u2809');
   eq('M1 braille z', Signal.textToBraille('z'), '\u2835');
@@ -1602,6 +1646,22 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   ok('M1 space kept', Signal.textToBraille('a b').indexOf(' ') > 0);
   eq('M1 unknown character becomes a question mark', Signal.textToBraille('☃'), '?');
   eq('M1 capital indicator can be turned off', Signal.textToBraille('A', { capitalIndicator: false }), '\u2801');
+  eq('M1 dollar sign is two cells', Signal.textToBraille('$'), '\u2808\u280e');
+  eq('M1 open parenthesis is dots 5 then 126', Signal.textToBraille('(', { capitalIndicator: false }), '\u2810\u2823');
+  eq('M1 close parenthesis is dots 5 then 345', Signal.textToBraille(')'), '\u2810\u281c');
+  eq('M1 decode dollar sign', Signal.brailleToText('\u2808\u280e'), '$');
+  eq('M1 decode close parenthesis', Signal.brailleToText('\u2810\u281c'), ')');
+  eq('M1 brackets and money round trip', Signal.brailleToText(Signal.textToBraille('($5)')), '($5)');
+  /* Each sign must decode back to itself: parentheses that shared one cell used
+     to come back as "(" whichever one was typed. */
+  eq('M1 every Braille character round-trips', (function () {
+    var bad = [];
+    Object.keys(Signal.BRAILLE_DOTS).forEach(function (ch) {
+      var back = Signal.brailleToText(Signal.textToBraille(ch, { capitalIndicator: false }));
+      if (back.toUpperCase() !== ch.toUpperCase()) bad.push(ch + ':' + back);
+    });
+    return bad.join(' ') || 'all';
+  })(), 'all');
 
   eq('M2 NATO letters', Signal.textToNato('ab'), 'Alpha Bravo');
   eq('M2 NATO digits', Signal.textToNato('12'), 'One Two');

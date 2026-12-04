@@ -230,8 +230,8 @@
       <p>The CSV is for other people. Caterers want a meal count per table, venues want a name list, calligraphers want place cards in seating order. The file starts with <code>Table, Seat, Name, Group, Meal</code>, one row per guest, plus a row for any table with no guests so it is obvious the table exists. Unassigned guests come last, labelled "Unassigned", so a half-finished chart cannot be mistaken for a complete one.</p>
 
       <h2>Worked example: twenty guests, six tables</h2>
-      <p>The starting room has six round tables of eight, forty-eight seats, and twenty guests in four groups: a family of six, four work colleagues, four college friends and four neighbours. Press Auto-arrange with groups kept together. The family block of six lands at a table with two spare seats, the work group of four at the next, and the college and neighbour groups fill two more. Two tables stay empty, which is the right answer for a room that has more chairs than guests.</p>
-      <p>Now add a rule: keep Alice and Frank apart. Alice is at the family table; Frank is in the family group too, so the engine seats the family block first and only afterwards notices the conflict. It moves Frank to the table with the most free seats and reports nothing, because the rule was met. If every other table were full, it could not move him, and the warning list would say the pair is still at the same table — which is the moment to add a table rather than trust the arrangement.</p>
+      <p>The starting room has six round tables of eight, forty-eight seats, and twenty guests in five groups: five in the family group, one child in a kids group, six work colleagues, four college friends and four neighbours. Press Auto-arrange. The five family guests take one table, the child takes a seat at the next, the work group of six fills a third, and the college and neighbour groups take the last two. One table stays empty, which is the right answer for a room that has more chairs than guests.</p>
+      <p>Now add a rule: keep Alice and Ella apart. Both are in the family group, so the engine seats the five of them first and only afterwards notices the conflict. It moves Ella to a table with more free seats and reports nothing, because the rule was met. If every other table were full, it could not move her, and the warning list would say the pair is still at the same table — which is the moment to add a table rather than trust the arrangement.</p>
       <p>Finally, seat one guest by hand at the table nearest the door. Re-run Auto-arrange: that guest stays put and the rest of the room is rebuilt around them. That is the behaviour that makes the tool usable on the day, when one late arrival changes the plan and nobody wants to redo the whole room.</p>
 
       <h2>Frequently asked questions</h2>
@@ -543,7 +543,8 @@
       list.appendChild(ok);
       return;
     }
-    items.forEach(function (item) {
+    items.forEach(function (item, i) {
+      if (i >= 6) return;
       var li = document.createElement('li');
       li.textContent = item.message;
       list.appendChild(li);
@@ -654,9 +655,23 @@
     render(); save();
   });
 
-  $('selectAllGuests').addEventListener('click', function () {
-    S.autoArrange(guests, tables, rules());
+  function applyArrangement(r) {
+    guests.forEach(function (g) {
+      var p = r.placed[g.id];
+      if (p) { g.tableId = p.tableId; g.seat = p.seat; }
+      else { g.tableId = ''; g.seat = null; }
+    });
+    selectedGuest = null;
     render(); save();
+    $('saveStatus').textContent = r.warnings.length
+      ? 'Arranged with ' + r.warnings.length + ' warning' + (r.warnings.length === 1 ? '' : 's') + ' — see the list under the board.'
+      : 'Arranged. Every guest has a seat and every rule you set was met.';
+  }
+
+  $('selectAllGuests').addEventListener('click', function () {
+    if (!guests.length) { $('rosterMsg').textContent = 'Add some guests first.'; return; }
+    if (!tables.length) { $('rosterMsg').textContent = 'Add a table first — there is nowhere to sit yet.'; return; }
+    applyArrangement(S.autoArrange(guests, tables, rules()));
   });
 
   $('clearGuests').addEventListener('click', function () {
@@ -676,17 +691,7 @@
   });
 
   $('autoBtn').addEventListener('click', function () {
-    var r = S.autoArrange(guests, tables, rules());
-    guests.forEach(function (g) {
-      var p = r.placed[g.id];
-      if (p) { g.tableId = p.tableId; g.seat = p.seat; }
-      else { g.tableId = ''; g.seat = null; }
-    });
-    selectedGuest = null;
-    render(); save();
-    $('saveStatus').textContent = r.warnings.length
-      ? 'Arranged with ' + r.warnings.length + ' warning' + (r.warnings.length === 1 ? '' : 's') + ' — see the list under the board.'
-      : 'Arranged. Every guest has a seat and every rule you set was met.';
+    applyArrangement(S.autoArrange(guests, tables, rules()));
   });
 
   $('clearSeats').addEventListener('click', function () {

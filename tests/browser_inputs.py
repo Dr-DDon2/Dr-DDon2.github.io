@@ -105,6 +105,30 @@ def main():
                 fails.append('pool: stale output after invalid volume: ' + k)
         if errors:
             fails.append('pool regression: ' + '; '.join(errors))
+        # Seating: the "Seat everyone" button beside the roster must apply the
+        # arrangement; running the engine and discarding the result seats nobody.
+        errors.clear()
+        pg.goto(f'http://127.0.0.1:{port}/seating-chart/', wait_until='load'); pg.wait_for_timeout(150)
+        pg.locator('#selectAllGuests').click(); pg.wait_for_timeout(250)
+        if pg.locator('#kSeated').inner_text().strip() != '20':
+            fails.append('seating: Seat everyone left guests unseated (' +
+                         pg.locator('#kSeated').inner_text().strip() + ' of 20)')
+        if errors:
+            fails.append('seating regression: ' + '; '.join(errors))
+        # Morse: J is .---. and = is -...-; the page used to print .--- for J and
+        # decode the two of them as each other.
+        errors.clear()
+        pg.goto(f'http://127.0.0.1:{port}/morse-braille/', wait_until='load'); pg.wait_for_timeout(150)
+        pg.locator('#textInput').fill('J = J')
+        pg.wait_for_timeout(120)
+        if pg.locator('#morseOut').inner_text().strip() != '.---. / -...- / .---.':
+            fails.append('morse: J and = encode wrongly: ' + pg.locator('#morseOut').inner_text().strip())
+        pg.locator('#morseIn').fill('.---. -...-')
+        pg.wait_for_timeout(120)
+        if pg.locator('#morseDecoded').inner_text().strip() != '→ J=':
+            fails.append('morse: .---. -...- does not decode to J =: ' + pg.locator('#morseDecoded').inner_text().strip())
+        if errors:
+            fails.append('morse regression: ' + '; '.join(errors))
         b.close()
     httpd.shutdown()
     for r in rows: print(f'{r[0]:22} inputs={r[1]:2}  {r[2]}  {r[3]}')

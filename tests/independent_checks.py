@@ -591,11 +591,43 @@ w = run("Signal.encode('E E',{wpm:20,freq:700})")
 near("morse word gap in audio", w["marks"][1]["start"], 60 + 420, 1e-9)
 eq("morse text roundtrip", run("Signal.morseToText(Signal.textToMorse('Hello World'))"), "HELLO WORLD")
 eq("morse punctuation", run("Signal.MORSE['?']"), "..--..")
+eq("morse letter J", run("Signal.MORSE['J']"), ".---.")
+eq("morse equals sign", run("Signal.MORSE['=']"), "-...-")
+eq("morse decodes J", run("Signal.morseToText('.---.')"), "J")
+eq("morse decodes equals", run("Signal.morseToText('-...-')"), "=")
+eq("morse J callsign", run("Signal.morseToText(Signal.textToMorse('JULIETT'))"), "JULIETT")
+eq("morse every symbol round-trips", run("""(function(){var bad=[];Object.keys(Signal.MORSE).forEach(function(ch){
+  if(Signal.morseToText(Signal.textToMorse(ch))!==ch) bad.push(ch);});return bad.join('')||'all';})()"""), "all")
+# ITU-R M.1677-1: the codes for A-Z, 0-9 and the standard punctuation, written out
+# here from the published table rather than read from the module.
+ITU = {'A':'.-','B':'-...','C':'-.-.','D':'-..','E':'.','F':'..-.','G':'--.','H':'....','I':'..',
+       'J':'.---.','K':'-.-','L':'.-..','M':'--','N':'-.','O':'---','P':'.--.','Q':'--.-','R':'.-.',
+       'S':'...','T':'-','U':'..-','V':'...-','W':'.--','X':'-..-','Y':'-.--','Z':'--..',
+       '0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...',
+       '8':'---..','9':'----.','.':'.-.-.-',',':'--..--','?':'..--..','/':'-..-.',':':'---...',
+       "'":'.----.','-':'-....-','(':'-.--.',')':'-.--.-','"':'.-..-.','=':'-...-','+':'.-.-.','@':'.--.-.'}
+wrong = [f"{k}: module {run('Signal.MORSE[%r]' % k)!r} != {v!r}" for k, v in ITU.items()
+        if run("Signal.MORSE[%r]" % k) != v]
+eq("morse matches the ITU table", "; ".join(wrong) or "all", "all")
 eq("braille A", run("Signal.textToBraille('a',{capitalIndicator:false})"), chr(0x2801))
 eq("braille capital sign", run("Signal.textToBraille('A',{capitalIndicator:true})"), chr(0x2820) + chr(0x2801))
 eq("braille number sign", run("Signal.textToBraille('1',{capitalIndicator:false})"), chr(0x283c) + chr(0x2801))
 eq("braille roundtrip keeps capitals", run("Signal.brailleToText(Signal.textToBraille('Hello 123'))"), "Hello 123")
 eq("braille punctuation roundtrip", run("Signal.brailleToText(Signal.textToBraille('a.b?'))"), "a.b?")
+# UEB general symbols: a currency sign and the parentheses are two cells each.
+# Expected cells are written from the dot numbers in ICEB rule 3.10 / 3.9.
+def bcell(*groups):
+    mask = lambda dots: sum(1 << (int(d) - 1) for d in dots)
+    return ''.join(chr(0x2800 + mask(g)) for g in groups)
+
+eq("braille dollar sign", run("Signal.textToBraille('$')"), bcell('4', '234'))
+eq("braille open paren", run("Signal.textToBraille('(')"), bcell('5', '126'))
+eq("braille close paren", run("Signal.textToBraille(')')"), bcell('5', '345'))
+eq("braille decode dollar", run("Signal.brailleToText(%r)" % bcell('4', '234')), "$")
+eq("braille decode parens", run("Signal.brailleToText(%r)" % bcell('5', '126', '5', '345')), "()")
+eq("braille every symbol round-trips", run("""(function(){var bad=[];Object.keys(Signal.BRAILLE_DOTS).forEach(function(ch){
+  var back=Signal.brailleToText(Signal.textToBraille(ch,{capitalIndicator:false}));
+  if(back.toUpperCase()!==ch.toUpperCase()) bad.push(ch+':'+back);});return bad.join(' ')||'all';})()"""), "all")
 eq("nato X-ray", run("Signal.textToNato('x')"), "X-ray")
 eq("nato word break", run("Signal.textToNato('a b')"), "Alpha / Bravo")
 wav = run("(function(){var p=Signal.encode('SOS',{wpm:20,freq:700});var w=Signal.buildWav(p,{sampleRate:22050});return {len:w.bytes.length,samples:w.samples,rate:w.sampleRate,head:Array.from(w.bytes.slice(0,4)).map(function(c){return String.fromCharCode(c);}).join('')};})()")

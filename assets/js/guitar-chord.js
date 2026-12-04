@@ -57,24 +57,29 @@
   function clamp(n, lo, hi) { return n < lo ? lo : (n > hi ? hi : n); }
   function int(v, dflt) { var n = num(v, dflt); return Math.round(isFinite(n) ? n : dflt); }
 
+  /* The highest fret the model draws. The fret window may start as far up as
+     this, so a dot at fret 24 can always be brought into view instead of being
+     silently clipped off the top of the grid. */
+  var MAX_FRET = 24;
+
   /* Keep a diagram inside a readable window: 4 to 6 frets, starting at 1 or later,
      and never starting above the highest dot. */
   function normalize(state) {
     var s = state || {};
     var fretCount = clamp(int(s.fretCount, 5), 4, 6);
-    var startFret = clamp(int(s.startFret, 1), 1, 12);
+    var startFret = clamp(int(s.startFret, 1), 1, MAX_FRET);
     var frets = [];
     var fingers = [];
     for (var i = 0; i < STRING_COUNT; i++) {
       var f = int((s.frets || [])[i], -1);
-      frets.push(clamp(f, -1, 24));
+      frets.push(clamp(f, -1, MAX_FRET));
       var g = int((s.fingers || [])[i], 0);
       fingers.push(clamp(g, 0, 4));
     }
     var hi = -1;
     for (i = 0; i < STRING_COUNT; i++) if (frets[i] > hi) hi = frets[i];
-    if (hi > startFret + fretCount - 1) startFret = clamp(hi - fretCount + 1, 1, 12);
-    if (hi > 0 && startFret > 1 && hi < startFret) startFret = clamp(hi, 1, 12);
+    if (hi > startFret + fretCount - 1) startFret = clamp(hi - fretCount + 1, 1, MAX_FRET);
+    if (hi > 0 && startFret > 1 && hi < startFret) startFret = clamp(hi, 1, MAX_FRET);
     if (startFret === 1 && hi > fretCount) startFret = Math.max(1, hi - fretCount + 1);
     var tuningKey = TUNINGS[s.tuning] ? s.tuning : 'standard';
     var name = String(s.name === undefined || s.name === null ? 'C' : s.name).slice(0, 24);

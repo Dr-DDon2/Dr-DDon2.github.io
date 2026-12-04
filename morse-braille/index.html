@@ -110,7 +110,7 @@
             <button class="btn btn-ghost btn-sm" type="button" data-copy="brailleOut">Copy</button>
           </div>
           <div class="mono-box big" id="brailleOut" aria-live="polite">⠠⠎⠕⠎</div>
-          <p class="hint">The screen reader and most fonts render these as raised dots. ⠠ marks a capital, ⠼ starts a number.</p>
+          <p class="hint">The screen reader and most fonts render these as raised dots. ⠠ marks a capital, ⠼ starts a number. Parentheses and the dollar sign are two cells each, as they are in Unified English Braille.</p>
         </div>
 
         <div class="field">
@@ -125,7 +125,7 @@
         <div class="kpi-grid">
           <div class="kpi"><div class="k-label">Characters</div><div class="k-value" id="kChars">3</div></div>
           <div class="kpi"><div class="k-label">Morse symbols</div><div class="k-value" id="kSymbols">9</div></div>
-          <div class="kpi"><div class="k-label">Sending time</div><div class="k-value" id="kTime">2.1<small> s</small></div></div>
+          <div class="kpi"><div class="k-label">Sending time</div><div class="k-value" id="kTime">1.8<small> s</small></div></div>
           <div class="kpi"><div class="k-label">Words</div><div class="k-value" id="kWords">1</div></div>
         </div>
       </section>
@@ -133,7 +133,7 @@
       <section class="panel results" aria-labelledby="mb-audio-h">
         <span class="label" id="mb-audio-h">Listen and decode</span>
         <div class="big-number" id="audioHero">18 WPM</div>
-        <div class="big-sub" id="audioSub">700 Hz · 2.1 s of audio · press Play</div>
+        <div class="big-sub" id="audioSub">700 Hz · 1.8 s of audio · press Play</div>
 
         <div class="slider-row" style="margin-top:14px">
           <div class="field mb0" style="margin:0">
@@ -231,7 +231,7 @@
       <h2>Morse: the original digital code</h2>
       <p>Morse encodes each character as a sequence of short and long signals. A dot is one unit of time, a dash is three units, the silent gap between the parts of one letter is one unit, the gap between letters is three, and the gap between words is seven. Those four numbers — 1, 3, 1, 3, 7 — are the whole specification. Everything else is which pattern belongs to which character.</p>
       <p>A–Z and 0–9 are fixed by international treaty and have been since 1865; punctuation was added later and is less universal. SOS is three dots, three dashes, three dots, which is why it is so recognisable: it is a simple, symmetrical pattern that no ordinary transmission produces by accident. Popular telling sends it as one continuous nine-symbol group, but in standard sending the three letters keep their normal three-unit gaps — and that is what this page produces.</p>
-      <p>Speed is measured in words per minute, and the “word” is a fiction: the standard is PARIS, five characters of 50 units, so a minute at 20 WPM is 1,200 units and one unit is 60 milliseconds. The tool uses that exact relationship. A dot at 20 WPM is 60 ms, a dash 180 ms, a letter gap 180 ms and a word gap 420 ms, and the audio you hear is scheduled from those numbers rather than approximated by a timer.</p>
+      <p>Speed is measured in words per minute, and the “word” is a fiction: the standard is PARIS, five characters of 50 units, so a minute at 20 WPM is 1,000 units and one unit is 60 milliseconds. The tool uses that exact relationship. A dot at 20 WPM is 60 ms, a dash 180 ms, a letter gap 180 ms and a word gap 420 ms, and the audio you hear is scheduled from those numbers rather than approximated by a timer.</p>
       <p>Because the timing is generated rather than recorded, the same message can be played at 5 WPM for a beginner and at 35 WPM for practice, at any pitch between 350 and 1,000 Hz, without the pitch drifting or the rhythm smearing. That is the advantage of synthesis over an MP3 of somebody else's practice file.</p>
 
       <h2>Braille: six dots, sixty-four patterns</h2>
@@ -247,7 +247,7 @@
       <h2>Learning Morse by ear, not by chart</h2>
       <p>The mistake most beginners make is memorising the chart as dots and dashes and then counting them while listening. Counting does not survive speed: at 20 WPM a letter lasts a fraction of a second, and there is no time to count three dashes. The standard advice is to learn each letter as a rhythm — a sound shape — from the beginning, at a speed fast enough that counting is impossible, and to practise in short sessions.</p>
       <p>That is what the WPM control is for. Start at 12 to 15 WPM with the letters you know, say the letter out loud as soon as you recognise it, and only then check the answer. The quiz in Listen mode does exactly that: it plays one letter and asks you to name it, without showing the dots. Read mode is the other direction, for sending and for reading a printed code.</p>
-      <p>The tap key gives the sending side the same treatment. A short press is a dot, a long press is a dash, with 180 ms as the boundary — roughly the dot length at 15 WPM. Tap a letter, add a letter gap, and the page decodes what you sent. It is a slow way to send a message and a fast way to feel where the rhythm lives.</p>
+      <p>The tap key gives the sending side the same treatment. A short press is a dot, a long press is a dash, with 180 ms as the boundary — about the length of a dash at 20 WPM. Tap a letter, add a letter gap, and the page decodes what you sent. It is a slow way to send a message and a fast way to feel where the rhythm lives.</p>
 
       <h2>Worked example: SOS, and a callsign</h2>
       <p>Type SOS. Morse is <code>... --- ...</code>: nine symbols, no letter gaps inside the group when sent as a distress call. At 18 WPM the unit is 66.7 ms, so the three dots take 200 ms plus gaps, the dashes 600 ms, and the whole signal about two seconds including the trailing gap. The page reports the exact duration, and the Play button sends it at the pitch you chose.</p>
@@ -291,7 +291,7 @@
       </div>
     </section>
 
-<script src="/assets/js/signal-codec.js?v=20261129h"></script>
+<script src="/assets/js/signal-codec.js?v=20261204a"></script>
 <script>
 (function () {
   'use strict';
@@ -531,7 +531,7 @@
     quiz.active = true;
     $('quizAnswer').value = '';
     $('quizAnswer').focus();
-    $('quizResult').textContent = 'Question ' + (quiz.total + 1) + ': name the letter.';
+    $('quizResult').textContent = 'Question ' + Math.min(quiz.total + 1, 10) + ' of 10: name the letter.';
     if ($('quizMode').value === 'read') {
       $('quizPrompt').textContent = S.textToMorse(quiz.letter);
     } else {
@@ -548,7 +548,9 @@
   }
 
   $('quizStart').addEventListener('click', function () {
-    if (!quiz.active) { quiz.correct = 0; quiz.total = 0; }
+    /* A ten-question run: keep the score across questions, reset only when the
+       previous run is finished. */
+    if (quiz.total >= 10) { quiz.correct = 0; quiz.total = 0; }
     newQuestion();
     $('quizScore').textContent = 'Score ' + quiz.correct + ' / ' + quiz.total;
   });
@@ -560,9 +562,11 @@
     quiz.total += 1;
     if (answer === quiz.letter) {
       quiz.correct += 1;
-      $('quizResult').textContent = 'Correct — ' + quiz.letter + ' is ' + S.textToMorse(quiz.letter) + '. Press Start for the next one.';
+      $('quizResult').textContent = 'Correct — ' + quiz.letter + ' is ' + S.textToMorse(quiz.letter) + '. ' +
+        (quiz.total >= 10 ? 'That was the tenth: ' + quiz.correct + ' of 10. Press Start for a new run.' : 'Press Start for the next one.');
     } else {
-      $('quizResult').textContent = 'Not quite. That was ' + quiz.letter + ' — ' + S.textToMorse(quiz.letter) + '. Press Start for the next one.';
+      $('quizResult').textContent = 'Not quite. That was ' + quiz.letter + ' — ' + S.textToMorse(quiz.letter) + '. ' +
+        (quiz.total >= 10 ? 'That was the tenth: ' + quiz.correct + ' of 10. Press Start for a new run.' : 'Press Start for the next one.');
     }
     $('quizScore').textContent = 'Score ' + quiz.correct + ' / ' + quiz.total;
     quiz.active = false;

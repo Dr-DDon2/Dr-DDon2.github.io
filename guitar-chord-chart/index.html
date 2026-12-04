@@ -189,7 +189,7 @@
       <p>The six vertical lines are the strings. The thickest line on the left is the low E string, closest to your chin; the thinnest on the right is the high E, closest to the floor. This is the reverse of most tablature, and it matches the view you get looking down at your own fretting hand.</p>
       <p>Horizontal lines are frets, but they are not the metal. Each line is the fret wire itself, and the space between two lines is the fret you press. A dot in the second space from the top is a finger behind the second fret.</p>
       <p>Above the grid, each string carries a letter or a symbol. An <strong>O</strong> means the string is played open — no finger at all. An <strong>X</strong> means it is not played: let it sit silent, usually by resting a finger lightly on it or by starting the strum below it. Below the grid the tuning is named, string by string, so the diagram is self-contained when it is printed on its own.</p>
-      <p>Numbers inside the dots are the fingers: 1 index, 2 middle, 3 ring, 4 pinky. A capital T, which this tool leaves out by default, means the thumb wrapped over the neck. A barre appears as a rounded bar spanning several strings at one fret, with the finger number centred on it — the standard way to show that one finger is doing the work of several.</p>
+      <p>Numbers inside the dots are the fingers: 1 index, 2 middle, 3 ring, 4 pinky. A capital T, which this tool does not draw, would mean the thumb wrapped over the neck — some players use it for the low root of a barre chord. A barre appears as a rounded bar spanning several strings at one fret, with the finger number centred on it — the standard way to show that one finger is doing the work of several.</p>
 
       <h2>Why an exact diagram beats a screenshot</h2>
       <p>Most chord charts on the internet are bitmap images sized for a web page. They look acceptable on a phone and terrible in a printed handout, and there is no way to move a single dot. A chord often needs one adjustment to suit a hand, a song or a particular guitar: a beginner cannot reach the third fret stretch in a C add 9, a player with small hands wants a simpler F, a teacher wants to show the same chord in a different position up the neck.</p>
@@ -204,7 +204,7 @@
       <h2>Worked example: C, F and B flat</h2>
       <p><strong>C major</strong> is a good first case. The preset puts a finger on the second string at the first fret (index), the fourth string at the second fret (middle), and the fifth string at the third fret (ring). The sixth string is muted with an X, and the first and third strings ring open. The notes are C, E, G, C and E — a root, a third and a fifth twice over, which is why the chord sounds full without any doubling tricks.</p>
       <p><strong>F major</strong> is the chord that stops beginners. The preset shows the full barre form: the index finger lies across all six strings at the first fret, the middle finger takes the third string at the second fret, and the ring and pinky take the fourth and fifth strings at the third fret. In the diagram the barre is one rounded bar rather than six dots, because six dots would suggest six separate fingers and hide the actual difficulty, which is the barre.</p>
-      <p><strong>B flat</strong> is the same shape moved up one fret, with the sixth string muted because the root is on the fifth string. The starting-fret window shifts to show frets one to five, and the diagram adds a "1fr" label so nobody mistakes the nut for a fret. Compare it with the F diagram and the pattern is identical: this is why players learn shapes and move them, and why a diagram generator has to support a starting fret at all.</p>
+      <p><strong>B flat</strong> is the same shape moved up one fret, with the sixth string muted because the root is on the fifth string. The starting-fret window stays on frets one to five, and because the chord starts at the first fret the top line of the grid is drawn as a thick nut rather than a fret wire — which is how you tell an open-position shape from one further up the neck. Compare it with the F diagram and the pattern is identical: this is why players learn shapes and move them, and why a diagram generator has to support a starting fret at all.</p>
 
       <h2>Teaching, printing and sharing</h2>
       <p>A chord diagram is a worksheet component. Teachers build a page of eight chords for a beginner's first week, a church music team charts a song in a key the congregation can sing, a guitar club prints a sheet for a workshop. In all three cases the diagram has to be legible at arm's length on paper, and a screenshot pulled from a phone is not. The SVG download opens in Illustrator, Inkscape or Figma at any size, and the PNG at 2× is already 520 pixels wide, enough for a 5 cm printed diagram at 300 dpi.</p>
@@ -244,7 +244,7 @@
       </div>
     </section>
 
-<script src="/assets/js/guitar-chord.js?v=20261129h"></script>
+<script src="/assets/js/guitar-chord.js?v=20261204a"></script>
 <script>
 (function () {
   'use strict';
@@ -264,7 +264,7 @@
     opt.value = key; opt.textContent = G.TUNINGS[key].label;
     tuningSel.appendChild(opt);
   });
-  for (var f = 1; f <= 12; f++) {
+  for (var f = 1; f <= 21; f++) {
     var o = document.createElement('option');
     o.value = String(f); o.textContent = f === 1 ? '1 (open position)' : f + 'fr';
     startSel.appendChild(o);
