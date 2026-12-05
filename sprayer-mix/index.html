@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-6474421720659911">
 <title>Sprayer Tank Mix Calculator — Herbicide &amp; 2,4-D Ounces per Gallon</title>
-<meta name="description" content="Free sprayer mix calculator: turn a label rate in oz per acre, oz per 1,000 sq ft, oz per gallon or 1:X into ounces per tank, water to add, area per tank and tanks needed for the job.">
+<meta name="description" content="Turn a label rate — oz per acre, per 1,000 sq ft, per gallon or 1:X — into ounces per tank, water to add, area per tank and tanks for the job.">
 <link rel="canonical" href="https://dr-ddon2.github.io/sprayer-mix/">
 <meta name="theme-color" content="#4f46e5">
 <meta property="og:type" content="article">
@@ -415,6 +415,7 @@ ml per litre   1 ml/L = 0.128 fl oz/gal
       $('sprayError').textContent = r.error;
       $('sprayHero').textContent = '—';
       $('spraySub').textContent = r.error;
+      ['kvPerGal', 'kvWater', 'kvCoverage', 'kvTanks'].forEach(function (id) { $(id).textContent = '—'; });
       $('tankTable').querySelector('tbody').innerHTML = '';
       $('sprayNotes').textContent = '';
       $('sprayJobNote').textContent = '';

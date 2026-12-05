@@ -164,6 +164,18 @@ for t in TOOLS:
 from html import unescape  # noqa: E402  (kept next to the block that uses it)
 import json  # noqa: E402
 
+# every page's meta description fits the ~160 characters a Google result shows
+for page in sorted(ROOT.glob("*/index.html")) + [ROOT / "index.html"]:
+    rel = page.relative_to(ROOT).as_posix()
+    m = re.search(r'<meta name="description" content="([^"]*)"', page.read_text(encoding="utf-8"))
+    if not m:
+        continue
+    n = len(unescape(m.group(1)))
+    if n > 160:
+        fail.append(f"{rel}: meta description is {n} characters; Google cuts it near 160")
+    elif n < 70:
+        fail.append(f"{rel}: meta description is only {n} characters")
+
 
 def visible_faq(page_html):
     """The FAQ a visitor can actually open: <details class="faq"> question and answer text."""

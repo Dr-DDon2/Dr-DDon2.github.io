@@ -161,9 +161,22 @@
     var offcutFt = boardFeet - linearFtWithWaste;
 
     var joistCount = joistSpacingIn > 0 ? Math.ceil(lengthFt * 12 / joistSpacingIn) + 1 : 0;
-    var screwsPerBoard = joistCount * 2;
-    var screwsExact = boards * screwsPerBoard;
+
+    /* Fasteners follow the rows, not the stock boards: every row crosses each
+       joist once and takes two screws there, while an offcut only touches the
+       joists its own length covers. Counting boards instead of rows inflates a
+       16 x 12 ft deck by about 40 percent. A row longer than one stock board
+       gets a butt joint per extra piece, and each joint end is screwed off too. */
+    var piecesPerRow = Math.max(1, Math.ceil(lengthFt / boardLengthFt - 1e-9));
+    var buttJoints = (piecesPerRow - 1) * rows;
+    var screwsPerRow = joistCount * 2;
+    var screwsAtJoists = rows * screwsPerRow;
+    var screwsAtJoints = buttJoints * 2;
+    var screwsExact = screwsAtJoists + screwsAtJoints;
     var screws = Math.ceil(screwsExact * 1.05);
+    /* True when the first joint lands on a joist, so no extra blocking is needed. */
+    var jointOnJoist = joistSpacingIn > 0 &&
+      Math.abs((boardLengthFt * 12 / joistSpacingIn) - Math.round(boardLengthFt * 12 / joistSpacingIn)) < 1e-9;
 
     var cost = pricePerBoard > 0 ? boards * pricePerBoard : 0;
 
@@ -184,7 +197,12 @@
       offcutFt: offcutFt,
       joistSpacingIn: joistSpacingIn,
       joistCount: joistCount,
-      screwsPerBoard: screwsPerBoard,
+      piecesPerRow: piecesPerRow,
+      buttJoints: buttJoints,
+      jointOnJoist: jointOnJoist,
+      screwsPerRow: screwsPerRow,
+      screwsAtJoists: screwsAtJoists,
+      screwsAtJoints: screwsAtJoints,
       screwsExact: screwsExact,
       screws: screws,
       pricePerBoard: pricePerBoard,

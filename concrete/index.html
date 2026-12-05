@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-6474421720659911">
 <title>Concrete Slab Cubic Yard &amp; Bag Calculator (40/60/80 lb)</title>
-<meta name="description" content="Free concrete calculator: enter slab length, width and thickness to get cubic yards, cubic feet, cubic metres, the number of 40, 60 or 80 lb bags and an estimated cost. Includes the formulas and worked examples.">
+<meta name="description" content="Concrete calculator: slab length, width and thickness into cubic yards, cubic feet, cubic metres and 40, 60 or 80 lb bags, with cost and worked examples.">
 <link rel="canonical" href="https://dr-ddon2.github.io/concrete/">
 <meta name="theme-color" content="#4f46e5">
 <meta property="og:type" content="article">
@@ -435,6 +435,20 @@ bags              = ⌈ (volume + waste) ÷ bag yield ⌉</div>
     if (r.error) {
       $('errorNote').hidden = false;
       $('errorNote').textContent = r.error;
+      $('bagHero').textContent = '—';
+      $('bagSub').textContent = r.error;
+      ['kvYd', 'kvM3', 'kvFt3', 'kvWeight', 'rowNet', 'rowWaste', 'rowBags', 'rowCost'].forEach(function (id) {
+        $(id).textContent = '—';
+      });
+      $('barNet').style.width = '0%';
+      $('barNet').textContent = '';
+      $('barWaste').style.width = '100%';
+      $('barWaste').textContent = '';
+      document.querySelectorAll('#bagTable tbody tr').forEach(function (tr) {
+        tr.classList.remove('is-active');
+        for (var c = 1; c < tr.children.length; c++) tr.children[c].textContent = '—';
+      });
+      $('readyMixNote').textContent = '';
       return;
     }
     $('errorNote').hidden = true;

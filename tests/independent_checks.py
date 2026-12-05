@@ -227,7 +227,10 @@ rows = math.ceil(144 / 5.625)
 eq("deck rows", d["rows"], rows)
 eq("deck boards", d["boards"], math.ceil(rows * 16 * 1.05 / 12))
 eq("deck joists", d["joistCount"], math.ceil(16 * 12 / 16) + 1)
-eq("deck screws", d["screws"], math.ceil(d["boards"] * d["joistCount"] * 2 * 1.05))
+pieces = math.ceil(16 / 12)
+eq("deck butt joints", d["buttJoints"], (pieces - 1) * rows)
+eq("deck screws", d["screws"], math.ceil((rows * d["joistCount"] * 2 + d["buttJoints"] * 2) * 1.05))
+eq("deck screw count ignores stock boards", d["screws"], 765)
 near("deck cost", d["cost"], d["boards"] * 18, 1e-9)
 
 # ---------------------------------------------------------------- 6 cobra

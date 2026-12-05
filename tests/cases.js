@@ -370,7 +370,11 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
   eq('D1 boards needed', d1.boards, 37);
   near('D1 offcut', d1.offcutFt, 7.2, 0.0001);
   eq('D1 joists', d1.joistCount, 13);
-  eq('D1 screws', d1.screws, 1011);
+  eq('D1 pieces per row', d1.piecesPerRow, 2);
+  eq('D1 butt joints', d1.buttJoints, 26);
+  ok('D1 joint lands on a joist', d1.jointOnJoist === true, 'expected true');
+  eq('D1 screws at joists', d1.screwsAtJoists, 676);
+  eq('D1 screws', d1.screws, 765);
   near('D1 board cost', d1.cost, 666, 0.0001);
   near('D1 deck area', d1.deckAreaFt2, 192, 0.0001);
 
@@ -381,8 +385,25 @@ function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Batt
   eq('D2 rows with 3.5 in boards', d2.rows, 27);
   eq('D2 boards at 8 ft', d2.boards, 34);
   eq('D2 joists at 12 in spacing', d2.joistCount, 11);
-  eq('D2 screws', d2.screws, 786);
+  eq('D2 butt joints', d2.buttJoints, 27);
+  eq('D2 screws', d2.screws, 681);
   eq('D2 no price means no cost', d2.cost, 0);
+
+  var d4 = Gravel.computeDeck({
+    length: 16, width: 12, boardWidth: 5.5, gapIn: 0.125, wastePct: 5,
+    boardLengthFt: 16, joistSpacingIn: 16
+  });
+  eq('D4 one piece per row with 16 ft stock', d4.piecesPerRow, 1);
+  eq('D4 no butt joints', d4.buttJoints, 0);
+  eq('D4 screws', d4.screws, 710);
+
+  var d5 = Gravel.computeDeck({
+    length: 16, width: 12, boardWidth: 5.5, gapIn: 0.125, wastePct: 5,
+    boardLengthFt: 10, joistSpacingIn: 16
+  });
+  eq('D5 two pieces per row with 10 ft stock', d5.piecesPerRow, 2);
+  eq('D5 butt joints', d5.buttJoints, 26);
+  eq('D5 joint off the joist layout needs blocking', d5.jointOnJoist, false);
 
   var d3 = Gravel.computeDeck({ length: 10, width: 0, boardWidth: 5.5 });
   ok('D3 zero width rejected', !!d3.error);

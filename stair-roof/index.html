@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-6474421720659911">
 <title>Stair Stringer &amp; Roof Pitch Calculator (Riser, Tread, IRC Check)</title>
-<meta name="description" content="Free stair calculator: turn a total rise into riser height, tread depth, total run, stringer length and angle, checked against IRC R311.7 limits. The same page converts roof pitch (X:12) into degrees, slope percent and common and hip-valley rafter lengths.">
+<meta name="description" content="Stair rise into riser height, tread depth, run, stringer length and angle, checked against IRC R311.7 — plus roof pitch as degrees and rafter lengths.">
 <link rel="canonical" href="https://dr-ddon2.github.io/stair-roof/">
 <meta name="theme-color" content="#4f46e5">
 <meta property="og:type" content="article">
@@ -460,6 +460,12 @@ stock length  = stringer + 12 in  (plumb cuts at both ends)</div>
       $('riserHero').textContent = '—';
       $('riserSub').textContent = r.error;
       $('codeBadges').textContent = '';
+      ['kvRiser', 'kvTread', 'kvRun', 'kvStringer', 'rowRisers', 'rowTreads', 'rowRun', 'rowDiag', 'rowStock', 'rowAngle',
+        'tcRiser', 'tsRiser', 'tcTread', 'tsTread', 'tcWidth', 'tsWidth', 'tcNosing', 'tsNosing'].forEach(function (id) {
+        $(id).textContent = '—';
+        $(id).className = '';
+      });
+      $('stairNote').textContent = '';
       return;
     }
     $('stairError').hidden = true;
@@ -509,6 +515,10 @@ stock length  = stringer + 12 in  (plumb cuts at both ends)</div>
       $('roofError').hidden = false;
       $('roofError').textContent = r.error;
       $('angleHero').textContent = '—';
+      $('angleSub').textContent = r.error;
+      ['kvRise', 'kvCommon', 'kvHip', 'kvAngle', 'rowCommonMult', 'rowHipMult', 'rowRafterRun', 'rowCommonLen', 'rowHipLen', 'rowTotalRise'].forEach(function (id) {
+        $(id).textContent = '—';
+      });
       return;
     }
     $('roofError').hidden = true;

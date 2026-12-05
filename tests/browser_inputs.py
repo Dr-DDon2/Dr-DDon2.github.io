@@ -129,6 +129,34 @@ def main():
             fails.append('morse: .---. -...- does not decode to J =: ' + pg.locator('#morseDecoded').inner_text().strip())
         if errors:
             fails.append('morse regression: ' + '; '.join(errors))
+        # Empty inputs must clear the old answer, not leave the last result standing
+        # beside an error message, on the construction tools.
+        errors.clear()
+        pg.goto(f'http://127.0.0.1:{port}/concrete/', wait_until='load'); pg.wait_for_timeout(150)
+        pg.locator('#length').fill(''); pg.wait_for_timeout(120)
+        if pg.locator('#bagHero').inner_text().strip() != '—' or pg.locator('#kvWeight').inner_text().strip() != '—':
+            fails.append('concrete: stale output after an empty length (' + pg.locator('#bagHero').inner_text().strip() + ')')
+        pg.locator('#length').fill('10'); pg.wait_for_timeout(120)
+        if pg.locator('#bagHero').inner_text().strip() != '62 bags':
+            fails.append('concrete: 10 x 10 ft at 4 in should be 62 bags')
+        # Deck screws follow the rows and the butt joints, not the stock boards:
+        # 26 rows x 13 joists x 2 + 26 joints x 2, plus 5% spare = 765.
+        pg.goto(f'http://127.0.0.1:{port}/gravel-mulch/', wait_until='load'); pg.wait_for_timeout(150)
+        pg.evaluate("""() => { const r = document.querySelector('input[name=mode][value=deck]'); r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); }""")
+        pg.wait_for_timeout(150)
+        if pg.locator('#kvScrews').inner_text().strip() != '765':
+            fails.append('gravel: deck screws should be 765, got ' + pg.locator('#kvScrews').inner_text().strip())
+        if pg.locator('#rowJoints').inner_text().strip() != '26 joints':
+            fails.append('gravel: deck should list 26 butt joints, got ' + pg.locator('#rowJoints').inner_text().strip())
+        pg.locator('#deckLength').fill(''); pg.wait_for_timeout(120)
+        if pg.locator('#deckHero').inner_text().strip() != '—':
+            fails.append('gravel: stale deck output after an empty length')
+        pg.goto(f'http://127.0.0.1:{port}/stair-roof/', wait_until='load'); pg.wait_for_timeout(150)
+        pg.locator('#rise').fill(''); pg.wait_for_timeout(120)
+        if pg.locator('#riserHero').inner_text().strip() != '—' or pg.locator('#kvRiser').inner_text().strip() != '—':
+            fails.append('stair: stale output after an empty rise')
+        if errors:
+            fails.append('construction regression: ' + '; '.join(errors))
         b.close()
     httpd.shutdown()
     for r in rows: print(f'{r[0]:22} inputs={r[1]:2}  {r[2]}  {r[3]}')

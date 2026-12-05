@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-6474421720659911">
 <title>Gravel, Mulch &amp; Topsoil Calculator (Yards, Tons, Bags) + Deck Board Estimator</title>
-<meta name="description" content="Free gravel, mulch and topsoil calculator: area and depth to cubic yards, cubic feet, tons for seven materials and 2 cu ft bags, with a cost estimate. Includes a deck board, joist and screw takeoff.">
+<meta name="description" content="Gravel, mulch and topsoil: area and depth into cubic yards, cubic feet and tons for seven materials, with cost — plus a deck board, joist and screw takeoff.">
 <link rel="canonical" href="https://dr-ddon2.github.io/gravel-mulch/">
 <meta name="theme-color" content="#4f46e5">
 <meta property="og:type" content="article">
@@ -25,7 +25,7 @@
 {"@type":"Question","name":"Do I need a weed barrier under gravel?","acceptedAnswer":{"@type":"Answer","text":"For a path or a decorative bed, yes: a woven landscape fabric keeps soil from pumping up into the stone and cuts the weeding to almost nothing. Skip the thin black plastic, which tears and traps water. For a driveway base, geotextile under the stone helps separate the subgrade from the aggregate and is worth the cost on soft ground."}},
 {"@type":"Question","name":"Can I put new mulch over old mulch?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to a point. Rake the old layer to break the crust, pull it back from stems and the foundation, then add 1 to 2 inches. Once the total depth passes about 4 inches, remove some of the old material instead of piling more on — deep mulch holds moisture against stems and can starve roots of oxygen."}},
 {"@type":"Question","name":"Why is my deck board count higher than the deck area suggests?","acceptedAnswer":{"@type":"Answer","text":"Because boards are counted in rows, not square feet. The gap, the board width and the rounding up to whole rows all add material, and so does the waste allowance. A 192 ft² deck needs 37 twelve-foot boards, which is 444 linear feet of decking — about 2.3 linear feet per square foot of deck, since the gaps are not deck."}},
-{"@type":"Question","name":"How many screws per square foot of decking?","acceptedAnswer":{"@type":"Answer","text":"Roughly five or six for face-screwed boards at 16 inch joist spacing, which is what the 1,011 screws on the 192 ft² example works out to. Buy a box or two extra: dropped screws, stripped heads and a driver bit that rounds off will eat the spare faster than you expect."}}]}
+{"@type":"Question","name":"How many screws per square foot of decking?","acceptedAnswer":{"@type":"Answer","text":"About four for face-screwed 5-1/2 in boards at 16 inch joist spacing, which is what the 765 screws on the 192 ft² example works out to. Count two screws at every joist crossing and two more where a board end lands on a joist, then add 5 percent. Buy a box or two extra: dropped screws, stripped heads and a driver bit that rounds off will eat the spare faster than you expect."}}]}
 </script>
 </head>
 <body>
@@ -330,7 +330,7 @@
             <div class="kpi"><div class="k-label">Board rows</div><div class="k-value" id="kvRows">26</div></div>
             <div class="kpi"><div class="k-label">Linear feet</div><div class="k-value" id="kvLinear">436.8</div></div>
             <div class="kpi"><div class="k-label">Joists (16 in o.c.)</div><div class="k-value" id="kvJoists">13</div></div>
-            <div class="kpi"><div class="k-label">Screws</div><div class="k-value" id="kvScrews">1,011</div></div>
+            <div class="kpi"><div class="k-label">Screws</div><div class="k-value" id="kvScrews">765</div></div>
           </div>
 
           <div style="margin-top:18px">
@@ -339,6 +339,7 @@
               <div class="breakdown-row"><span>Coverage per row (board + gap)</span><span class="v" id="rowPitch">5.625 in</span></div>
               <div class="breakdown-row"><span>Linear feet with waste</span><span class="v" id="rowLinear">436.8 ft</span></div>
               <div class="breakdown-row"><span>Offcut left over</span><span class="v" id="rowOffcut">7.2 ft</span></div>
+              <div class="breakdown-row"><span>Butt joints where board ends meet</span><span class="v" id="rowJoints">26</span></div>
               <div class="breakdown-row total"><span>Board cost</span><span class="v" id="rowDeckCost">$666.00</span></div>
             </div>
           </div>
@@ -404,13 +405,14 @@ tons              = volume (yd³) × density (ton/yd³)
       <div class="example">
         <div class="ex-head">5.5 inch boards, 1/8 inch gap, 12 ft stock</div>
         <p>Each board plus its gap covers 5.625 inches of deck width. A 12 ft wide deck is 144 inches, so 144 ÷ 5.625 = 25.6, which rounds up to <strong>26 rows</strong>. Each row runs the 16 ft length, so the surface needs 26 × 16 = 416 linear feet. Add 5 percent for cuts and defects: 436.8 ft. Buying 12 ft boards, 436.8 ÷ 12 = 36.4, so <strong>37 boards</strong>, with 7.2 ft of offcut left over.</p>
-        <p>Joists at 16 inches on centre across a 16 ft span: 192 ÷ 16 = 12 spaces, plus one for the end joist, so 13 joists. Two screws at every crossing is 37 × 13 × 2 = 962 screws, and with a 5 percent spare, <strong>1,011 screws</strong>. At $18 a board the decking is $666 before fasteners, joists, hangers and the beer you will owe your helper.</p>
+        <p>Joists at 16 inches on centre across a 16 ft span: 192 ÷ 16 = 12 spaces, plus one for the end joist, so 13 joists. Two screws at every joist crossing is 26 × 13 × 2 = 676 screws. Each row also needs a butt joint, because a 12 ft board cannot span 16 ft: 26 joints, two screws at each joint end, so 728 screws before the 5 percent spare — <strong>765 screws</strong>. Buying 16 ft boards instead removes the joints and brings it to 710. At $18 a board the decking is $666 before fasteners, joists, hangers and the beer you will owe your helper.</p>
       </div>
 
       <h2>How the deck takeoff works</h2>
       <p>The row count is the part people get wrong. Boards are laid parallel to the deck’s length, so the number of rows depends on the width, not the area. Divide the width in inches by the board width plus the gap, then round up: you cannot lay 25.6 rows, and the last row is usually ripped narrower to fit against the house or the rim joist.</p>
       <p>Waste matters more than it looks. A 5 percent allowance covers the inevitable short cut at the far end, a board with a bad crown, and the two or three that get dropped. Diagonal layouts, picture frames, stairs, and decks with more than four corners push waste to 10 or 15 percent. If you are buying 16 ft boards for a 16 ft deck, remember that the actual board may be a fraction short of nominal, so allow for that gap at the rim.</p>
-      <p>Joist count uses the same idea in the other direction: the joists run across the width at a fixed spacing, and the count is the length in inches divided by the spacing, plus one for the end. Screw counts assume two fasteners per board per joist, which is the standard for a face-screwed deck. Hidden fastener systems use a clip at every joist instead and often work out at one clip per board per joist plus a starter clip per row, so the number of fasteners is roughly the same but the price is not.</p>
+      <p>Joist count uses the same idea in the other direction: the joists run across the width at a fixed spacing, and the count is the length in inches divided by the spacing, plus one for the end. Screw counts assume two fasteners per row per joist crossing, plus two where a board end lands on a joist. Hidden fastener systems use a clip at every joist instead and often work out at one clip per board per joist plus a starter clip per row, so the number of fasteners is roughly the same but the price is not.</p>
+      <p>Stock length decides where the boards join, and the join is the part of a deck that fails first. A 16 ft deck laid with 12 ft boards has a butt joint in every row, so 26 joints on the example above. Each one has to sit over a joist, or over blocking nailed between two joists: a joint hanging in the span between joists is a springboard, and it is where the board ends lift and split. The takeoff here counts one joint per row for every piece past the first and adds the screws those ends need. Buying 16 ft boards removes the joints altogether, at a higher price per board and a board that is awkward to carry alone.</p>
 
       <h2>Bags, bulk or a truckload?</h2>
       <p>Bagged material wins for small jobs and for anything you have to carry through a gate or up stairs. It loses badly on price per cubic foot once you pass about 10 cubic feet: a pallet of 65 two-cubic-foot bags is only 4.8 cubic yards, and the per-yard price is usually two to three times the bulk price. Bulk delivery wins whenever the truck can reach the spot, but check the minimum order, the delivery fee and whether the driver can dump exactly where you want it — a pile in the street is a wheelbarrow problem you did not budget for.</p>
@@ -433,7 +435,7 @@ tons              = volume (yd³) × density (ton/yd³)
         <div class="faq-body"><p>Because boards are counted in rows, not square feet. The gap, the board width and the rounding up to whole rows all add material, and so does the waste allowance. A 192 ft² deck needs 37 twelve-foot boards, which is 444 linear feet of decking — about 2.3 linear feet per square foot of deck, since the gaps are not deck.</p></div>
       </details>
       <details class="faq"><summary>How many screws per square foot of decking?</summary>
-        <div class="faq-body"><p>Roughly five or six for face-screwed boards at 16 inch joist spacing, which is what the 1,011 screws on the 192 ft² example works out to. Buy a box or two extra: dropped screws, stripped heads and a driver bit that rounds off will eat the spare faster than you expect.</p></div>
+        <div class="faq-body"><p>About four for face-screwed 5-1/2 in boards at 16 inch joist spacing, which is what the 765 screws on the 192 ft² example works out to. Count two screws at every joist crossing and two more where a board end lands on a joist, then add 5 percent. Buy a box or two extra: dropped screws, stripped heads and a driver bit that rounds off will eat the spare faster than you expect.</p></div>
       </details>
 
       <h2>Before you order</h2>
@@ -497,7 +499,7 @@ tons              = volume (yd³) × density (ton/yd³)
   </div>
 </footer>
 
-<script src="/assets/js/calc-gravel.js?v=20261129h"></script>
+<script src="/assets/js/calc-gravel.js?v=20261206a"></script>
 <script>
 (function () {
   'use strict';
@@ -548,6 +550,17 @@ tons              = volume (yd³) × density (ton/yd³)
     if (r.error) {
       $('bulkError').hidden = false;
       $('bulkError').textContent = r.error;
+      $('bulkHero').textContent = '—';
+      $('bulkSub').textContent = r.error;
+      ['kvFt3', 'kvTons', 'kvBags', 'kvCost', 'rowNet', 'rowWaste', 'rowM3', 'rowCost'].forEach(function (id) {
+        $(id).textContent = '—';
+      });
+      $('barNet').style.width = '0%';
+      $('barNet').textContent = '';
+      $('barWaste').style.width = '100%';
+      $('barWaste').textContent = '';
+      $('materialTable').querySelector('tbody').innerHTML = '';
+      $('coverNote').textContent = '';
       return;
     }
     $('bulkError').hidden = true;
@@ -604,6 +617,13 @@ tons              = volume (yd³) × density (ton/yd³)
     if (r.error) {
       $('deckError').hidden = false;
       $('deckError').textContent = r.error;
+      $('deckHero').textContent = '—';
+      $('deckSub').textContent = r.error;
+      ['kvRows', 'kvLinear', 'kvJoists', 'kvScrews', 'rowArea', 'rowPitch', 'rowLinear', 'rowOffcut', 'rowJoints', 'rowDeckCost'].forEach(function (id) {
+        $(id).textContent = '—';
+      });
+      $('stockTable').querySelector('tbody').innerHTML = '';
+      $('deckNote').textContent = '';
       return;
     }
     $('deckError').hidden = true;
@@ -620,6 +640,7 @@ tons              = volume (yd³) × density (ton/yd³)
     $('rowPitch').textContent = fmt(r.pitchIn, 3) + ' in';
     $('rowLinear').textContent = fmt(r.linearFtWithWaste, 1) + ' ft';
     $('rowOffcut').textContent = fmt(r.offcutFt, 1) + ' ft';
+    $('rowJoints').textContent = fmt(r.buttJoints, 0) + (r.buttJoints === 1 ? ' joint' : ' joints');
     $('rowDeckCost').textContent = r.pricePerBoard > 0 ? money(r.cost) : 'add a price';
 
     var body = $('stockTable').querySelector('tbody');
@@ -633,9 +654,21 @@ tons              = volume (yd³) × density (ton/yd³)
       body.appendChild(tr);
     });
 
-    $('deckNote').innerHTML = '<strong>Fasteners:</strong> two screws per board per joist at ' + fmt(r.joistSpacingIn, 0) +
-      ' in spacing, plus a 5% spare. The rows assume boards run along the ' + fmt(r.lengthFt, 0) +
-      ' ft length with a ' + fmt(r.gapIn, 3) + ' in gap; a diagonal or picture-frame layout needs 10 to 15% waste instead of ' + fmt(r.wastePct, 0) + '%.';
+    var seamNote = '';
+    var lenTxt = (Math.abs(r.lengthFt - Math.round(r.lengthFt)) < 0.05) ? fmt(r.lengthFt, 0) : fmt(r.lengthFt, 1);
+    if (r.buttJoints > 0) {
+      seamNote = ' Stock: a ' + lenTxt + ' ft row from ' + fmt(r.boardLengthFt, 0) + ' ft boards needs ' +
+        (r.piecesPerRow === 2 ? 'one butt joint' : fmt(r.piecesPerRow - 1, 0) + ' butt joints') + ' per row, ' +
+        fmt(r.buttJoints, 0) + ' in all. Put every joint over a joist' +
+        (r.jointOnJoist ? ' — the ' + fmt(r.joistSpacingIn, 0) + ' in layout already gives you one there' :
+          ', or nail blocking under it first') + '. Longer boards remove the joints but cost more and are harder to carry.';
+    }
+    $('deckNote').innerHTML = '<strong>Fasteners:</strong> two screws at every joist crossing (' + fmt(r.rows, 0) +
+      ' rows × ' + fmt(r.joistCount, 0) + ' joists = ' + fmt(r.screwsAtJoists, 0) + ')' + (r.buttJoints > 0 ?
+        ', plus two at each of the ' + fmt(r.buttJoints, 0) + ' butt joints' : '') +
+      ', with a 5% spare: ' + fmt(r.screws, 0) + ' screws. The rows run along the ' + lenTxt +
+      ' ft length with a ' + fmt(r.gapIn, 3) + ' in gap; a diagonal or picture-frame layout needs 10 to 15% waste instead of ' +
+      fmt(r.wastePct, 0) + '%.' + seamNote;
   }
 
   /* keep the physical size when a unit changes */
