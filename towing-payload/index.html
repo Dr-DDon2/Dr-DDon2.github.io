@@ -438,8 +438,17 @@ largest trailer  = min(max towing,
       $('towError').hidden = false;
       $('towError').textContent = r.error;
       $('towHero').textContent = '—';
+      $('towHero').style.color = '';
       $('towSub').textContent = r.error;
       $('barsBox').innerHTML = '';
+      ['kvPayload', 'kvTow', 'kvTongue', 'kvTonguePct',
+        'rowPeople', 'rowCargo', 'rowTongue', 'rowHDW', 'rowPayloadCap', 'rowUsed', 'rowLeft'].forEach(function (id) {
+        $(id).textContent = '—';
+      });
+      ['kpiPayload', 'kpiTow', 'kpiTongue', 'kpiTonguePct'].forEach(function (id) { $(id).className = 'kpi'; });
+      $('towReasons').innerHTML = '<strong>Findings:</strong> —';
+      $('towNotes').textContent = '';
+      $('maxTrailerNote').innerHTML = '<strong>Largest trailer this setup can take:</strong> —';
       return;
     }
     $('towError').hidden = true;

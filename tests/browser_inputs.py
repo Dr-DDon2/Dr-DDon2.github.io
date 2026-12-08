@@ -157,6 +157,61 @@ def main():
             fails.append('stair: stale output after an empty rise')
         if errors:
             fails.append('construction regression: ' + '; '.join(errors))
+        # An invalid input must clear every KPI, row and note — including the
+        # detail rows that sit under the hero — on the power, vehicle and water
+        # tools, not leave the previous run's numbers beside the error.
+        errors.clear()
+        pg.goto(f'http://127.0.0.1:{port}/battery-runtime/', wait_until='load'); pg.wait_for_timeout(150)
+        if pg.locator('#rtHero').inner_text().strip() != '48 h 36 min':
+            fails.append('battery: default 20 W on 12 V 100 Ah LiFePO4 should run 48 h 36 min, got ' +
+                         pg.locator('#rtHero').inner_text().strip())
+        pg.locator('#capacity').fill(''); pg.wait_for_timeout(120)
+        for k in ('rtHero', 'kvUsableWh', 'kvUsableAh', 'kvAmps', 'kvDays', 'rowNominal', 'rowDod',
+                  'rowEff', 'rowPeukert', 'rowRuntime'):
+            if pg.locator('#' + k).inner_text().strip() != '—':
+                fails.append('battery: stale output after an empty capacity: ' + k)
+        if '—' not in pg.locator('#sizingNote').inner_text() or '—' not in pg.locator('#cycleNote').inner_text():
+            fails.append('battery: sizing and cycle notes not cleared on error')
+        pg.goto(f'http://127.0.0.1:{port}/generator-watts/', wait_until='load'); pg.wait_for_timeout(150)
+        pg.evaluate("""() => { document.querySelectorAll('#genPresets input[type=checkbox]').forEach(c => { if (c.checked) { c.checked = false; c.dispatchEvent(new Event('change', {bubbles: true})); } }); }""")
+        pg.wait_for_timeout(150)
+        for k in ('genHero', 'kvRun', 'kvSurge', 'kvPeak', 'kvCircuits', 'rowRun', 'rowExtra',
+                  'rowModeLabel', 'rowSurge', 'rowMargin', 'rowSurgeMargin', 'rowRec'):
+            if pg.locator('#' + k).inner_text().strip() != '—':
+                fails.append('generator: stale output with no appliances ticked: ' + k)
+        if pg.locator('#outletNote').inner_text().strip() != 'Connection: —':
+            fails.append('generator: outlet note not cleared with no appliances')
+        pg.locator('#genPresets input[data-id=fridge]').click(); pg.wait_for_timeout(150)
+        if pg.locator('#rowRun').inner_text().strip() != '150 W':
+            fails.append('generator: fridge alone should total 150 W, got ' + pg.locator('#rowRun').inner_text().strip())
+        pg.goto(f'http://127.0.0.1:{port}/towing-payload/', wait_until='load'); pg.wait_for_timeout(150)
+        if pg.locator('#kvPayload').inner_text().strip() != '180 lb':
+            fails.append('towing: default example should leave 180 lb of payload, got ' +
+                         pg.locator('#kvPayload').inner_text().strip())
+        pg.locator('#payloadCapacity').fill(''); pg.wait_for_timeout(120)
+        for k in ('towHero', 'kvPayload', 'kvTow', 'kvTongue', 'kvTonguePct', 'rowPeople', 'rowCargo',
+                  'rowTongue', 'rowHDW', 'rowPayloadCap', 'rowUsed', 'rowLeft'):
+            if pg.locator('#' + k).inner_text().strip() != '—':
+                fails.append('towing: stale output after an empty payload: ' + k)
+        if pg.locator('#maxTrailerNote').inner_text().strip() != 'Largest trailer this setup can take: —':
+            fails.append('towing: largest-trailer note not cleared on error')
+        pg.locator('#payloadCapacity').fill('1600'); pg.wait_for_timeout(120)
+        if pg.locator('#kvPayload').inner_text().strip() != '180 lb' or 'bad' in pg.locator('#kpiPayload').get_attribute('class'):
+            fails.append('towing: valid payload did not restore the result')
+        pg.goto(f'http://127.0.0.1:{port}/aquarium-stocking/', wait_until='load'); pg.wait_for_timeout(150)
+        pg.evaluate("""() => document.querySelector('input[name=tankMode][value=dims]').click()""")
+        pg.wait_for_timeout(120)
+        pg.locator('#dimL').fill(''); pg.wait_for_timeout(120)
+        for k in ('aqHero', 'kvGal', 'kvSurface', 'kvTurnover', 'kvReqGph'):
+            if pg.locator('#' + k).inner_text().strip() != '—':
+                fails.append('aquarium: stale output after an empty length: ' + k)
+        if '—' not in pg.locator('#stockNote').inner_text() or '—' not in pg.locator('#waterNote').inner_text():
+            fails.append('aquarium: stocking and water-change notes not cleared on error')
+        pg.locator('#dimL').fill('30'); pg.wait_for_timeout(120)
+        if pg.locator('#kvGal').inner_text().strip() != '18.7 gal':
+            fails.append('aquarium: 30 x 12 x 12 in should be 18.7 gal, got ' + pg.locator('#kvGal').inner_text().strip())
+        if errors:
+            fails.append('power/vehicle/aquarium regression: ' + '; '.join(errors))
         b.close()
     httpd.shutdown()
     for r in rows: print(f'{r[0]:22} inputs={r[1]:2}  {r[2]}  {r[3]}')

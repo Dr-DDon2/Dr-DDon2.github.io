@@ -683,6 +683,22 @@ near("dc 5 A 25 ft drop percent", dc2["dropPct"], 5 * 12.9 * 50 / 10380 / 12 * 1
 # A 400 W array at 12 V nominal: 1 percent instead of 3 percent saves 8 W, 40 Wh/day.
 near("dc 400 W array 1% area", run("DcWire.compute({voltage:12,loadMode:'watts',watts:400,powerFactor:1,length:8,lengthUnit:'ft',conductor:'cu',maxDropPct:1})")["cmRequired"], 12.9 * (400 / 12) * 16 / 0.12, 1e-6)
 near("dc 400 W array 3% area", run("DcWire.compute({voltage:12,loadMode:'watts',watts:400,powerFactor:1,length:8,lengthUnit:'ft',conductor:'cu',maxDropPct:3})")["cmRequired"], 12.9 * (400 / 12) * 16 / 0.36, 1e-6)
+# The prose says 12 V 10 A over 30 ft wants 6 AWG, not 8, and that doubling the
+# voltage quarters the circular mils (current halves and the allowed drop doubles).
+dc3 = run("DcWire.compute({voltage:12,loadMode:'amps',current:10,length:30,lengthUnit:'ft',conductor:'cu',maxDropPct:3})")
+eq("dc 12 V 10 A 30 ft is 6 AWG", dc3["awg"], "6")
+near("dc 12 V 10 A 30 ft area", dc3["cmRequired"], 12.9 * 10 * 60 / 0.36, 1e-6)
+dc4 = run("DcWire.compute({voltage:12,loadMode:'watts',watts:480,powerFactor:1,length:10,lengthUnit:'ft',conductor:'cu',maxDropPct:3})")
+dc5 = run("DcWire.compute({voltage:24,loadMode:'watts',watts:480,powerFactor:1,length:10,lengthUnit:'ft',conductor:'cu',maxDropPct:3})")
+eq("dc 12 V 480 W 10 ft is 4 AWG", dc4["awg"], "4")
+eq("dc 24 V 480 W 10 ft is 10 AWG", dc5["awg"], "10")
+near("dc doubling the voltage quarters the area", dc5["cmRequired"], dc4["cmRequired"] / 4, 1e-6)
+# Aquarium: one 6 inch angelfish consumes about eight neon tetras of the
+# slim-fish allowance, and 15 harlequin rasboras fill a 30 inch capacity.
+aqAngel = run("Aquarium.compute({tankMode:'volume',gallons:55,filterGph:300,species:[{id:'angel',qty:1}]})")["demand"]
+near("aq one angelfish equals about eight neon tetras", aqAngel, 8 * 1.5, 0.3)
+aqHarl = run("Aquarium.compute({tankMode:'volume',gallons:20,filterGph:100,species:[{id:'harlequin',qty:15}]})")
+near("aq 15 harlequin rasboras are 30 inches", aqHarl["inches"], 30, 1e-9)
 
 # ---------------------------------------------------------------- boundary sweep
 # No compute may return NaN or Infinity for ordinary zero / negative / huge

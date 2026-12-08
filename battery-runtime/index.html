@@ -396,7 +396,13 @@ Peukert factor    = (rated Ah ÷ 20) ÷ load current, raised to (k − 1)   [lea
       $('battError').textContent = r.error;
       $('rtHero').textContent = '—';
       $('rtSub').textContent = r.error;
-      $('cmpBox').textContent = '';
+      $('cmpBox').innerHTML = '';
+      ['kvUsableWh', 'kvUsableAh', 'kvAmps', 'kvDays',
+        'rowNominal', 'rowDod', 'rowEff', 'rowPeukert', 'rowRuntime'].forEach(function (id) {
+        $(id).textContent = '—';
+      });
+      $('sizingNote').innerHTML = '<strong>To hit your backup target:</strong> —';
+      $('cycleNote').innerHTML = '<strong>Cycle life:</strong> —';
       return;
     }
     $('battError').hidden = true;

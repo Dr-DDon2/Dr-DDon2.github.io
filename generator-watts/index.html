@@ -448,6 +448,9 @@ recommended size   = max(running need, starting need ÷ 1.25)</div>
       $('genSub').textContent = r.error;
       $('loadTable').querySelector('tbody').innerHTML = '';
       ['kvRun', 'kvSurge', 'kvPeak', 'kvCircuits'].forEach(function (id) { $(id).textContent = '—'; });
+      ['rowRun', 'rowExtra', 'rowModeLabel', 'rowSurge', 'rowMargin', 'rowSurgeMargin', 'rowRec'].forEach(function (id) { $(id).textContent = '—'; });
+      $('outletNote').innerHTML = '<strong>Connection:</strong> —';
+      $('genNotes').textContent = '';
       return;
     }
     $('genError').hidden = true;
