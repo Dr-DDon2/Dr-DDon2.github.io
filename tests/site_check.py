@@ -15,6 +15,8 @@ pages = ["index.html", "concrete/index.html", "seller-fee/index.html", "edpi/ind
          "pool-chemical/index.html", "dc-wire-gauge/index.html", "tile-grout/index.html",
          "epoxy-resin/index.html", "sprayer-mix/index.html", "guitar-chord-chart/index.html",
          "seating-chart/index.html", "printable-grid/index.html", "morse-braille/index.html",
+         "guides/index.html", "guides/concrete-bags-for-a-slab/index.html",
+         "guides/deck-screws-and-board-spacing/index.html", "guides/etsy-fees-what-you-keep/index.html",
          "about/index.html", "contact/index.html",
          "privacy-policy/index.html", "404.html"]
 TOOL_PAGES = ("concrete/", "seller-fee/", "edpi/", "trucking-profit/", "gravel-mulch/",
@@ -23,6 +25,12 @@ TOOL_PAGES = ("concrete/", "seller-fee/", "edpi/", "trucking-profit/", "gravel-m
               "towing-payload/", "aquarium-stocking/", "pool-chemical/", "dc-wire-gauge/",
               "tile-grout/", "epoxy-resin/", "sprayer-mix/", "guitar-chord-chart/",
               "seating-chart/", "printable-grid/", "morse-braille/")
+# Editorial guides: the questions a visitor asks before they need a calculator. Longer
+# than a tool page's prose, and held to the same rule that every figure is checkable.
+GUIDE_PAGES = ("guides/concrete-bags-for-a-slab/", "guides/deck-screws-and-board-spacing/",
+               "guides/etsy-fees-what-you-keep/")
+GUIDE_HUB = "guides/"
+CONTENT_PAGES = TOOL_PAGES + GUIDE_PAGES
 
 fail = []
 
@@ -109,6 +117,11 @@ for rel in pages:
         print(f"{status} prose words {rel:<24} {words:>5}")
         if words < 1000:
             fail.append(f"{rel}: only {words} words of prose (needs 1000+)")
+    elif any(k in rel for k in GUIDE_PAGES):
+        status = "OK " if 1100 <= words <= 1500 else "BAD"
+        print(f"{status} guide words {rel:<24} {words:>5}")
+        if not 1100 <= words <= 1500:
+            fail.append(f"{rel}: {words} words of prose; a guide must stay between 1100 and 1500")
     else:
         print(f"    prose words {rel:<24} {words:>5}")
 
@@ -129,26 +142,35 @@ for f in ["sitemap.xml", "robots.txt", "favicon.svg", ".nojekyll",
 
 TOOLS = [t.rstrip('/') for t in TOOL_PAGES]
 
-# sitemap: 24 tool URLs plus the hub and the three site pages, all absolute
+# sitemap: 24 tool URLs, the guides hub and three guides, and the three site pages, all absolute
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
-if len(locs) != 28:
-    fail.append(f"sitemap has {len(locs)} URLs, expected 28")
+if len(locs) != 32:
+    fail.append(f"sitemap has {len(locs)} URLs, expected 32")
 for t in TOOLS:
     if f"https://dr-ddon2.github.io/{t}/" not in locs:
         fail.append(f"sitemap missing /{t}/")
+for g in (GUIDE_HUB,) + GUIDE_PAGES:
+    if f"https://dr-ddon2.github.io/{g}" not in locs:
+        fail.append(f"sitemap missing /{g}")
 for extra in ("https://dr-ddon2.github.io/", "https://dr-ddon2.github.io/about/",
               "https://dr-ddon2.github.io/contact/", "https://dr-ddon2.github.io/privacy-policy/"):
     if extra not in locs:
         fail.append(f"sitemap missing {extra}")
+# every URL in the sitemap resolves to a page that exists in the repository
+for loc in locs:
+    rel = loc.replace("https://dr-ddon2.github.io/", "").strip("/")
+    target = ROOT / (rel + "/index.html" if rel else "index.html")
+    if not target.exists():
+        fail.append(f"sitemap URL has no page: {loc}")
 
-# per-page head and body consistency for every tool
-for t in TOOLS:
-    rel = f"{t}/index.html"
+# per-page head and body consistency for every content page (tools and guides)
+for t in CONTENT_PAGES:
+    rel = f"{t}/index.html" if not t.endswith("/") else f"{t}index.html"
     html = (ROOT / rel).read_text(encoding="utf-8")
     if 'name="google-adsense-account"' not in html:
         fail.append(f"{rel}: missing AdSense verification meta")
-    if f'rel="canonical" href="https://dr-ddon2.github.io/{t}/"' not in html:
+    if f'rel="canonical" href="https://dr-ddon2.github.io/{t}"' not in html:
         fail.append(f"{rel}: missing or wrong canonical URL")
     if '<meta name="description"' not in html:
         fail.append(f"{rel}: missing meta description")
@@ -157,6 +179,8 @@ for t in TOOLS:
     missing = [x for x in TOOLS if f'href="/{x}/"' not in html]
     if missing:
         fail.append(f"{rel}: footer/menu lacks {missing}")
+    if f'href="/guides/"' not in html:
+        fail.append(f"{rel}: no link to the guides hub")
     if 'http://' in html and 'https://dr-ddon2.github.io/' not in html:
         pass
 
@@ -165,7 +189,7 @@ from html import unescape  # noqa: E402  (kept next to the block that uses it)
 import json  # noqa: E402
 
 # every page's meta description fits the ~160 characters a Google result shows
-for page in sorted(ROOT.glob("*/index.html")) + [ROOT / "index.html"]:
+for page in sorted({p for p in ROOT.glob("**/index.html") if ".git" not in p.parts}):
     rel = page.relative_to(ROOT).as_posix()
     m = re.search(r'<meta name="description" content="([^"]*)"', page.read_text(encoding="utf-8"))
     if not m:
@@ -175,6 +199,10 @@ for page in sorted(ROOT.glob("*/index.html")) + [ROOT / "index.html"]:
         fail.append(f"{rel}: meta description is {n} characters; Google cuts it near 160")
     elif n < 70:
         fail.append(f"{rel}: meta description is only {n} characters")
+    elif "guides" in page.relative_to(ROOT).parts:
+        # editorial guides keep the description in the 140-160 band a search result shows
+        if n < 140:
+            fail.append(f"{rel}: meta description is {n} characters; guides target 140-160")
 
 
 def visible_faq(page_html):
@@ -194,8 +222,8 @@ def visible_faq(page_html):
             faq.append((plain(summary.group(1)), plain(block[summary.end():])))
     return faq
 
-for t in TOOLS:
-    rel = f"{t}/index.html"
+for t in CONTENT_PAGES + (GUIDE_HUB,):
+    rel = f"{t}index.html" if t.endswith("/") else f"{t}/index.html"
     html = (ROOT / rel).read_text(encoding="utf-8")
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     if not blocks:
@@ -211,10 +239,27 @@ for t in TOOLS:
         kind = data.get("@type")
         seen[kind] = data
         if kind == "WebApplication":
-            if data.get("url") != f"https://dr-ddon2.github.io/{t}/":
+            if data.get("url") != f"https://dr-ddon2.github.io/{t}":
                 fail.append(f"{rel}: WebApplication url {data.get('url')!r} is not the canonical URL")
             if not str(data.get("applicationCategory") or "").endswith("Application"):
                 fail.append(f"{rel}: WebApplication has no applicationCategory")
+        elif kind == "Article":
+            if data.get("url") != f"https://dr-ddon2.github.io/{t}":
+                fail.append(f"{rel}: Article url {data.get('url')!r} is not the canonical URL")
+            for field in ("headline", "description", "datePublished"):
+                if not (data.get(field) or "").strip():
+                    fail.append(f"{rel}: Article has no {field}")
+            author = data.get("author") or {}
+            if author.get("@type") != "Organization":
+                fail.append(f"{rel}: Article is not attributed to the site rather than a person")
+        elif kind == "CollectionPage":
+            if data.get("url") != f"https://dr-ddon2.github.io/{t}":
+                fail.append(f"{rel}: CollectionPage url {data.get('url')!r} is not the canonical URL")
+            items = ((data.get("mainEntity") or {}).get("itemListElement")) or []
+            listed = {i.get("url") for i in items}
+            for g in GUIDE_PAGES:
+                if f"https://dr-ddon2.github.io/{g}" not in listed:
+                    fail.append(f"{rel}: CollectionPage does not list /{g}")
         elif kind == "FAQPage":
             entities = data.get("mainEntity") or []
             if len(entities) < 3:
@@ -245,7 +290,9 @@ for t in TOOLS:
                             diff.append(f"#{i + 1} answer differs for {s[0]!r}")
                 fail.append(f"{rel}: FAQ JSON-LD does not match the visible FAQ "
                             f"(page {len(shown)}, JSON-LD {len(marked)}): " + "; ".join(diff[:3]))
-    for kind in ("WebApplication", "FAQPage"):
+    expected = (("CollectionPage",) if t == GUIDE_HUB else
+                (("FAQPage", "WebApplication") if t.rstrip("/") in TOOLS else ("FAQPage", "Article")))
+    for kind in expected:
         if kind not in seen:
             fail.append(f"{rel}: missing {kind} JSON-LD")
 
@@ -270,6 +317,62 @@ versions = set(re.findall(r"(?:style\.css|site\.js)\?v=([0-9a-z]+)",
                           "".join(p.read_text(encoding="utf-8") for p in ROOT.glob("**/*.html") if ".git" not in p.parts)))
 if len(versions) != 1:
     fail.append(f"asset versions differ: {sorted(versions)}")
+
+# the header and footer are one block copied to every page: same links, same order, same
+# markup. The only page-level difference allowed is aria-current on the tool in the menu.
+def nav_block(html, tag):
+    m = re.search(rf'<{tag} class="site-(?:header|footer)">.*?</{tag}>', html, re.S)
+    return re.sub(r'\s+aria-current="page"', '', m.group(0)) if m else None
+
+headers, footers = {}, {}
+for rel in pages:
+    html = (ROOT / rel).read_text(encoding="utf-8")
+    h = nav_block(html, "header")
+    if h is None:
+        fail.append(f"{rel}: no site header")
+    else:
+        headers[rel] = h
+    if rel != "404.html":
+        f = nav_block(html, "footer")
+        if f is None:
+            fail.append(f"{rel}: no site footer")
+        else:
+            # the tagline differs on the four interactive-tool pages, so compare the links
+            footers[rel] = tuple(re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', f, re.S))
+
+if len(set(headers.values())) != 1:
+    groups = {}
+    for rel, block in headers.items():
+        groups.setdefault(block, []).append(rel)
+    majority = max(groups.values(), key=len)
+    odd = [r for r in headers if r not in majority]
+    fail.append(f"header navigation differs on {odd}")
+if '<a href="/guides/">Guides</a>' not in next(iter(headers.values()), ""):
+    fail.append("header navigation has no Guides link")
+if len(set(footers.values())) != 1:
+    groups = {}
+    for rel, links in footers.items():
+        groups.setdefault(links, []).append(rel)
+    majority = max(groups.values(), key=len)
+    odd = [r for r in footers if r not in majority]
+    fail.append(f"footer links differ on {odd}")
+if ('/guides/', 'Guides') not in next(iter(footers.values()), ()):
+    fail.append("footer Site column has no Guides link")
+
+# the homepage carries a guides strip below the tool grid
+home = (ROOT / "index.html").read_text(encoding="utf-8")
+for g in (GUIDE_HUB,) + GUIDE_PAGES:
+    if home.count(f'href="/{g}"') < 1:
+        fail.append(f"home page does not link /{g}")
+
+# the tool pages and their guides link to each other
+for tool, guide in (("concrete", "concrete-bags-for-a-slab"),
+                    ("gravel-mulch", "deck-screws-and-board-spacing"),
+                    ("seller-fee", "etsy-fees-what-you-keep")):
+    if f'href="/guides/{guide}/"' not in (ROOT / tool / "index.html").read_text(encoding="utf-8"):
+        fail.append(f"{tool}/: no contextual link to /guides/{guide}/")
+    if f'href="/{tool}/"' not in (ROOT / "guides" / guide / "index.html").read_text(encoding="utf-8"):
+        fail.append(f"guides/{guide}/: no link back to /{tool}/")
 
 print()
 if fail:

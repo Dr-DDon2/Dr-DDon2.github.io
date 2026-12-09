@@ -151,6 +151,30 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://dr-ddon2.github.io/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dr-ddon2.github.io/guides/concrete-bags-for-a-slab/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dr-ddon2.github.io/guides/deck-screws-and-board-spacing/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dr-ddon2.github.io/guides/etsy-fees-what-you-keep/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://dr-ddon2.github.io/about/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>
