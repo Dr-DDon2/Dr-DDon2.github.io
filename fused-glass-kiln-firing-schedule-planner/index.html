@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fused Glass Kiln Firing Schedule Planner | Toolbench</title>
+<meta name="description" content="Compare Oceanside Basic fused-glass schedules for Slump, Tack and Full Fuse. See ramp rates, holds and estimated firing times, then copy the table.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://dr-ddon2.github.io/fused-glass-kiln-firing-schedule-planner/">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<style>
+#kiln-app *{box-sizing:border-box}
+#kiln-app{--bg:#f4f1ec;--panel:#fffdf9;--ink:#262019;--muted:#6f6455;--line:#ddd2c2;--accent:#b34a12;--accent-ink:#fff;--warn-bg:#fdf0e2;--chip:#f1e9db}
+
+[data-theme="dark"] #kiln-app{--bg:#171310;--panel:#221c16;--ink:#f2e9dc;--muted:#b8a893;--line:#3d3327;--accent:#e07a35;--accent-ink:#1c1208;--warn-bg:#2e2113;--chip:#2d251b}
+#kiln-app{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#kiln-app{max-width:1080px;margin:0 auto;padding:1.25rem 1rem 2.5rem}
+#kiln-app h1{font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.15;margin:.2rem 0 .4rem}
+#kiln-app h2{font-size:1.15rem;margin:0 0 .6rem}
+#kiln-app h3{font-size:1rem;margin:1.1rem 0 .35rem}
+#kiln-app p{margin:.45rem 0}
+#kiln-app a{color:var(--accent);font-weight:600}
+#kiln-app [hidden]{display:none!important}
+#kiln-app .lede{color:var(--muted);max-width:46rem}
+#kiln-app .tool-layout{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-top:1rem}
+  @media (min-width:820px){
+#kiln-app .tool-layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+#kiln-app .panel{min-width:0;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem}
+#kiln-app fieldset{border:0;margin:0 0 1rem;padding:0}
+#kiln-app legend,#kiln-app label.lbl{display:block;font-weight:650;margin:0 0 .4rem;padding:0}
+#kiln-app .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+#kiln-app .chips label{display:inline-flex;align-items:center;gap:.35rem;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;min-height:40px;cursor:pointer;font-size:.95rem}
+#kiln-app .chips input{accent-color:var(--accent);width:1.05rem;height:1.05rem;margin:0}
+#kiln-app .chips label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:650}
+#kiln-app select,#kiln-app input[type="number"]{width:100%;min-height:44px;padding:.5rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit}
+#kiln-app .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end}
+#kiln-app .row>*{flex:1 1 130px;min-width:0}
+#kiln-app .note{font-size:.9rem;color:var(--muted)}
+#kiln-app button{min-height:44px;padding:.55rem 1rem;border:1px solid var(--line);border-radius:9px;background:var(--chip);color:var(--ink);font:inherit;cursor:pointer}
+#kiln-app button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+#kiln-app button:disabled{opacity:.45;cursor:not-allowed}
+#kiln-app .unit-toggle{display:inline-flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#kiln-app .unit-toggle button{border:0;border-radius:0;background:transparent;min-width:56px}
+#kiln-app .unit-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+#kiln-app .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:.7rem 0}
+#kiln-app .stat{background:var(--chip);border-radius:10px;padding:.6rem .75rem;min-width:0}
+#kiln-app .stat b{display:block;font-size:1.2rem;line-height:1.25;overflow-wrap:anywhere}
+#kiln-app .stat span{font-size:.82rem;color:var(--muted)}
+#kiln-app table{width:100%;border-collapse:collapse;font-size:.92rem}
+#kiln-app th,#kiln-app td{text-align:left;padding:.5rem .45rem;border-bottom:1px solid var(--line);vertical-align:top}
+#kiln-app th{font-size:.8rem;color:var(--muted);font-weight:650;white-space:nowrap}
+#kiln-app td.num,#kiln-app th.num{text-align:right;white-space:nowrap}
+#kiln-app td.duration{font-weight:600;white-space:normal;min-width:6.5rem}
+  @media (max-width:560px){
+#kiln-app table,#kiln-app thead,#kiln-app tbody,#kiln-app tr,#kiln-app td{display:block;width:100%}
+#kiln-app thead{position:absolute;left:-9999px}
+#kiln-app tr{border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;margin-bottom:.55rem}
+#kiln-app td{border:0;padding:.22rem 0;display:flex;justify-content:space-between;gap:1rem}
+#kiln-app td::before{content:attr(data-label);color:var(--muted);font-size:.82rem;font-weight:650;flex:0 0 42%}
+#kiln-app td.num{text-align:left;white-space:normal}
+#kiln-app td.purpose,#kiln-app td.duration{flex-direction:column;gap:.1rem;min-width:0}
+  }
+#kiln-app .warn{background:var(--warn-bg);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-top:1rem}
+#kiln-app .warn ul{margin:.3rem 0;padding-left:1.15rem}
+#kiln-app details{border-bottom:1px solid var(--line);padding:.35rem 0}
+#kiln-app summary{cursor:pointer;font-weight:600;padding:.5rem 0;min-height:36px}
+#kiln-app details p{color:var(--muted);margin:.1rem 0 .7rem}
+#kiln-app section.block{margin-top:1.6rem;max-width:52rem}
+#kiln-app .kiln-notes{margin-top:1.6rem;color:var(--muted);font-size:.88rem;max-width:52rem}
+  @media print{
+#kiln-app .no-print{display:none}
+#kiln-app{background:#fff}}
+
+#kiln-app {margin-inline:auto; background:transparent;}
+#kiln-app .kiln-notes {margin-top:1.6rem;}
+@media print{#kiln-app .no-print{display:none!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://dr-ddon2.github.io/fused-glass-kiln-firing-schedule-planner/", "name": "Fused Glass Kiln Firing Schedule Planner", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is no schedule shown for COE 90, thick work, large work, Contour Fuse or Fire Polish?", "acceptedAnswer": {"@type": "Answer", "text": "Because this tool only reproduces segment tables it can point to directly: the Oceanside Basic tables for COE 96, 1/4 inch and thinner, standard size, for Slump, Tack Fuse and Full Fuse. It does not convert COE 96 values into COE 90 values, interpolate or extrapolate by thickness, slow ramps down for large pieces, or invent segments for other processes. For those combinations, follow the manufacturer guides linked in the warning panel and in the sources below."}}, {"@type": "Question", "name": "Why does the Full Fuse table have 6 steps when the Oceanside sheet also shows 8?", "acceptedAnswer": {"@type": "Answer", "text": "The Oceanside firing-schedule sheet prints two different Full Fuse profiles side by side: a Basic Full Fuse Profile with 6 steps and an Advanced 8-Segment Full Fuse Profile. This tool reproduces the Basic 6-step profile exactly as published — nothing has been consolidated or dropped. The extra steps in the Advanced profile are a 250°F/hr ramp to 250°F with a 30-minute warm-up hold at the start, longer optional holds at 1050°F and 1250°F, and a 250°F/hr ramp to 1350–1370°F held 20 minutes before the 1465°F peak. If you want the Advanced profile, use the Oceanside firing guides linked below rather than inserting its steps into the Basic table."}}, {"@type": "Question", "name": "Can I mix COE 90 and COE 96 glass if I fuse them really hot?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compatibility is about how much each glass expands and contracts as it cools, not about melting them together. A mixed piece can look perfect out of the kiln and crack days or weeks later. Keep glass systems separate. A matching COE number alone does not establish compatibility; use glass that the manufacturer has tested as compatible."}}, {"@type": "Question", "name": "Why does my full fuse have bubbles trapped between the layers?", "acceptedAnswer": {"@type": "Answer", "text": "Air gets sealed in as the edges melt shut. In the Oceanside Basic Tack and Full Fuse tables, the holds at 1050°F (566°C) and 1250°F (677°C) are the bubble-squeeze part of the profile: the layers soften and settle so trapped air can escape before the surface seals. Skipping or shortening those holds, or using very textured glass, traps more bubbles."}}, {"@type": "Question", "name": "How long do I really need to anneal?", "acceptedAnswer": {"@type": "Answer", "text": "In the Oceanside Basic tables shown here — COE 96, 1/4 inch and thinner — the annealing soak is 950°F (510°C) held for 60 minutes, followed by a controlled cool. Do not shorten it. Thicker work, larger work and COE 90 glass need their own manufacturer guidance; this tool does not extrapolate annealing times for them."}}, {"@type": "Question", "name": "What is the dull, hazy film on my glass after firing?", "acceptedAnswer": {"@type": "Answer", "text": "That is usually devitrification — crystals forming on the surface while the glass sits in the 1100–1400°F (593–760°C) range. Keep the glass clean (fingerprints and kiln wash dust encourage it), avoid refiring the same piece many times, and follow the published schedule rather than adding extra holds in that range."}}, {"@type": "Question", "name": "Why did my piece crack while cooling, or right after I opened the kiln?", "acceptedAnswer": {"@type": "Answer", "text": "Cooling too fast through the annealing range, or opening the kiln while the glass is still hot, sets up thermal stress. Follow the published controlled-cool segments for your combination without shortening them, and wait until the kiln is below 100°F (38°C) before opening — patience here saves more pieces than any other step."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/">DC wire gauge</a>
+          <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/">Epoxy resin mix</a>
+          <a href="/sprayer-mix/">Sprayer tank mix</a>
+          <a href="/procion-dye/">Procion MX dyeing</a>
+          <a href="/fused-glass-kiln-firing-schedule-planner/">Glass kiln firing schedule</a>
+          <a href="/guitar-chord-chart/">Guitar chord diagrams</a>
+          <a href="/seating-chart/">Seating chart planner</a>
+          <a href="/printable-grid/">Printable grid paper</a>
+          <a href="/morse-braille/">Morse, Braille &amp; NATO</a>
+        </div>
+      </details>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="kiln-app">
+<h1>Fused Glass Kiln Firing Schedule Planner</h1>
+<p class="lede">This planner reproduces the published Oceanside Basic segment tables for COE&nbsp;96 glass, 1/4&nbsp;inch (about 6&nbsp;mm) and thinner, standard size — Slump, Tack Fuse and Full Fuse only. For any other combination it shows guidance instead of a schedule: no temperatures are derived, interpolated or extrapolated here.</p>
+
+<div class="tool-layout">
+<section class="panel" aria-labelledby="input-title">
+<h2 id="input-title">Your project</h2>
+
+<fieldset>
+<legend>Glass system</legend>
+<div class="chips">
+<label><input type="radio" name="coe" value="96" checked> Oceanside / compatible System 96 (COE 96)</label>
+<label><input type="radio" name="coe" value="90"> COE 90 — Bullseye (no schedule shown)</label>
+</div>
+<p class="note">Never mix COE 90 and COE 96 in one piece — they expand at different rates and the work will crack, sometimes weeks later.</p>
+</fieldset>
+
+<fieldset>
+<legend>Total thickness (all layers combined)</legend>
+<div class="chips" id="thick-chips">
+<label><input type="radio" name="thick" value="3"> 3 mm</label>
+<label><input type="radio" name="thick" value="6" checked> 6 mm</label>
+<label><input type="radio" name="thick" value="9"> 9 mm (no schedule shown)</label>
+<label><input type="radio" name="thick" value="12"> 12 mm (no schedule shown)</label>
+</div>
+<div class="row" style="margin-top:.6rem">
+<div>
+<label class="lbl" for="thick-custom">Or enter a custom thickness (mm)</label>
+<input type="number" id="thick-custom" value="6" min="1" max="30" step="0.5" inputmode="decimal">
+</div>
+</div>
+<p class="note">Two standard 3&nbsp;mm sheets = 6&nbsp;mm. The Oceanside Basic tables cover 1/4&nbsp;inch and thinner, so the 3&nbsp;mm and 6&nbsp;mm presets use the published table as-is. Thicker work and custom thickness entries have no segment table reproduced here, so no schedule is shown for them.</p>
+</fieldset>
+
+<div style="margin-bottom:1rem">
+<label class="lbl" for="process">Process</label>
+<select id="process">
+<option value="slump">Slump — shape over / into a mold</option>
+<option value="tack">Tack Fuse — pieces stick, texture stays</option>
+<option value="contour">Contour Fuse — rounded edges, relief remains (no schedule shown)</option>
+<option value="full" selected>Full Fuse — flat, fully melted together</option>
+<option value="polish">Fire Polish — gloss after coldworking (no schedule shown)</option>
+</select>
+<p class="note" id="process-note"></p>
+</div>
+
+<fieldset>
+<legend>Project size</legend>
+<div class="chips">
+<label><input type="radio" name="size" value="standard" checked> Standard — up to about 12 in</label>
+<label><input type="radio" name="size" value="large"> Large or non-standard — over about 12 in (no schedule shown)</label>
+</div>
+<p class="note">The Basic tables are the standard-size profiles reproduced here. Large work is not given a slowed-down or otherwise derived schedule — check the manufacturer guides linked below.</p>
+</fieldset>
+
+<div class="row no-print">
+<button type="button" class="primary" id="copy">Copy schedule</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<p class="note" id="copy-note" aria-live="polite"></p>
+</section>
+
+<section class="panel" aria-labelledby="result-title">
+<div class="row" style="align-items:center">
+<h2 id="result-title" style="flex:1 1 auto;margin:0">Firing schedule</h2>
+<div class="unit-toggle no-print" role="group" aria-label="Temperature unit">
+<button type="button" id="unit-f" aria-pressed="true">&deg;F</button>
+<button type="button" id="unit-c" aria-pressed="false">&deg;C</button>
+</div>
+</div>
+<p class="note" id="summary-line"></p>
+
+<div id="supported-wrap">
+<div class="stats">
+<div class="stat"><b id="stat-peak">—</b><span>Peak temperature</span></div>
+<div class="stat"><b id="stat-anneal">—</b><span>Annealing soak</span></div>
+<div class="stat"><b id="stat-total">—</b><span id="stat-total-label">Estimated stated ramp + hold*</span></div>
+</div>
+
+<table>
+<thead><tr>
+<th>Seg.</th><th class="num" id="th-rate">Rate (&deg;F/hr)</th><th class="num" id="th-temp">Target (&deg;F)</th><th class="num">Hold</th><th>Est. duration&dagger;</th><th>Purpose</th>
+</tr></thead>
+<tbody id="schedule-body"></tbody>
+</table>
+<p class="note" id="total-note"></p>
+<p class="note" id="profile-note"></p>
+</div>
+
+<div class="warn" id="unsupported" hidden>
+<h3 style="margin-top:0">No schedule shown for this combination</h3>
+<p id="unsupported-reasons"></p>
+<p id="unsupported-closest"></p>
+<p>Use the manufacturer guidance for your actual glass and project instead of adapting a table from a different combination:</p>
+<ul>
+<li><a href="https://www.oceansideglass.com/pages/firing-guides" target="_blank" rel="noopener">Oceanside Glass firing guides</a> — Basic and thick-piece firing schedules for COE&nbsp;96.</li>
+<li><a href="https://www.bullseyeglass.com/technotes-3-compatibility-of-glass/" target="_blank" rel="noopener">Bullseye technotes: compatibility of glass</a> — why COE systems must not be mixed.</li>
+</ul>
+</div>
+
+<div class="warn">
+<h3 style="margin-top:0">Before you fire</h3>
+<ul>
+<li><strong>Never mix COE 90 and COE 96</strong> — including frit, stringers and dichroic scraps of unknown COE.</li>
+<li><strong>Devitrification risk:</strong> glass held between about 1100–1400&deg;F (593–760&deg;C) can grow a dull, scummy crystal haze. Pass through that range briskly on the way up and down, and keep holds there no longer than the published schedule specifies.</li>
+<li><strong>Do not open the kiln</strong> until it reads below 100&deg;F (38&deg;C) — thermal shock can crack finished work, and hot shelves burn.</li>
+<li><strong>Test first:</strong> run a small test tile with this schedule in your kiln before committing a full piece. Every kiln fires a little differently.</li>
+</ul>
+</div>
+</section>
+</div>
+
+<section class="block prose" aria-labelledby="faq-title">
+<h2 id="faq-title">FAQ</h2>
+
+<details class="faq">
+<summary>Why is no schedule shown for COE 90, thick work, large work, Contour Fuse or Fire Polish?</summary>
+<p>Because this tool only reproduces segment tables it can point to directly: the Oceanside Basic tables for COE&nbsp;96, 1/4&nbsp;inch and thinner, standard size, for Slump, Tack Fuse and Full Fuse. It does not convert COE&nbsp;96 values into COE&nbsp;90 values, interpolate or extrapolate by thickness, slow ramps down for large pieces, or invent segments for other processes. For those combinations, follow the manufacturer guides linked in the warning panel and in the sources below.</p>
+</details>
+
+<details class="faq">
+<summary>Why does the Full Fuse table have 6 steps when the Oceanside sheet also shows 8?</summary>
+<p>The Oceanside firing-schedule sheet prints two different Full Fuse profiles side by side: a <strong>Basic Full Fuse Profile</strong> with 6 steps and an <strong>Advanced 8-Segment Full Fuse Profile</strong>. This tool reproduces the Basic 6-step profile exactly as published — nothing has been consolidated or dropped. The extra steps in the Advanced profile are a 250&deg;F/hr ramp to 250&deg;F with a 30-minute warm-up hold at the start, longer optional holds at 1050&deg;F and 1250&deg;F, and a 250&deg;F/hr ramp to 1350–1370&deg;F held 20 minutes before the 1465&deg;F peak. If you want the Advanced profile, use the Oceanside firing guides linked below rather than inserting its steps into the Basic table.</p>
+</details>
+
+<details class="faq">
+<summary>Can I mix COE 90 and COE 96 glass if I fuse them really hot?</summary>
+<p>No. Compatibility is about how much each glass expands and contracts as it cools, not about melting them together. A mixed piece can look perfect out of the kiln and crack days or weeks later. Keep glass systems separate. A matching COE number alone does not establish compatibility; use glass that the manufacturer has tested as compatible.</p>
+</details>
+
+<details class="faq">
+<summary>Why does my full fuse have bubbles trapped between the layers?</summary>
+<p>Air gets sealed in as the edges melt shut. In the Oceanside Basic Tack and Full Fuse tables, the holds at 1050&deg;F (566&deg;C) and 1250&deg;F (677&deg;C) are the bubble-squeeze part of the profile: the layers soften and settle so trapped air can escape before the surface seals. Skipping or shortening those holds, or using very textured glass, traps more bubbles.</p>
+</details>
+
+<details class="faq">
+<summary>How long do I really need to anneal?</summary>
+<p>In the Oceanside Basic tables shown here — COE&nbsp;96, 1/4&nbsp;inch and thinner — the annealing soak is 950&deg;F (510&deg;C) held for 60 minutes, followed by a controlled cool. Do not shorten it. Thicker work, larger work and COE&nbsp;90 glass need their own manufacturer guidance; this tool does not extrapolate annealing times for them.</p>
+</details>
+
+<details class="faq">
+<summary>What is the dull, hazy film on my glass after firing?</summary>
+<p>That is usually devitrification — crystals forming on the surface while the glass sits in the 1100–1400&deg;F (593–760&deg;C) range. Keep the glass clean (fingerprints and kiln wash dust encourage it), avoid refiring the same piece many times, and follow the published schedule rather than adding extra holds in that range.</p>
+</details>
+
+<details class="faq">
+<summary>Why did my piece crack while cooling, or right after I opened the kiln?</summary>
+<p>Cooling too fast through the annealing range, or opening the kiln while the glass is still hot, sets up thermal stress. Follow the published controlled-cool segments for your combination without shortening them, and wait until the kiln is below 100&deg;F (38&deg;C) before opening — patience here saves more pieces than any other step.</p>
+</details>
+</section>
+
+<section class="block prose" aria-labelledby="reading-title">
+<h2 id="reading-title">How to read the schedule</h2>
+<p>First check the glass label and measure the finished stack, not just one layer. A preset matches the nominal total thickness of the glass going into the kiln. If you cannot identify the glass system, or if the stack, mould or overall project falls outside the profile covered by your manufacturer, leave the planner there and consult the manufacturer. A nearby option in the menu is not a substitute for a profile that applies to your piece.</p>
+<p>Each row has a rate, target and hold. The rate describes how quickly the temperature moves toward the target. It is not the target itself. For a cooling row the target is lower than in the previous row, so the displayed rate is the magnitude of the cooling rate rather than a negative number. The hold starts after the controller reaches the target. Copying the table creates a text record for a kiln log. It does not program a kiln or check a controller’s settings.</p>
+<p>The Fahrenheit table is the source for both unit views in this planner. Switching to Celsius converts temperatures and rates separately, rounds the displayed values and leaves the hold and duration unchanged. This is not a switch to the separate Celsius profiles in the manufacturer’s guide. Before using a schedule, verify the controller’s temperature unit, supported ramp notation, and treatment of holds and AFAP in its manual. An AFAP entry is not a fixed cooling rate or a direction to open the kiln.</p>
+<p>The estimate gives you a way to compare the published profiles, not an appointment for unloading. It assumes the indicated room-temperature start and adds the stated ramps and holds. A kiln that cannot keep up with a ramp takes longer; a different starting temperature changes the first segment. In schedules with AFAP, the cooling ramp is not included because the time depends on the kiln. Record the actual start, end and observations separately if you want a useful comparison with the next firing.</p>
+<p>Slump is the shaping profile for already-fused work. Tack and Full Fuse are different results, not progressively safer choices for an unsupported piece. Choose your intended result before looking at the peak temperature. The Basic and Advanced Full Fuse profiles are presented separately by Oceanside. This planner deliberately keeps the Basic version intact so that it can be checked against a single published table.</p>
+</section>
+<section class="block prose kiln-notes" aria-label="Source and usage notes">
+<p><strong>How this is shown:</strong> the Slump, Tack Fuse and Full Fuse segment tables are reproduced as published in the Oceanside Basic firing schedules for pieces 1/4&nbsp;inch and thinner (Fahrenheit). The Full Fuse table is the Basic 6-step profile, not the separate Advanced 8-segment profile printed beside it on the Oceanside sheet (whose 250&deg;F warm-up hold and 1350–1370&deg;F step are therefore not shown here). Segment durations are estimates from a 70&deg;F (21&deg;C) start: temperature change &divide; rate + hold, rounded to the nearest minute. The AFAP (9999, as fast as possible) cooling ramp in the Tack and Full Fuse tables is excluded from the durations and total because its speed depends on your kiln; only its 60-minute annealing hold is counted. No COE&nbsp;90 conversion, thickness interpolation or extrapolation, or size adjustment is applied anywhere in this tool.</p>
+<p><strong>Sources:</strong> <a href="https://www.oceansideglass.com/pages/firing-guides" target="_blank" rel="noopener">Oceanside Glass firing guides</a>; <a href="https://www.bullseyeglass.com/technotes-3-compatibility-of-glass/" target="_blank" rel="noopener">Bullseye technotes: compatibility of glass</a>.</p>
+<p><strong>Disclaimer:</strong> this schedule is a starting-point guideline only. The right schedule depends on your kiln, shelf, glass colors, project size and thickness. Always test with a small sample first, and follow your kiln and glass manufacturers’ instructions.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+        <a href="/procion-dye/">Procion MX dye calculator</a>
+        <a href="/fused-glass-kiln-firing-schedule-planner/">Glass kiln firing schedule</a>
+        <a href="/guitar-chord-chart/">Guitar chord diagram maker</a>
+        <a href="/seating-chart/">Event seating chart planner</a>
+        <a href="/printable-grid/">Printable graph &amp; Aida grid</a>
+        <a href="/morse-braille/">Morse, Braille &amp; NATO studio</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/js/site.js?v=20261129h"></script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var unit='F';
+  var customThickness=false;
+
+  var PROCESS_NAME={slump:'Slump',tack:'Tack Fuse',contour:'Contour Fuse',full:'Full Fuse',polish:'Fire Polish'};
+  var PROCESS_NOTE={
+    slump:'Shapes an already-fused blank over or into a mold. Shown as published in the Oceanside Basic Slump table.',
+    tack:'Pieces fuse where they touch but keep their shape and texture. Shown as published in the Oceanside Basic Tack Fuse table.',
+    contour:'No Oceanside Basic segment table for Contour Fuse is reproduced here, so selecting it shows guidance instead of a schedule.',
+    full:'Layers melt into one flat sheet with a smooth, glossy surface. Shown as published in the Oceanside Basic Full Fuse table.',
+    polish:'No Oceanside Basic segment table for Fire Polish is reproduced here, so selecting it shows guidance instead of a schedule.'
+  };
+
+  // Oceanside Basic firing schedules, pieces 1/4 inch and thinner, Fahrenheit.
+  // Reproduced as published; nothing here is derived or interpolated.
+  var SCHEDULES={
+    slump:{peak:1225,segs:[
+      {rate:250,target:250,hold:15,purpose:'Initial heat from room temperature; the hold lets the whole blank equalize.'},
+      {rate:250,target:1050,hold:30,purpose:'Heat past the thermal-shock range; hold so all layers reach one temperature.'},
+      {rate:150,target:1225,hold:10,purpose:'Slow approach to the slumping peak so the glass drapes evenly over or into the mold.'},
+      {rate:400,target:950,hold:60,purpose:'Controlled cool to the annealing soak; hold to relieve internal stress.'},
+      {rate:200,target:800,hold:10,purpose:'Slow controlled cool through the annealing / strain range. Do not rush this segment.'},
+      {rate:300,target:100,hold:0,purpose:'Controlled cool to 100°F (38°C). Only then open the kiln.'}
+    ]},
+    tack:{peak:1360,segs:[
+      {rate:250,target:1050,hold:30,purpose:'Heat past the thermal-shock range; hold lets layers equalize and begins the bubble squeeze.'},
+      {rate:250,target:1250,hold:20,purpose:'Bubble-squeeze hold — layers soften and settle so trapped air escapes before edges seal.'},
+      {rate:300,target:1360,hold:10,purpose:'Tack Fuse peak — pieces stick where they touch while texture remains.'},
+      {rate:'AFAP',target:950,hold:60,purpose:'AFAP (9999) rapid cool to the annealing soak; hold to relieve internal stress. Cooling time depends on your kiln and is excluded from the duration and total.'},
+      {rate:200,target:800,hold:10,purpose:'Slow controlled cool through the annealing / strain range. Do not rush this segment.'},
+      {rate:300,target:100,hold:0,purpose:'Controlled cool to 100°F (38°C). Only then open the kiln.'}
+    ]},
+    full:{peak:1465,segs:[
+      {rate:250,target:1050,hold:30,purpose:'Heat past the thermal-shock range; hold lets layers equalize and begins the bubble squeeze.'},
+      {rate:250,target:1250,hold:20,purpose:'Bubble-squeeze hold — layers soften and settle so trapped air escapes before edges seal.'},
+      {rate:300,target:1465,hold:10,purpose:'Full Fuse peak — layers melt into one flat sheet with a smooth, glossy surface.'},
+      {rate:'AFAP',target:950,hold:60,purpose:'AFAP (9999) rapid cool to the annealing soak; hold to relieve internal stress. Cooling time depends on your kiln and is excluded from the duration and total.'},
+      {rate:200,target:800,hold:10,purpose:'Slow controlled cool through the annealing / strain range. Do not rush this segment.'},
+      {rate:300,target:100,hold:0,purpose:'Controlled cool to 100°F (38°C). Only then open the kiln.'}
+    ]}
+  };
+  var ANNEAL_TEMP=950, ANNEAL_HOLD=60;
+
+  function radio(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:null;}
+
+  function selection(){
+    return {
+      coe:parseInt(radio('coe'),10),
+      thickPreset:radio('thick'),
+      customValue:$('thick-custom').value,
+      process:$('process').value,
+      size:radio('size')
+    };
+  }
+
+  // A schedule is shown only for combinations with a directly reproduced
+  // manufacturer segment table. Everything else gets reasons, not numbers.
+  function unsupportedReasons(sel){
+    var reasons=[];
+    if(sel.coe!==96)reasons.push('COE 90 has no segment table reproduced in this tool, and COE 96 values are not converted into COE 90 values.');
+    if(customThickness)reasons.push('A custom thickness entry ('+(sel.customValue||'blank')+' mm) is not a published preset in this tool; thickness values are not interpolated or extrapolated. Choose the 3 mm or 6 mm preset if your piece is 1/4 inch or thinner.');
+    else if(sel.thickPreset!=='3'&&sel.thickPreset!=='6')reasons.push(sel.thickPreset+' mm is thicker than the 1/4 inch (about 6 mm) limit of the Oceanside Basic tables reproduced here.');
+    if(sel.size!=='standard')reasons.push('Large projects have no segment table reproduced in this tool; ramps are not slowed down by formula here.');
+    if(sel.process==='contour'||sel.process==='polish')reasons.push(PROCESS_NAME[sel.process]+' has no Oceanside Basic segment table reproduced in this tool.');
+    return reasons;
+  }
+
+  function closestSupported(sel){
+    var thick=(sel.thickPreset==='3'||sel.thickPreset==='6')&&!customThickness?sel.thickPreset:'6';
+    var process=SCHEDULES[sel.process]?sel.process:(sel.process==='polish'?'tack':'full');
+    return 'Closest combination with a published table shown in this tool: COE 96 · '+thick+' mm · Standard size · '+PROCESS_NAME[process]+'. That is a reference point only — do not fire a different glass, thickness, size or process on it as a substitute.';
+  }
+
+  function temp(f){return unit==='F'?Math.round(f)+'°F':Math.round((f-32)*5/9)+'°C';}
+  function rate(r){
+    if(r==='AFAP')return 'AFAP (9999)';
+    return unit==='F'?r+'°F/hr':Math.round(r*5/9)+'°C/hr';
+  }
+  function holdText(m){return m===0?'—':(m>=60?(Math.floor(m/60)+' hr'+(m%60?' '+(m%60)+' min':'')):m+' min');}
+  function fmtDuration(min){
+    var h=Math.floor(min/60),m=min%60;
+    if(h===0)return m+' min';
+    return h+' hr'+(m?' '+m+' min':'');
+  }
+
+  // Estimated minutes per segment from a 70°F start. The AFAP cooling ramp
+  // is kiln-dependent, so only its hold is counted.
+  function segmentMinutes(segs){
+    var prev=70;
+    return segs.map(function(s){
+      var mins=(s.rate==='AFAP')?s.hold:Math.round(Math.abs(s.target-prev)/s.rate*60+s.hold);
+      prev=s.target;
+      return mins;
+    });
+  }
+  function hasAFAP(segs){return segs.some(function(s){return s.rate==='AFAP';});}
+
+  var last=null;
+  function render(){
+    var sel=selection();
+    $('process-note').textContent=PROCESS_NOTE[sel.process];
+    $('unit-f').setAttribute('aria-pressed',unit==='F'?'true':'false');
+    $('unit-c').setAttribute('aria-pressed',unit==='C'?'true':'false');
+    $('copy-note').textContent='';
+
+    var reasons=unsupportedReasons(sel);
+    if(reasons.length){
+      last=null;
+      $('supported-wrap').hidden=true;
+      $('unsupported').hidden=false;
+      $('copy').disabled=true;
+      var thickLabel=customThickness?((sel.customValue||'—')+' mm custom'):sel.thickPreset+' mm';
+      $('summary-line').textContent='COE '+sel.coe+' · '+thickLabel+' · '+PROCESS_NAME[sel.process]+' · '+(sel.size==='large'?'Large':'Standard')+' size — no schedule shown.';
+      $('unsupported-reasons').textContent=reasons.join(' ');
+      $('unsupported-closest').textContent=closestSupported(sel);
+      return;
+    }
+
+    var sched=SCHEDULES[sel.process];
+    var mins=segmentMinutes(sched.segs);
+    var total=mins.reduce(function(a,b){return a+b;},0);
+    var afap=hasAFAP(sched.segs);
+    last={sel:sel,sched:sched,mins:mins,total:total,afap:afap};
+
+    $('supported-wrap').hidden=false;
+    $('unsupported').hidden=true;
+    $('copy').disabled=false;
+    $('summary-line').textContent='Oceanside Basic '+PROCESS_NAME[sel.process]+' table · COE 96 · '+sel.thickPreset+' mm (1/4 inch and thinner) · Standard size';
+    $('stat-peak').textContent=temp(sched.peak);
+    $('stat-anneal').textContent=temp(ANNEAL_TEMP)+' · '+holdText(ANNEAL_HOLD);
+    $('stat-total').textContent='≈ '+fmtDuration(total)+(afap?' + AFAP cooling':'');
+    $('stat-total-label').textContent=afap?'Estimated stated ramp + hold, excl. AFAP cooling*':'Estimated stated ramp + hold*';
+    $('th-rate').innerHTML='Rate ('+(unit==='F'?'°F/hr':'°C/hr')+')';
+    $('th-temp').innerHTML='Target ('+(unit==='F'?'°F':'°C')+')';
+
+    var body=$('schedule-body'); body.innerHTML='';
+    sched.segs.forEach(function(s,i){
+      var duration=(s.rate==='AFAP')
+        ? 'AFAP cooling excluded + '+holdText(s.hold)+' hold'
+        : '≈ '+fmtDuration(mins[i]);
+      var tr=document.createElement('tr');
+      var cells=[
+        ['Segment',(i+1)+'',''],
+        ['Rate',rate(s.rate),'num'],
+        ['Target',temp(s.target),'num'],
+        ['Hold',holdText(s.hold),'num'],
+        ['Est. duration',duration,'duration'],
+        ['Purpose',s.purpose,'purpose']
+      ];
+      cells.forEach(function(c){
+        var td=document.createElement('td');
+        td.setAttribute('data-label',c[0]);
+        if(c[2])td.className=c[2];
+        td.textContent=c[1];
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+
+    $('profile-note').textContent=(sel.process==='full')
+      ? 'Basic vs. Advanced: the Oceanside firing-schedule sheet prints two Full Fuse profiles side by side — a Basic 6-step profile and an Advanced 8-segment profile. The table above is the Basic 6-step profile exactly as published; it is not a consolidation. The 250°F warm-up hold (30 min) and the 250°F/hr to 1350–1370°F, 20 min step belong to the separate Advanced 8-segment profile, which this tool does not show — see the Oceanside firing guides linked below if you want that profile.'
+      : 'This is the Oceanside Basic 6-step '+PROCESS_NAME[sel.process]+' profile exactly as published — no segments have been merged or omitted.';
+    if(afap){
+      $('total-note').textContent='*Estimated total: the stated ramps and holds add up to about '+fmtDuration(total)+', plus the AFAP cooling segment separately — its speed depends on your kiln, so it is not included and this is not an exact finish time. Durations are estimated from a 70°F (21°C) start; check your controller manual for its AFAP setting.'
+        +(sel.process==='full'?' For comparison, this tool’s earlier v1 estimate of about 12 hr 2 min for Full Fuse came from its own, different segment structure with the AFAP drop assumed at about 500°F/hr added in — that assumed 500°F/hr is not part of the Oceanside table, is not included in the total above, and your kiln’s actual AFAP cooling rate will differ.':'');
+    }else{
+      $('total-note').textContent='*Estimated total: the stated ramps and holds add up to about '+fmtDuration(total)+'. This profile has no AFAP segment, but the total is still an estimate from a 70°F (21°C) start, not an exact finish time — your kiln may ramp or cool more slowly than programmed.';
+    }
+  }
+
+  document.querySelectorAll('input[name="coe"],input[name="size"]').forEach(function(el){el.addEventListener('change',render);});
+  document.querySelectorAll('input[name="thick"]').forEach(function(el){
+    el.addEventListener('change',function(){
+      customThickness=false;
+      $('thick-custom').value=el.value;
+      render();
+    });
+  });
+  $('thick-custom').addEventListener('input',function(){
+    customThickness=true;
+    document.querySelectorAll('input[name="thick"]').forEach(function(el){el.checked=false;});
+    render();
+  });
+  $('process').addEventListener('change',render);
+  $('unit-f').addEventListener('click',function(){unit='F';render();});
+  $('unit-c').addEventListener('click',function(){unit='C';render();});
+  $('reset').addEventListener('click',function(){location.reload();});
+  $('copy').addEventListener('click',function(){
+    if(!last){$('copy-note').textContent='No schedule to copy for this combination.';return;}
+    var sel=last.sel,sched=last.sched;
+    var lines=[
+      'Fused Glass Firing Schedule — Oceanside Basic '+PROCESS_NAME[sel.process]+', COE 96, '+sel.thickPreset+' mm (1/4 inch and thinner), Standard size',
+      'Peak '+temp(sched.peak)+' · Anneal '+temp(ANNEAL_TEMP)+' for '+holdText(ANNEAL_HOLD)+' · Estimated stated ramp + hold ≈ '+fmtDuration(last.total)+(last.afap?' + AFAP cooling (kiln-dependent, excluded)':'')
+    ];
+    sched.segs.forEach(function(s,i){
+      var duration=(s.rate==='AFAP')?'AFAP cooling excluded + '+holdText(s.hold)+' hold':'≈ '+fmtDuration(last.mins[i]);
+      lines.push((i+1)+'. '+rate(s.rate)+' to '+temp(s.target)+', hold '+holdText(s.hold)+', est. duration '+duration+' — '+s.purpose);
+    });
+    lines.push('Source: Oceanside Glass firing guides — https://www.oceansideglass.com/pages/firing-guides');
+    lines.push('Guideline starting point only — test in your kiln first. Do not open above 100°F (38°C).');
+    var done=function(){$('copy-note').textContent='Schedule copied — paste it into your kiln log.';};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lines.join('\n')).then(done,function(){$('copy-note').textContent='Copy failed in this browser — select the table text instead.';});
+    }else{
+      $('copy-note').textContent='Copy is not available in this browser — select the table text instead.';
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

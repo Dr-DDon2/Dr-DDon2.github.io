@@ -15,7 +15,7 @@ pages = ["index.html", "concrete/index.html", "seller-fee/index.html", "edpi/ind
          "pool-chemical/index.html", "dc-wire-gauge/index.html", "tile-grout/index.html",
          "epoxy-resin/index.html", "sprayer-mix/index.html", "guitar-chord-chart/index.html",
          "seating-chart/index.html", "printable-grid/index.html", "morse-braille/index.html",
-         "procion-dye/index.html",
+         "procion-dye/index.html", "fused-glass-kiln-firing-schedule-planner/index.html",
          "guides/index.html", "guides/concrete-bags-for-a-slab/index.html",
          "guides/deck-screws-and-board-spacing/index.html", "guides/etsy-fees-what-you-keep/index.html",
          "about/index.html", "contact/index.html",
@@ -25,7 +25,7 @@ TOOL_PAGES = ("concrete/", "seller-fee/", "edpi/", "trucking-profit/", "gravel-m
               "streamer-payout/", "3d-print-cost/", "exif-stripper/", "generator-watts/",
               "towing-payload/", "aquarium-stocking/", "pool-chemical/", "dc-wire-gauge/",
               "tile-grout/", "epoxy-resin/", "sprayer-mix/", "guitar-chord-chart/",
-              "seating-chart/", "printable-grid/", "morse-braille/", "procion-dye/")
+              "seating-chart/", "printable-grid/", "morse-braille/", "procion-dye/", "fused-glass-kiln-firing-schedule-planner/")
 # Editorial guides: the questions a visitor asks before they need a calculator. Longer
 # than a tool page's prose, and held to the same rule that every figure is checkable.
 GUIDE_PAGES = ("guides/concrete-bags-for-a-slab/", "guides/deck-screws-and-board-spacing/",
@@ -143,11 +143,11 @@ for f in ["sitemap.xml", "robots.txt", "favicon.svg", ".nojekyll",
 
 TOOLS = [t.rstrip('/') for t in TOOL_PAGES]
 
-# sitemap: 25 tool URLs, the guides hub and three guides, and the three site pages, all absolute
+# sitemap: 26 tool URLs, the guides hub and three guides, and the three site pages, all absolute
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
-if len(locs) != 33:
-    fail.append(f"sitemap has {len(locs)} URLs, expected 33")
+if len(locs) != 34:
+    fail.append(f"sitemap has {len(locs)} URLs, expected 34")
 for t in TOOLS:
     if f"https://dr-ddon2.github.io/{t}/" not in locs:
         fail.append(f"sitemap missing /{t}/")
@@ -299,11 +299,11 @@ for t in CONTENT_PAGES + (GUIDE_HUB,):
 
 # content and maintenance consistency
 about = (ROOT / "about/index.html").read_text(encoding="utf-8")
-if "twenty-five calculators" not in about:
-    fail.append("about page does not state twenty-five calculators")
+if "twenty-six calculators" not in about:
+    fail.append("about page does not state twenty-six calculators")
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-if "Twenty-five tools" not in readme:
-    fail.append("README does not state twenty-five tools")
+if "Twenty-six tools" not in readme:
+    fail.append("README does not state twenty-six tools")
 notfound = (ROOT / "404.html").read_text(encoding="utf-8")
 for t in TOOLS:
     if f'href="/{t}/"' not in notfound:
