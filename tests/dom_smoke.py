@@ -24,6 +24,7 @@ PAGES = {
     "tile-grout/index.html": ["tileHero", "kvTiles", "kvThinset", "kvGrout"],
     "epoxy-resin/index.html": ["epoxyHero", "kvA", "kvB", "kvGrams"],
     "sprayer-mix/index.html": ["sprayHero", "kvPerGal", "kvWater", "kvCoverage"],
+    "procion-dye/index.html": ["pmxHero", "kvWater", "kvSalt", "kvSoda"],
     "guitar-chord-chart/index.html": ["chordTitle", "kNotes", "noteList"],
     "seating-chart/index.html": ["scHero", "kGuests", "kSeats"],
     "printable-grid/index.html": ["gridHero", "kCols", "gridNote"],

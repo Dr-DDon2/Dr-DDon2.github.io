@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent verification for all 24 tools.
+"""Independent verification for all 25 tools.
 
 Expected values are calculated here, in Python, from the published formula and
 the raw inputs — not from the module's own intermediate numbers. Where a tool
@@ -27,7 +27,8 @@ MODULES = [
     ("calc-streamer.js", "Streamer"), ("calc-print3d.js", "Print3D"), ("exif-scan.js", "Exif"),
     ("calc-generator.js", "Generator"), ("calc-towing.js", "Towing"), ("calc-aquarium.js", "Aquarium"),
     ("calc-pool.js", "Pool"), ("calc-dcwire.js", "DcWire"), ("calc-epoxy.js", "Epoxy"),
-    ("calc-tile.js", "Tile"), ("calc-sprayer.js", "Sprayer"), ("guitar-chord.js", "Chord"),
+    ("calc-tile.js", "Tile"), ("calc-sprayer.js", "Sprayer"), ("calc-procion.js", "Procion"),
+    ("guitar-chord.js", "Chord"),
     ("seating-plan.js", "Seating"), ("grid-paper.js", "Grid"), ("signal-codec.js", "Signal"),
 ]
 parts = []
@@ -700,6 +701,72 @@ near("aq one angelfish equals about eight neon tetras", aqAngel, 8 * 1.5, 0.3)
 aqHarl = run("Aquarium.compute({tankMode:'volume',gallons:20,filterGph:100,species:[{id:'harlequin',qty:15}]})")
 near("aq 15 harlequin rasboras are 30 inches", aqHarl["inches"], 30, 1e-9)
 
+# ------------------------------------------------------- Procion MX immersion
+# The recipe is percentage-on-weight-of-fibre arithmetic, so every expectation
+# below is worked out here from the weights and percentages, not from the
+# module's own intermediate values. 370 g at 5% with a 4% stock is the worked
+# example printed in the CMU 62-150 full-immersion handout.
+WOF, DOS, STOCK, LIQUOR = 370.0, 0.05, 0.04, 20
+p = run("Procion.compute({weight:%r,dos:%r,form:'stock',stockPct:4,liquor:%r,deep:false})" % (WOF, DOS * 100, LIQUOR))
+near("pmx 370 g dye", p["dyeG"], WOF * DOS, 1e-9)
+near("pmx 370 g stock ml", p["stockMl"], WOF * DOS / STOCK, 1e-9)
+near("pmx 370 g water ml", p["waterMl"], WOF * LIQUOR, 1e-9)
+near("pmx 370 g salt", p["saltG"], WOF * 0.5, 1e-9)
+near("pmx 370 g soda ash", p["sodaG"], WOF * 0.09, 1e-9)
+near("pmx 370 g plain water is the bath less the stock", p["plainWaterMl"], WOF * LIQUOR - WOF * DOS / STOCK, 1e-9)
+near("pmx 370 g stock in litres", p["waterL"], WOF * LIQUOR / 1000, 1e-9)
+eq("pmx 370 g stock percentage", p["stockPct"], 4)
+# The handout's own numbers: 18.5 g of dye, 462.5 ml of 4% stock, 7.4 L water,
+# 185 g of salt and 33.3 g of soda ash.
+eq("pmx handout dye", round(p["dyeG"], 4), 18.5)
+eq("pmx handout stock", round(p["stockMl"], 4), 462.5)
+eq("pmx handout salt", round(p["saltG"], 4), 185.0)
+eq("pmx handout soda", round(p["sodaG"], 4), 33.3)
+
+# A pound of cotton at 8% black: the salt doubles and the bath is 25:1, the way
+# Jacquard's sheet is written (3 gallons per pound).
+LB = 453.59237
+b = run("Procion.compute({weight:1,weightUnit:'lb',dos:8,form:'stock',stockPct:4,liquor:25})")
+near("pmx 1 lb in grams", b["weightG"], LB, 1e-9)
+near("pmx black 8% dye", b["dyeG"], LB * 0.08, 1e-9)
+near("pmx black 8% stock", b["stockMl"], LB * 0.08 / STOCK, 1e-9)
+near("pmx black 8% salt doubles", b["saltG"], LB * 1.0, 1e-9)
+near("pmx black 8% soda", b["sodaG"], LB * 0.09, 1e-9)
+near("pmx black 8% 25:1 water", b["waterL"], LB * 25 / 1000, 1e-9)
+near("pmx double salt is exactly twice the standard", b["saltG"] / run("Procion.compute({weight:1,weightUnit:'lb',dos:2})")["saltG"], 2.0, 1e-12)
+
+# A three-colour recipe in parts: 0.5 + 2 + 1.5 = 4 parts, so 12.5 / 50 / 37.5%.
+c = run("""Procion.compute({weight:370,dos:5,form:'stock',stockPct:4,colors:[
+  {name:'Sun Yellow',parts:0.5},{name:'Mixing Blue',parts:2},{name:'Mixing Red',parts:1.5}]})""")
+parts = [0.5, 2, 1.5]
+total = sum(parts)
+for i, share in enumerate(parts):
+    near(f"pmx colour {i + 1} share", c["colors"][i]["sharePct"], share / total * 100, 1e-9)
+    near(f"pmx colour {i + 1} grams", c["colors"][i]["grams"], WOF * DOS * share / total, 1e-9)
+    near(f"pmx colour {i + 1} stock ml", c["colors"][i]["ml"], WOF * DOS * share / total / STOCK, 1e-9)
+near("pmx colours sum to the batch dye", sum(x["grams"] for x in c["colors"]), c["dyeG"], 1e-9)
+eq("pmx parts above 100 percent still split by share", round(sum(x["sharePct"] for x in c["colors"]), 9), 100)
+
+# Units and the liquor ratio must not change the dye, only the volume.
+g100 = run("Procion.compute({weight:100,dos:3.5})")
+oz100 = run("Procion.compute({weight:100/28.349523125,weightUnit:'oz',dos:3.5})")
+near("pmx ounces match grams", oz100["dyeG"], g100["dyeG"], 1e-9)
+near("pmx ounces match salt", oz100["saltG"], g100["saltG"], 1e-9)
+w10 = run("Procion.compute({weight:100,dos:2,liquor:10})")
+w40 = run("Procion.compute({weight:100,dos:2,liquor:40})")
+near("pmx 10:1 water", w10["waterMl"], 1000, 1e-9)
+near("pmx 40:1 water", w40["waterMl"], 4000, 1e-9)
+near("pmx liquor leaves the dye alone", w40["dyeG"], w10["dyeG"], 1e-12)
+near("pmx stock strength: 8% halve the millilitres", run("Procion.compute({weight:100,dos:4,form:'stock',stockPct:8})")["stockMl"], 50, 1e-9)
+
+# Empty and impossible inputs must return an error with no numbers attached,
+# which is what stops the page showing the previous batch's recipe.
+for expr in ("Procion.compute({weight:0,dos:2})", "Procion.compute({weight:100,dos:0})",
+             "Procion.compute({weight:'',dos:2})", "Procion.compute({weight:100,dos:'',form:'stock'})",
+             "Procion.compute({weight:100,dos:2,form:'stock',stockPct:15})"):
+    out = run(expr)
+    ok(f"pmx error without numbers: {expr}", "error" in out and "dyeG" not in out, str(out)[:80])
+
 # ---------------------------------------------------------------- boundary sweep
 # No compute may return NaN or Infinity for ordinary zero / negative / huge
 # inputs; it must either give a finite number or a readable error.
@@ -725,6 +792,7 @@ BOUNDS = [
     "Epoxy.compute({shape:'rect',length:0,width:0,depth:0,ratioA:0,ratioB:0})",
     "Tile.compute({mode:'area',area:0})",
     "Sprayer.compute({tankSize:0,mode:'perAcre',rate:0,gpa:0})",
+    "Procion.compute({weight:-3,dos:0,form:'stock',stockPct:0,liquor:0})",
     "Grid.compute({paper:'a4',cell:'custom',customValue:-1,margin:-1})",
 ]
 for expr in BOUNDS:

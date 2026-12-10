@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drive every tool once through its controls and look for broken output:
 page errors, console errors, NaN/Infinity in the rendered text, or a result
-panel that never updates. Also checks that the 24 tool pages initialise with a
+panel that never updates. Also checks that the 25 tool pages initialise with a
 non-empty headline.
 """
 import http.server, socketserver, threading, functools, pathlib, sys, os

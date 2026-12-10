@@ -3,7 +3,7 @@
 'use strict';
 
 function runAll(Concrete, Seller, Sens, Trucking, Gravel, Cobra, Ev, Stair, Battery, Streamer, Print3D, ExifScan,
-                Generator, Towing, Aquarium, Pool, DcWire, Epoxy, Tile, Sprayer,
+                Generator, Towing, Aquarium, Pool, DcWire, Epoxy, Tile, Sprayer, Procion,
                 Chord, Seating, Grid, Signal) {
   var pass = 0;
   var fails = [];
@@ -1732,6 +1732,91 @@ eq('A8 and it is the filtration note', a8.warnings[0].type, 'filtration');
   eq('M6 dashes', analysis.dashes, 3);
   eq('M6 words', analysis.words, 1);
   ok('M6 duration is positive', analysis.seconds > 0);
+
+
+  /* ---------------- 25. Procion MX immersion dyeing ---------------- */
+  var p1 = Procion.compute({ weight: 100, weightUnit: 'g', dos: 2, form: 'powder', liquor: 20 });
+  near('P1 dye for 100 g at 2%', p1.dyeG, 2, 1e-9);
+  near('P1 water at 20:1', p1.waterMl, 2000, 1e-9);
+  near('P1 water in litres', p1.waterL, 2, 1e-9);
+  near('P1 salt at 0.5 g/g', p1.saltG, 50, 1e-9);
+  near('P1 soda ash at 0.09 g/g', p1.sodaG, 9, 1e-9);
+  near('P1 4% stock volume', p1.stockMl, 50, 1e-9);
+  eq('P1 powder leaves the whole bath as water', p1.plainWaterMl, p1.waterMl);
+
+  var p2 = Procion.compute({ weight: 370, weightUnit: 'g', dos: 5, form: 'stock', stockPct: 4, liquor: 20, deep: false });
+  near('P2 dye for 370 g at 5%', p2.dyeG, 18.5, 1e-9);
+  near('P2 4% stock volume is 462.5 ml', p2.stockMl, 462.5, 1e-9);
+  near('P2 water', p2.waterMl, 7400, 1e-9);
+  near('P2 salt at the flat rate', p2.saltG, 185, 1e-9);
+  near('P2 soda ash', p2.sodaG, 33.3, 1e-9);
+  near('P2 stock counts toward the bath', p2.plainWaterMl, 7400 - 462.5, 1e-9);
+  var p2b = Procion.compute({ weight: 370, weightUnit: 'g', dos: 5, form: 'stock', stockPct: 4, liquor: 20 });
+  near('P2 a 5% shade doubles the salt by default', p2b.saltG, 370, 1e-9);
+
+  var p3 = Procion.compute({
+    weight: 370, dos: 5, form: 'stock', stockPct: 4,
+    colors: [{ name: 'Sun Yellow', parts: 0.5 }, { name: 'Mixing Blue', parts: 2 }, { name: 'Mixing Red', parts: 1.5 }]
+  });
+  eq('P3 three colours', p3.colors.length, 3);
+  near('P3 yellow share', p3.colors[0].sharePct, 12.5, 1e-9);
+  near('P3 blue share', p3.colors[1].sharePct, 50, 1e-9);
+  near('P3 red share', p3.colors[2].sharePct, 37.5, 1e-9);
+  near('P3 yellow grams', p3.colors[0].grams, 2.3125, 1e-9);
+  near('P3 blue grams', p3.colors[1].grams, 9.25, 1e-9);
+  near('P3 red grams', p3.colors[2].grams, 6.9375, 1e-9);
+  near('P3 yellow stock ml', p3.colors[0].ml, 57.8125, 1e-9);
+  near('P3 parts add up to the whole dye', p3.colors[0].grams + p3.colors[1].grams + p3.colors[2].grams, p3.dyeG, 1e-9);
+  var p3b = Procion.compute({ weight: 100, dos: 2, colors: [{ name: 'A', parts: 0 }, { name: '', parts: 0 }] });
+  eq('P3 empty rows fall back to one colour', p3b.colors.length, 1);
+  near('P3 fallback keeps the whole dye', p3b.colors[0].grams, p3b.dyeG, 1e-9);
+
+  var p4 = Procion.compute({ weight: 100, dos: 8, form: 'powder' });
+  eq('P4 black 8% doubles the salt', p4.saltFactor, 1);
+  near('P4 black salt', p4.saltG, 100, 1e-9);
+  ok('P4 deep shade is flagged', p4.saltExtra === true);
+  var p4b = Procion.compute({ weight: 100, dos: 2, form: 'powder', deep: true });
+  eq('P4 turquoise at 2% with the box ticked doubles the salt', p4b.saltFactor, 1);
+  var p4c = Procion.compute({ weight: 100, dos: 2, form: 'powder', deep: false });
+  eq('P4 medium 2% with the box clear keeps the salt', p4c.saltFactor, 0.5);
+  near('P4 medium salt', p4c.saltG, 50, 1e-9);
+  var p4d = Procion.compute({ weight: 100, dos: 4, form: 'powder' });
+  eq('P4 a 4% shade doubles the salt by default', p4d.saltFactor, 1);
+  var p4e = Procion.compute({ weight: 100, dos: 4, form: 'powder', deep: false });
+  eq('P4 unticking the box keeps the flat salt at 4%', p4e.saltFactor, 0.5);
+  near('P4 unticked salt', p4e.saltG, 50, 1e-9);
+
+  ok('P5 rejects zero fabric weight', !!Procion.compute({ weight: 0, dos: 2 }).error);
+  ok('P5 rejects an empty fabric weight', !!Procion.compute({ weight: '', dos: 2 }).error);
+  ok('P5 rejects zero depth of shade', !!Procion.compute({ weight: 100, dos: 0 }).error);
+  ok('P5 rejects an empty depth of shade', !!Procion.compute({ weight: 100, dos: '' }).error);
+  ok('P5 rejects a shade above what the fibre can take', !!Procion.compute({ weight: 100, dos: 25 }).error);
+  ok('P5 rejects a stock stronger than 10%', !!Procion.compute({ weight: 100, dos: 2, form: 'stock', stockPct: 20 }).error);
+  near('P5 no numbers leak out with the error', Procion.compute({ weight: 100, dos: 0 }).dyeG === undefined ? 1 : 0, 1, 0);
+
+  near('P6 a pound is 453.59237 g', Procion.compute({ weight: 1, weightUnit: 'lb', dos: 2 }).weightG, 453.59237, 1e-9);
+  near('P6 sixteen ounces is a pound', Procion.compute({ weight: 16, weightUnit: 'oz', dos: 2 }).weightG, 453.59237, 1e-6);
+  near('P6 a pound at 8% doubles the salt', Procion.compute({ weight: 1, weightUnit: 'lb', dos: 8 }).saltG, 453.59237, 1e-6);
+
+  var p7 = Procion.compute({ weight: 453.59237, dos: 8, form: 'stock', stockPct: 4, liquor: 25 });
+  near('P7 Jacquard 25:1 bath', p7.waterL, 11.3398, 0.001);
+  near('P7 black 8% dye', p7.dyeG, 36.287, 0.001);
+  near('P7 stock volume', p7.stockMl, 907.18, 0.01);
+
+  var p8 = Procion.compute({ weight: 100, dos: 4, form: 'stock', stockPct: 8 });
+  near('P8 8% stock halves the volume', p8.stockMl, 50, 1e-9);
+  near('P8 the dye is the same in either form', p8.dyeG, Procion.compute({ weight: 100, dos: 4 }).dyeG, 1e-9);
+
+  var p9 = Procion.compute({ weight: 100, dos: 2, liquor: '' });
+  eq('P9 a blank liquor ratio falls back to 20:1', p9.liquor, 20);
+  ok('P9 the fallback is noted', p9.notes.length > 0);
+  near('P9 fallback water', p9.waterMl, 2000, 1e-9);
+
+  var p10 = Procion.compute({ weight: 100, dos: 2 });
+  near('P10 cups of salt are approximate grams', p10.saltCups, 50 / 273, 1e-9);
+  near('P10 tablespoons of soda ash', p10.sodaTbsp, 9 / 14, 1e-9);
+  eq('P10 a plain shade has no colours to split', p10.colors.length, 1);
+  eq('P10 the default colour is unnamed', p10.colors[0].name, 'Dye');
 
 
   return { pass: pass, fails: fails };

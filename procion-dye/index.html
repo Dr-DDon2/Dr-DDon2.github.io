@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-6474421720659911">
+<title>Procion MX Immersion Dyeing Calculator — Dye, Salt &amp; Soda Ash</title>
+<meta name="description" content="Turn dry fabric weight and depth of shade into Procion MX dye, stock solution, water, non-iodized salt and soda ash for tub dyeing cotton, linen and rayon.">
+<link rel="canonical" href="https://dr-ddon2.github.io/procion-dye/">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Procion MX Immersion Dyeing Calculator — Dye, Salt &amp; Soda Ash">
+<meta property="og:description" content="Fabric weight and depth of shade into grams of dye or millilitres of stock, litres of water, salt and soda ash — with a multi-colour split.">
+<meta property="og:url" content="https://dr-ddon2.github.io/procion-dye/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129h">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');document.documentElement.setAttribute('data-theme',t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Procion MX Immersion Dyeing Calculator","url":"https://dr-ddon2.github.io/procion-dye/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate Procion MX dye powder or stock solution, water, non-iodized salt and soda ash for immersion dyeing cellulose fibres from the dry fabric weight and a depth of shade."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much Procion MX do I need for 100 g of fabric?","acceptedAnswer":{"@type":"Answer","text":"At 2% depth of shade, 2 g of dye powder — or 50 ml of a 4% stock solution. The arithmetic is fabric weight × depth of shade ÷ 100, so 100 × 2 ÷ 100 = 2 g. At 0.5% it is 0.5 g, at 4% it is 4 g, at 8% it is 8 g. Weigh the fabric dry: wet cotton can carry a third of its weight again in water, which would make every number here a third too big."}},
+{"@type":"Question","name":"Can I use iodized table salt?","acceptedAnswer":{"@type":"Answer","text":"Most instructions, Jacquard's included, ask for non-iodized salt. Pro Chemical & Dye note that iodized salt can be used in most situations without changing the result, because at half a gram of salt per gram of fabric the iodine is a rounding error. Plain non-iodized is the safe choice; avoid salt with anti-caking agents where you can, and never use a salt substitute, which is potassium chloride rather than sodium chloride."}},
+{"@type":"Question","name":"Why did my black or turquoise come out pale and blotchy?","acceptedAnswer":{"@type":"Answer","text":"Black and turquoise are the weakest Procion colours: they need more dye and more salt than their shade name suggests, and they exhaust slowly, so they need the full hour and steady stirring. Pale usually means too little dye or too much water. Blotchy means the cloth could not move freely, or the soda ash went in before the dye had a chance to level."}},
+{"@type":"Question","name":"What water temperature should immersion dyeing use?","acceptedAnswer":{"@type":"Answer","text":"Warm, about 40 °C (105 °F), which is the standard in both Jacquard's instructions and the CMU handouts. Procion MX reacts at room temperature, so boiling water is not needed and pushes the dye onto the fibre too fast to level. Very cold water slows the reaction, which is why a winter garage bath needs longer rather than more dye."}},
+{"@type":"Question","name":"How much water should the dye bath have?","acceptedAnswer":{"@type":"Answer","text":"20 times the dry fabric weight is the usual starting point, so 100 g of fabric in 2 litres. Jacquard's sheet works out closer to 25:1 — 3 gallons per pound. Less water means a more concentrated bath that exhausts faster, but no room for the cloth to move; more water gives a paler, slower result. Bulky items need 30:1 or more just to be covered."}},
+{"@type":"Question","name":"When do I add the soda ash?","acceptedAnswer":{"@type":"Answer","text":"After the dye has had 10 to 15 minutes to level on the fabric, never at the start. Soda ash starts the reaction, so adding it early fixes the dye where it happens to be. Dissolve it in a cup of hot water first, add it in two parts 15 minutes apart, and keep the bath moving for 45 to 60 minutes after the last addition."}},
+{"@type":"Question","name":"Do I have to prewash the fabric and test a swatch?","acceptedAnswer":{"@type":"Answer","text":"Both, yes. New cloth carries sizing, softener and factory oils that resist dye, so scour it first in hot water with a little Synthrapol or plain dish soap. Then dye a swatch of the same cloth with the same recipe: the colour you see wet is not the colour you get dry, and a weighing error that looks like nothing on a swatch is a whole garment you cannot undo."}}]}
+</script>
+<style>
+  .mix-row { display: grid; grid-template-columns: 1fr 84px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .mix-row input { min-width: 0; }
+  .mix-row .remove-color { padding: 9px 12px; line-height: 1; }
+  .color-out { margin: 6px 0 0; padding-left: 0; list-style: none; }
+  .color-out li { padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .93rem; }
+  .color-out li:last-child { border-bottom: 0; }
+  @media (max-width: 520px) { .mix-row { grid-template-columns: 1fr 64px auto; gap: 6px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#tools" class="nav-hub">All tools</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-panel">
+          <a href="/concrete/">Concrete slab &amp; bags</a>
+          <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+          <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+          <a href="/seller-fee/">Seller profit &amp; fees</a>
+          <a href="/trucking-profit/">Trucking cost per mile</a>
+          <a href="/streamer-payout/">Streamer payouts</a>
+          <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+          <a href="/ev-vs-gas/">EV vs gas</a>
+          <a href="/battery-runtime/">Battery runtime</a>
+          <a href="/3d-print-cost/">3D print cost</a>
+          <a href="/exif-stripper/">EXIF stripper</a>
+          <a href="/edpi/">Mouse sensitivity</a>
+          <a href="/generator-watts/">Generator wattage</a>
+          <a href="/towing-payload/">Towing &amp; payload</a>
+          <a href="/aquarium-stocking/">Aquarium stocking</a>
+          <a href="/pool-chemical/">Pool chemicals</a>
+          <a href="/dc-wire-gauge/">DC wire gauge</a>
+          <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+          <a href="/epoxy-resin/">Epoxy resin mix</a>
+          <a href="/sprayer-mix/">Sprayer tank mix</a>
+          <a href="/procion-dye/" aria-current="page">Procion MX dyeing</a>
+          <a href="/guitar-chord-chart/">Guitar chord diagrams</a>
+          <a href="/seating-chart/">Seating chart planner</a>
+          <a href="/printable-grid/">Printable grid paper</a>
+          <a href="/morse-braille/">Morse, Braille &amp; NATO</a>
+        </div>
+      </details>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Procion MX immersion dyeing calculator</nav>
+      <h1>Procion MX Immersion Dyeing Calculator</h1>
+      <p>Procion MX does not sit on cotton — it reacts with it, and only in a warm alkaline bath with enough salt to push the dye out of the water and into the fibre. How much dye, salt and soda ash that takes is a percentage of the fabric's dry weight, which is why a recipe copied from a forum for someone else's shirt so rarely matches. Weigh the fabric, pick a depth of shade, and this page returns the dye, the stock solution, the water, the salt and the soda ash for your own batch.</p>
+    </div>
+
+    <div class="tool-layout">
+      <!-- INPUTS -->
+      <section class="panel" aria-labelledby="pmx-input-h">
+        <h2 id="pmx-input-h">Your fabric and the shade</h2>
+
+        <div class="field">
+          <label for="wof">Dry fabric weight (WOF)</label>
+          <div class="input-group">
+            <input id="wof" type="number" inputmode="decimal" min="0" step="1" value="100">
+            <select id="wofUnit" aria-label="Weight unit">
+              <option value="g" selected>grams</option>
+              <option value="oz">ounces</option>
+              <option value="lb">pounds</option>
+            </select>
+          </div>
+          <p class="hint">Weigh the cloth dry, before soaking. Wet cotton can carry a third of its weight again in water, and every number below is a share of this one.</p>
+        </div>
+
+        <div class="field">
+          <label for="dos">Depth of shade (DOS %)</label>
+          <div class="chips" id="dosChips" role="group" aria-label="Depth of shade presets">
+            <button class="chip" type="button" data-dos="0.5">Pastel 0.5%</button>
+            <button class="chip" type="button" data-dos="1">Light 1%</button>
+            <button class="chip is-active" type="button" data-dos="2">Medium 2%</button>
+            <button class="chip" type="button" data-dos="4">Dark 4%</button>
+            <button class="chip" type="button" data-dos="8">Black 8%</button>
+          </div>
+          <div class="input-group" style="margin-top:8px">
+            <input id="dos" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2" aria-label="Custom depth of shade percent">
+            <select aria-label="Unit" disabled><option>% of WOF</option></select>
+          </div>
+          <p class="hint">Percent of the dry fabric weight, not of the water. 2% is a solid medium, 4% a true dark, 8% black on cotton.</p>
+        </div>
+
+        <div class="field">
+          <label for="stockPct">Dye measured as</label>
+          <div class="segmented" role="group" aria-label="Dye form">
+            <label><input type="radio" name="dyeForm" value="powder" checked><span>Powder</span></label>
+            <label><input type="radio" name="dyeForm" value="stock"><span>Stock solution</span></label>
+          </div>
+          <div class="input-group" id="stockWrap" style="margin-top:8px" hidden>
+            <input id="stockPct" type="number" inputmode="decimal" min="0.5" max="10" step="0.5" value="4" aria-label="Stock solution strength percent">
+            <select aria-label="Unit" disabled><option>% stock</option></select>
+          </div>
+          <p class="hint">Powder is weighed in grams. A stock solution is dye dissolved in water — 4% means 4 g of dye per 100 ml — and is easier to measure for pale shades and small batches.</p>
+        </div>
+
+        <div class="check">
+          <input type="checkbox" id="deepShade">
+          <label for="deepShade">Deep blue, black or turquoise — use double salt</label>
+        </div>
+        <p class="hint" style="margin-top:0">Switches itself on at 4% depth and above. A tick you make or clear by hand stands until you press a shade preset.</p>
+
+        <h2 style="margin-top:22px">The bath</h2>
+        <div class="field">
+          <label for="liquor">Liquor ratio (water : fabric)</label>
+          <div class="input-group">
+            <input id="liquor" type="number" inputmode="decimal" min="1" max="60" step="1" value="20">
+            <select aria-label="Unit" disabled><option>: 1</option></select>
+          </div>
+          <p class="hint">20:1 means 20 ml of water per gram of fabric — 100 g in 2 litres. Bulkier pieces need 30:1 or more to move freely.</p>
+        </div>
+
+        <h3>Split between colours</h3>
+        <p class="hint" style="margin-top:0">Optional. Leave one row for a solid shade, or add rows and give each colour a number of parts; the dye is divided in those proportions.</p>
+        <div id="colorList">
+          <div class="mix-row">
+            <input type="text" value="Colour 1" aria-label="Colour name">
+            <input type="number" value="1" min="0" step="0.5" aria-label="Parts">
+            <button class="btn btn-ghost remove-color" type="button" aria-label="Remove this colour">×</button>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="addColor">+ Add colour</button>
+
+        <div class="note">
+          <strong>Why the numbers look small.</strong> Dye is a percentage of the fabric, not of the water: 100 g of cotton at 2% takes 2 g of dye powder, and that little powder colours it a solid medium. Salt and soda ash are the same kind of number — 0.5 g and 0.09 g per gram of fabric — because they work on the fibre, not on the volume of the bath.
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel result-hero results" aria-live="polite" aria-labelledby="pmx-result-h">
+        <span class="label" id="pmx-result-h">Dye for this batch</span>
+        <div class="big-number" id="pmxHero">—</div>
+        <div class="big-sub" id="pmxSub">Enter the fabric weight and depth of shade</div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Water</div><div class="k-value" id="kvWater">— <small>L</small></div></div>
+          <div class="kpi"><div class="k-label">Non-iodized salt</div><div class="k-value" id="kvSalt">— <small>g</small></div></div>
+          <div class="kpi"><div class="k-label">Soda ash</div><div class="k-value" id="kvSoda">— <small>g</small></div></div>
+          <div class="kpi"><div class="k-label">Stock solution</div><div class="k-value" id="kvStock">— <small>ml</small></div></div>
+        </div>
+
+        <h2 style="margin-top:22px">Colours in the bath</h2>
+        <ul class="color-out" id="colorOut"></ul>
+
+        <h2 style="margin-top:22px">Mixing order</h2>
+        <ol style="padding-left:1.2rem;line-height:1.65">
+          <li>Fill the bath with warm water, about 40&nbsp;°C (105&nbsp;°F), to the water figure above. If you are using a stock solution, hold that volume back from the water and add it with the dye.</li>
+          <li>Dissolve the salt, then stir in the dye powder or the stock solution you held back.</li>
+          <li>Add the pre-wetted fabric and stir for 10 to 15 minutes so the dye levels.</li>
+          <li>Dissolve the soda ash in a cup of hot water, add it in two parts 15 minutes apart, and keep the bath moving for 45 to 60 minutes after the last addition.</li>
+          <li>Rinse cool, then progressively warmer, then wash with a little mild detergent, and dry.</li>
+        </ol>
+
+        <div class="note" id="pmxNote"></div>
+        <div class="note" id="pmxError" hidden style="border-left-color:var(--bad)"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true"><!-- reserved ad space, no ad code until the site is approved --></div>
+
+    <section class="prose">
+      <h2>What this calculator works out</h2>
+      <p>Immersion — tub — dyeing is the plainest way to colour a piece of cloth: one bath, one piece, enough time and stirring. It is also the way that punishes guesswork most, because the amounts are all tied to the weight of the fabric. Procion MX is a fibre-reactive dye, which means it forms a chemical bond with cellulose; the salt drives the dye out of the water and onto the fibre, and the soda ash raises the pH so the bond can form. Get the dye right and the salt short and the colour comes out pale and dusty. Get the dye right and the soda ash in too early and it comes out blotchy, fixed where it landed before it had a chance to spread.</p>
+      <p>So the page takes two numbers you actually know — the dry weight of the fabric, and how dark you want the result — and returns the four things you have to measure: dye (as powder, or as millilitres of a stock solution), water, non-iodized salt and soda ash. It also splits the dye between two or three colours by parts, which is how every dye supplier writes a recipe and how nobody's first attempt at a mixed shade goes.</p>
+
+      <h2>The four numbers</h2>
+      <div class="formula">dye (g)      = fabric weight (g) × depth of shade (%) ÷ 100
+stock (ml)   = dye (g) ÷ (stock strength (%) ÷ 100)
+water (ml)   = fabric weight (g) × liquor ratio
+salt (g)     = fabric weight (g) × 0.5      (1.0 for deep blue, black, turquoise)
+soda ash (g) = fabric weight (g) × 0.09
+
+examples at 4% stock:
+100 g at 2%  →  2.0 g dye, 50 ml stock, 2.0 L water, 50 g salt, 9 g soda ash
+370 g at 5%  →  18.5 g dye, 462.5 ml stock, 7.4 L water, 185 g salt (370 g deep), 33.3 g soda ash</div>
+      <p>Depth of shade is the one number people misread. It is the weight of dye as a percentage of the weight of the <em>fabric</em>, not of the water and not of the dye powder you happen to have. One gram of dye on 100 g of cotton is 1%; the same gram on 50 g of cotton is 2%, and twice as dark. This is also why the same recipe gives a different result on a heavier cloth: a metre of canvas and a metre of muslin are not the same job.</p>
+      <p>The stock solution is just a way of measuring small amounts accurately. Four grams of dye powder in 100 ml of water is a 4% stock; 1 ml of it carries 0.04 g of dye, so a 0.5% shade on 100 g of fabric — half a gram of dye — is 12.5 ml of stock from a syringe instead of a pinch from a teaspoon. Stock solutions keep for a few days in a sealed jar in the dark, and they are the reason a dyer can reproduce a shade exactly instead of approximating it.</p>
+
+      <h2>Worked example: 370 g of cotton at 5%</h2>
+      <div class="example">
+        <div class="ex-head">The bath behind a two-thirds-of-a-yard piece</div>
+        <p>Say the fabric weighs 370 g dry and you want a 5% shade — a proper dark. The dye is 370 × 5 ÷ 100 = 18.5 g. Made up as a 4% stock that is 18.5 ÷ 0.04 = 462.5 ml, so a 500 ml jar and a measuring cylinder do the whole job. Water at 20:1 is 370 × 20 = 7,400 ml, or 7.4 litres, and soda ash is 370 × 0.09 = 33.3 g.</p>
+        <p>Salt is where the two conventions part: at 5% this page treats the shade as deep and doubles it to 370 g, while the flat CMU rate of 0.5 g per gram gives 185 g. Untick the deep-shade box if you want the leaner figure. Because the stock is mostly water, count it toward the bath either way: measure 7,400 − 462.5 = 6,937.5 ml of plain water and add the 462.5 ml of stock to it. Those dye figures are the ones printed in the CMU textile programme's immersion handout, down to the millilitre.</p>
+      </div>
+      <p>At that size most kitchens have nothing big enough except a 20 litre bucket, which is exactly what the 7.4 litres needs — a bath that fills the container to the brim cannot be stirred without slopping, and a bath in a bucket three times too big cools and dilutes. If the piece is bulkier than the ratio allows, raise the ratio rather than cramming it in: a jumper at 7.4 litres is a jumper with a crease down the middle that never takes dye.</p>
+
+      <h2>Why black and turquoise take double salt</h2>
+      <p>Salt is an electrolyte. In the bath it shields the negative charges that keep dye molecules away from the negative surface of the cotton, and the more salt there is, the harder the dye is pushed onto the fibre. Pale and medium shades exhaust happily with the ordinary amount. Black, navy and turquoise sit at the other end: they need a great deal of dye to look right, they exhaust slowly, and the dye that is left in the bath at the end is dye you paid for and did not get onto the cloth. Jacquard's own instructions say to use twice as much salt for a deep blue or a full black, added in two parts 15 minutes apart. That is what the deep-shade switch does here: 1.0 g of salt per gram of fabric instead of 0.5, and it switches itself on at 4% depth of shade because that is where shades start needing the help.</p>
+
+      <h2>Worked example: black on a pound of cotton</h2>
+      <div class="example">
+        <div class="ex-head">1 lb (454 g) at 8%, a wetter bath</div>
+        <p>454 g at 8% needs 36.3 g of dye — a heaped tablespoon and a half, which is why nobody weighs black by the teaspoon. At 4% stock that is 907 ml. Salt doubles to 454 g, about 1.7 cups, and soda ash is 40.8 g. Jacquard's own sheet works at 3 gallons per pound, close to 25:1, which is 11.3 litres; at the 20:1 default the same piece gets 9.1 litres and needs more stirring to compensate.</p>
+      </div>
+      <p>Two things about black are worth knowing before the dye goes in. The first is that black is not one colour: it is usually a mixture of several dyes, and the mixture exhausts at different rates, so a black that is not stirred enough comes out greenish or brownish in the creases. The second is that black looks lighter wet than dry and lighter on the first wash than after a week, so a swatch that looks black on the line is not proof that the garment will.</p>
+
+      <h2>Mixing two or three colours</h2>
+      <p>Dye recipes are written in parts: 0.5 part yellow, 2 parts blue, 1.5 parts red, totalling 4 parts. The parts are shares of the total dye, not of the bath, so the arithmetic is one extra division. On 370 g at 5% the total is 18.5 g of dye: yellow is 0.5 ÷ 4 = 12.5% of it, 2.31 g, or 58 ml of 4% stock; blue is 50%, 9.25 g, 231 ml; red is 37.5%, 6.94 g, 173 ml. The handout rounds that last one to 174 ml, which is the same number to the nearest millilitre.</p>
+      <p>Add the colours to the bath separately rather than premixed in one jug if you are checking a recipe for the first time: a mistake in one colour is then a mistake you can see, rather than a mystery shade you have to throw away. Premix once you know the recipe and want to repeat it.</p>
+
+      <h2>Salt and soda ash: two published conventions</h2>
+      <p>It is worth being straight about this. The two best-known sets of immersion instructions do not agree on the auxiliaries, and whichever you follow, you should know which one it is. This page follows the percentage method taught in CMU's textile programme: 0.5 g of non-iodized salt and 0.09 g of soda ash per gram of dry fabric, water at 20 times the fabric weight, stock solutions at 4%. Jacquard's immersion sheet, written per pound of fabric in 3 gallons of water, asks for 1½ cups of salt — roughly 410 g — for pale to medium shades, 2 cups for darker, and 3 cups for the darkest, with ¼ to ⅓ cup of soda ash. Per gram of fabric that is about 0.9 g of salt and 0.12 to 0.15 g of soda ash, so Jacquard's sheet is heavier on both, most of all on black.</p>
+      <p>Neither is wrong. Salt and soda ash are cheap and forgiving, and running short of them costs you colour while running over costs you a longer rinse. The deep-shade switch here sits between the two conventions at 1.0 g of salt per gram, which follows Jacquard's instruction to double the salt for deep blue and black without going all the way to its darkest formula. If a black comes out grey with this recipe, add salt before you add dye: the dye is already in the bath, it just has not been pushed onto the fibre.</p>
+
+      <h2>What goes wrong, and which number to change</h2>
+      <ul>
+        <li><strong>Pale and even.</strong> Too little dye for the weight, or too much water for the dye to find the fibre. Weigh the fabric again, then raise the depth of shade rather than the salt.</li>
+        <li><strong>Pale in the creases, dark on the folds.</strong> The fabric could not move. A bigger bath, less in it, and stirring every few minutes.</li>
+        <li><strong>Blotchy, with hard edges.</strong> Soda ash went in before the dye had levelled, or it went in as crystals and burned a spot. Dissolve it first, and add it after 10 to 15 minutes.</li>
+        <li><strong>Beautiful in the bath, much lighter when dry.</strong> Normal — wet cloth reads darker — but a big drop means the dye never fixed, usually because the bath was cold or the soda ash was short.</li>
+        <li><strong>Colour that bleeds in the wash weeks later.</strong> The bond did not form or the cloth was not rinsed enough. Hot wash with a little Synthrapol after dyeing, and a longer fixation next time.</li>
+        <li><strong>Hard water, or a well.</strong> Calcium competes with the dye for the fibre. A water softener or a litre of distilled water in a small bath helps; in a hard-water area, expect to go a shade darker.</li>
+        <li><strong>Old dye.</strong> Procion powder absorbs moisture and loses strength over a year or two in a humid cupboard. If a familiar recipe suddenly comes out pale, suspect the jar before the arithmetic.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>How much Procion MX do I need for 100 g of fabric?</summary>
+        <div class="faq-body"><p>At 2% depth of shade, 2 g of dye powder — or 50 ml of a 4% stock solution. The arithmetic is fabric weight × depth of shade ÷ 100, so 100 × 2 ÷ 100 = 2 g. At 0.5% it is 0.5 g, at 4% it is 4 g, at 8% it is 8 g. Weigh the fabric dry: wet cotton can carry a third of its weight again in water, which would make every number here a third too big.</p></div>
+      </details>
+      <details class="faq"><summary>Can I use iodized table salt?</summary>
+        <div class="faq-body"><p>Most instructions, Jacquard's included, ask for non-iodized salt. Pro Chemical &amp; Dye note that iodized salt can be used in most situations without changing the result, because at half a gram of salt per gram of fabric the iodine is a rounding error. Plain non-iodized is the safe choice; avoid salt with anti-caking agents where you can, and never use a salt substitute, which is potassium chloride rather than sodium chloride.</p></div>
+      </details>
+      <details class="faq"><summary>Why did my black or turquoise come out pale and blotchy?</summary>
+        <div class="faq-body"><p>Black and turquoise are the weakest Procion colours: they need more dye and more salt than their shade name suggests, and they exhaust slowly, so they need the full hour and steady stirring. Pale usually means too little dye or too much water. Blotchy means the cloth could not move freely, or the soda ash went in before the dye had a chance to level.</p></div>
+      </details>
+      <details class="faq"><summary>What water temperature should immersion dyeing use?</summary>
+        <div class="faq-body"><p>Warm, about 40 °C (105 °F), which is the standard in both Jacquard's instructions and the CMU handouts. Procion MX reacts at room temperature, so boiling water is not needed and pushes the dye onto the fibre too fast to level. Very cold water slows the reaction, which is why a winter garage bath needs longer rather than more dye.</p></div>
+      </details>
+      <details class="faq"><summary>How much water should the dye bath have?</summary>
+        <div class="faq-body"><p>20 times the dry fabric weight is the usual starting point, so 100 g of fabric in 2 litres. Jacquard's sheet works out closer to 25:1 — 3 gallons per pound. Less water means a more concentrated bath that exhausts faster, but no room for the cloth to move; more water gives a paler, slower result. Bulky items need 30:1 or more just to be covered.</p></div>
+      </details>
+      <details class="faq"><summary>When do I add the soda ash?</summary>
+        <div class="faq-body"><p>After the dye has had 10 to 15 minutes to level on the fabric, never at the start. Soda ash starts the reaction, so adding it early fixes the dye where it happens to be. Dissolve it in a cup of hot water first, add it in two parts 15 minutes apart, and keep the bath moving for 45 to 60 minutes after the last addition.</p></div>
+      </details>
+      <details class="faq"><summary>Do I have to prewash the fabric and test a swatch?</summary>
+        <div class="faq-body"><p>Both, yes. New cloth carries sizing, softener and factory oils that resist dye, so scour it first in hot water with a little Synthrapol or plain dish soap. Then dye a swatch of the same cloth with the same recipe: the colour you see wet is not the colour you get dry, and a weighing error that looks like nothing on a swatch is a whole garment you cannot undo.</p></div>
+      </details>
+
+      <h2>Before you dye</h2>
+      <p>Weigh, prewash, and weigh again dry. Have the salt dissolved before the dye goes in and the soda ash dissolved before it goes near the bath, because both dissolve slowly and a crystal sitting against the cloth leaves a mark that no amount of rinsing removes. Keep a bucket of clean water and a pair of gloves beside the dye bath, work somewhere the splash does not matter, and write down what you used: the weight, the shade, the salt, the lot number of the dye. Reproducing a colour next month is a great deal easier with a note than with a memory.</p>
+      <p class="small muted">These figures are estimates from published immersion recipes, not a guarantee of colour. Dye strength varies by colour, by batch and by how the powder has been stored; water hardness, temperature and fabric preparation all move the result. Always dye a swatch of the same cloth with the same recipe before the real piece, and follow the instructions that come with your dye where they differ from this page.</p>
+
+      <div class="related">
+        <a href="/sprayer-mix/"><strong>Sprayer tank mix</strong><small>The same dose-per-volume arithmetic, outdoors</small></a>
+        <a href="/epoxy-resin/"><strong>Epoxy resin mix</strong><small>Parts and ratios, split into two components</small></a>
+        <a href="/pool-chemical/"><strong>Pool chlorine &amp; pH</strong><small>Dosing a volume of water to a target</small></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TB</span><span class="brand-name">Toolbench</span></a>
+        <p>Free calculators for building, selling, driving and gaming. No sign-up, no tracking, no cost.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="/concrete/">Concrete slab &amp; bags</a>
+        <a href="/gravel-mulch/">Gravel, mulch &amp; decking</a>
+        <a href="/stair-roof/">Stairs &amp; roof pitch</a>
+        <a href="/seller-fee/">Seller profit &amp; fees</a>
+        <a href="/trucking-profit/">Trucking cost per mile</a>
+        <a href="/streamer-payout/">Twitch, YouTube &amp; Kick payouts</a>
+        <a href="/cobra-vs-aca/">COBRA vs ACA</a>
+        <a href="/ev-vs-gas/">EV vs gas</a>
+        <a href="/battery-runtime/">Battery runtime</a>
+        <a href="/3d-print-cost/">3D print cost &amp; AMS waste</a>
+        <a href="/exif-stripper/">EXIF &amp; metadata stripper</a>
+        <a href="/edpi/">Mouse sensitivity &amp; eDPI</a>
+        <a href="/generator-watts/">Generator wattage &amp; surge</a>
+        <a href="/towing-payload/">Towing, tongue &amp; payload</a>
+        <a href="/aquarium-stocking/">Aquarium stocking &amp; filter</a>
+        <a href="/pool-chemical/">Pool chlorine &amp; pH</a>
+        <a href="/dc-wire-gauge/">12V DC wire gauge</a>
+        <a href="/tile-grout/">Tile, thinset &amp; grout</a>
+        <a href="/epoxy-resin/">Epoxy resin mix</a>
+        <a href="/sprayer-mix/">Sprayer tank mix</a>
+        <a href="/procion-dye/">Procion MX dye calculator</a>
+        <a href="/guitar-chord-chart/">Guitar chord diagram maker</a>
+        <a href="/seating-chart/">Event seating chart planner</a>
+        <a href="/printable-grid/">Printable graph &amp; Aida grid</a>
+        <a href="/morse-braille/">Morse, Braille &amp; NATO studio</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Toolbench. Results are estimates — verify before you buy materials or set a price.</span>
+      <span>Built as a static site.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/calc-procion.js?v=20261210a"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var P = window.ProcionCalc;
+
+  function fmt(n, d) {
+    if (n === null || n === undefined || !isFinite(n)) return '—';
+    var p = Math.pow(10, d === undefined ? 0 : d);
+    var v = Math.round(n * p) / p;
+    var s = String(v);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = parts[0];
+    if (d > 0) {
+      var frac = parts[1] || '';
+      while (frac.length < d) frac += '0';
+      out += '.' + frac;
+    }
+    return (neg ? '-' : '') + out;
+  }
+  function grams(n) {
+    if (n >= 100) return fmt(n, 0) + ' g';
+    if (n >= 10) return fmt(n, 1) + ' g';
+    return fmt(n, 2) + ' g';
+  }
+  function litres(n) {
+    return n >= 1 ? fmt(n, 2) + ' L' : fmt(n * 1000, 0) + ' ml';
+  }
+  function stockText(n) {
+    var s = fmt(n, n >= 1000 ? 0 : 1);
+    return s.replace(/\.0$/, '') + ' ml';
+  }
+  function title(name) {
+    return String(name || '').trim() || 'Colour';
+  }
+
+  /* Presets set the whole shade, including the salt that goes with it: dark and
+     black switch extra salt on, pastel, light and medium switch it off. Typing a
+     depth into the box follows the same rule, but a tick or untick made by hand
+     stands until the next preset is pressed. */
+  var deepTouched = false;
+  function syncDeep() {
+    if (deepTouched) return;
+    var dos = Number($('dos').value);
+    $('deepShade').checked = dos > 0 && dos >= P.DEEP_DOS;
+  }
+  function applyPreset(dos) {
+    $('dos').value = String(dos);
+    deepTouched = false;
+    syncDeep();
+    syncChips();
+    render();
+  }
+  function syncChips() {
+    var chips = document.querySelectorAll('#dosChips .chip');
+    var current = Number($('dos').value);
+    for (var i = 0; i < chips.length; i++) {
+      var on = Math.abs(Number(chips[i].getAttribute('data-dos')) - current) < 1e-9;
+      chips[i].classList.toggle('is-active', on);
+    }
+  }
+
+  function readColors() {
+    var rows = document.querySelectorAll('#colorList .mix-row');
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var nameEl = rows[i].querySelector('input[type="text"]');
+      var partEl = rows[i].querySelector('input[type="number"]');
+      out.push({ name: nameEl ? nameEl.value : '', parts: partEl ? partEl.value : 0 });
+    }
+    return out;
+  }
+
+  function clearOutputs() {
+    $('pmxHero').textContent = '—';
+    $('kvWater').innerHTML = '— <small>L</small>';
+    $('kvSalt').innerHTML = '— <small>g</small>';
+    $('kvSoda').innerHTML = '— <small>g</small>';
+    $('kvStock').innerHTML = '— <small>ml</small>';
+    $('colorOut').innerHTML = '';
+    $('pmxNote').textContent = '';
+  }
+
+  function render() {
+    var form = document.querySelector('input[name="dyeForm"]:checked');
+    form = form ? form.value : 'powder';
+    $('stockWrap').hidden = form !== 'stock';
+
+    var r = P.compute({
+      weight: $('wof').value,
+      weightUnit: $('wofUnit').value,
+      dos: $('dos').value,
+      form: form,
+      stockPct: $('stockPct').value,
+      liquor: $('liquor').value,
+      deep: $('deepShade').checked,
+      colors: readColors()
+    });
+
+    var errBox = $('pmxError');
+    if (r.error) {
+      errBox.hidden = false;
+      errBox.textContent = r.error;
+      $('pmxSub').textContent = r.error;
+      clearOutputs();
+      return;
+    }
+    errBox.hidden = true;
+
+    var dose = form === 'stock'
+      ? stockText(r.stockMl) + ' of ' + fmt(r.stockPct, 0).replace(/\.0$/, '') + '% stock'
+      : grams(r.dyeG);
+    $('pmxHero').textContent = dose;
+    $('pmxSub').textContent = fmt(r.weightG, 0) + ' g of fabric at ' + fmt(r.dos, 1).replace(/\.0$/, '') + '% depth of shade'
+      + (form === 'stock' ? ' — ' + grams(r.dyeG) + ' of dye in total' : '');
+
+    $('kvWater').innerHTML = fmt(r.waterL, 2) + ' <small>L</small>';
+    $('kvSalt').innerHTML = grams(r.saltG) + ' <small>· ' + fmt(r.saltCups, 2) + ' cup</small>';
+    $('kvSoda').innerHTML = grams(r.sodaG) + ' <small>· ' + fmt(r.sodaTbsp, 1) + ' tbsp</small>';
+    $('kvStock').innerHTML = stockText(r.stockMl) + ' <small>at ' + fmt(r.stockPct, 0).replace(/\.0$/, '') + '%</small>';
+
+    var list = $('colorOut');
+    list.innerHTML = '';
+    for (var i = 0; i < r.colors.length; i++) {
+      var c = r.colors[i];
+      var named = !/^(Colour \d+|Dye)$/.test(title(c.name));
+      var li = document.createElement('li');
+      li.textContent = (named ? title(c.name) : (r.colors.length === 1 ? 'One colour' : 'Colour ' + (i + 1)))
+        + ': ' + grams(c.grams)
+        + (form === 'stock' ? ' (' + stockText(c.ml) + ' of stock)' : '')
+        + (r.colors.length === 1 ? ' — the whole batch, no split needed'
+          : ' · ' + fmt(c.sharePct, 0) + '% of the dye');
+      list.appendChild(li);
+    }
+
+    var notes = [];
+    if (form === 'stock') {
+      notes.push('The stock solution is mostly water, so count it toward the bath: ' + stockText(r.stockMl)
+        + ' of stock plus ' + litres(r.plainWaterL) + ' of plain water makes the ' + litres(r.waterL) + ' bath.');
+    }
+    if (r.saltExtra) {
+      notes.push('Salt is doubled to ' + fmt(r.saltFactor, 1) + ' g per gram of fabric for a deep shade — add it in two parts 15 minutes apart.');
+    } else {
+      notes.push('Salt is at the standard ' + fmt(r.saltFactor, 1) + ' g per gram of fabric. Tick the deep-shade box for black, navy or turquoise.');
+    }
+    for (var n = 0; n < r.notes.length; n++) notes.push(r.notes[n]);
+    $('pmxNote').innerHTML = notes.map(function (t) { return '· ' + t; }).join('<br>');
+  }
+
+  /* Chips are found by class, which the page always has; the guard keeps a
+     stripped-down renderer from throwing. */
+  var chips = document.querySelectorAll('#dosChips .chip');
+  for (var ci = 0; ci < chips.length; ci++) {
+    chips[ci].addEventListener('click', function () {
+      applyPreset(this.getAttribute('data-dos'));
+    });
+  }
+
+  var addBtn = $('addColor');
+  if (addBtn) {
+    addBtn.addEventListener('click', function () {
+      var row = document.createElement('div');
+      row.className = 'mix-row';
+      row.innerHTML = '<input type="text" aria-label="Colour name" placeholder="Colour name">'
+        + '<input type="number" value="1" min="0" step="0.5" aria-label="Parts">'
+        + '<button class="btn btn-ghost remove-color" type="button" aria-label="Remove this colour">×</button>';
+      $('colorList').appendChild(row);
+      render();
+    });
+  }
+
+  var listEl = $('colorList');
+  if (listEl) {
+    listEl.addEventListener('click', function (e) {
+      var btn = e.target;
+      if (btn && btn.classList && btn.classList.contains('remove-color')) {
+        var rows = document.querySelectorAll('#colorList .mix-row');
+        if (rows.length > 1 && btn.closest) {
+          btn.closest('.mix-row').remove();
+          render();
+        }
+      }
+    });
+  }
+
+  ['wof', 'wofUnit', 'dos', 'stockPct', 'liquor', 'deepShade'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      if (id === 'deepShade') deepTouched = true;
+      if (id === 'dos') syncDeep();
+      syncChips();
+      render();
+    });
+    el.addEventListener('change', function () {
+      if (id === 'deepShade') deepTouched = true;
+      if (id === 'dos') syncDeep();
+      syncChips();
+      render();
+    });
+  });
+  var forms = document.querySelectorAll('input[name="dyeForm"]');
+  for (var fi = 0; fi < forms.length; fi++) {
+    forms[fi].addEventListener('change', render);
+  }
+  var colorsBox = $('colorList');
+  if (colorsBox) colorsBox.addEventListener('input', render);
+
+  render();
+})();
+</script>
+<script src="/assets/js/site.js?v=20261129h"></script>
+</body>
+</html>

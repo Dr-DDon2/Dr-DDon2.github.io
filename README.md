@@ -3,7 +3,7 @@
 Free browser calculators for building, selling, driving, camping and making, published as a static
 site on GitHub Pages: **https://dr-ddon2.github.io/**
 
-Twenty-four tools, no accounts, no server-side processing, no third-party scripts. Each tool is a
+Twenty-five tools, no accounts, no server-side processing, no third-party scripts. Each tool is a
 plain HTML page and one small UMD calculation module that is shared with the test suite.
 
 ## Tools
@@ -31,6 +31,7 @@ plain HTML page and one small UMD calculation module that is shared with the tes
 | `/tile-grout/` | Tiles, boxes, thinset bags and grout from joint volume |
 | `/epoxy-resin/` | Pour volume and A/B mix by volume or weight, density conversion, kits and cost |
 | `/sprayer-mix/` | Label rate in five formats to product per tank, water, coverage and tank count |
+| `/procion-dye/` | Procion MX immersion dyeing: dye or stock, water, salt and soda ash, multi-colour split |
 | `/guitar-chord-chart/` | Chord diagrams from a fret model, six tunings, notes, SVG and PNG export |
 | `/seating-chart/` | Guest list, draggable tables, rule-based auto-arrange, CSV, JSON and print |
 | `/printable-grid/` | Real-size graph, dot and Aida grids for A4/Letter/A3/A5/Legal |
@@ -70,7 +71,7 @@ python3 tests/site_check.py    # HTML balance, ids, internal links, sitemap and 
 python3 tests/dom_smoke.py     # stub-DOM smoke checks for the eight listed tool pages
 python3 tests/browser_mobile.py       # 320/360/375/390/430/768 px: overflow, menu, console
 python3 tests/browser_mobile.py --browser webkit  # Safari-engine check after Playwright WebKit installation
-python3 tests/browser_inputs.py       # change every control on all 24 tools
+python3 tests/browser_inputs.py       # change every control on all 25 tools
 ```
 
 `tests/cases.js` holds the shared cases. The independent checks recompute the same quantities from
